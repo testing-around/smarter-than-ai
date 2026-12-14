@@ -99,10 +99,6 @@ export function GameScreen() {
   const buzzed = seated.find((p) => p.id === buzzedPlayerId);
   const earlyTap = isEarlyAnswerArmed(settings);
   const earlyVoice = isEarlyShoutArmed(settings);
-  const acceptingTaps =
-    canAcceptAnswers(phase, earlyTap) && !paused && (!hostSpeaking || earlyTap);
-  const acceptingVoice =
-    canAcceptAnswers(phase, earlyVoice) && !paused && (!hostSpeaking || earlyVoice);
   const everyoneMode = settings.answerMode === 'everyone';
   const answeredIds = new Set(
     questionAttempts
@@ -110,6 +106,18 @@ export function GameScreen() {
       .map((attempt) => attempt.playerId),
   );
   const activeAlreadyAnswered = Boolean(turnPlayerId && answeredIds.has(turnPlayerId));
+  const allLocked = answerOrder.length > 0 && answerOrder.every((id) => answeredIds.has(id));
+  const lastLockedAttempt = [...questionAttempts]
+    .reverse()
+    .find((attempt) => attempt.questionId === current.question_id);
+  const lastLockedName = lastLockedAttempt?.playerName ?? null;
+  const betweenTurns = everyoneMode && Boolean(lastLockedName) && !allLocked;
+  const acceptingTaps =
+    (canAcceptAnswers(phase, earlyTap) || betweenTurns) &&
+    !paused &&
+    (!hostSpeaking || earlyTap || betweenTurns);
+  const acceptingVoice =
+    canAcceptAnswers(phase, earlyVoice) && !paused && (!hostSpeaking || earlyVoice);
   const choicesLocked =
     locked ||
     !acceptingTaps ||
@@ -134,6 +142,18 @@ export function GameScreen() {
         </Text>
       </View>
       <PhaseBanner banner={banner} />
+      {everyoneMode && lastLockedName ? (
+        <View style={styles.alert}>
+          <Text style={styles.alertTitle}>{lastLockedName} locked in ✓</Text>
+          <Text style={styles.alertBody}>
+            {allLocked
+              ? 'Everyone is in. Tap Submit to reveal who was right.'
+              : turnPlayer
+                ? `Next: ${turnPlayer.emoji} ${turnPlayer.name}`
+                : 'Tap Submit when you are ready.'}
+          </Text>
+        </View>
+      ) : null}
       {resumeCountdown !== null ? (
         <View style={styles.alert}>
           <Text style={styles.alertTitle}>RESUMING IN {resumeCountdown}</Text>
@@ -198,13 +218,22 @@ export function GameScreen() {
                 style={[styles.orderRow, answering && styles.orderActive]}
               >
                 {placeLabel(index)} {player ? `${player.emoji} ${player.name}` : 'Player'}
-                {lockedIn ? ' · Locked' : answering ? ' · Answering' : ''}
+                {lockedIn ? ' · Locked in ✓' : answering ? ' · Answering' : ''}
               </Text>
             );
           })}
           <Text style={styles.hint}>
-            Right or wrong stays hidden until Submit. A miss or a blank is 0, never minus.
+            {allLocked
+              ? 'Round ready. Tap Submit to reveal. Right answers are +1. Misses stay at 0.'
+              : hostSpeaking
+                ? 'Host is announcing the next player. Right or wrong stays hidden.'
+                : 'Right or wrong stays hidden until Submit. A miss or a blank is 0, never minus.'}
           </Text>
+          <PrimaryButton
+            label={allLocked ? 'Submit — reveal answers' : 'Submit'}
+            variant="gold"
+            onPress={submitEveryoneRound}
+          />
         </View>
       ) : null}
       {lockoutPlayerIds.length ? (
@@ -218,9 +247,11 @@ export function GameScreen() {
       ) : null}
       {everyoneMode ? (
         <Text style={styles.hint}>
-          {turnPlayer && !activeAlreadyAnswered
-            ? `${turnPlayer.emoji} ${turnPlayer.name}'s turn. Voice or tap. Then the host taps Submit.`
-            : 'Tap Submit to lock the round. Anyone still waiting scores 0.'}
+          {allLocked
+            ? 'Everyone has answered. Submit is ready.'
+            : turnPlayer && !activeAlreadyAnswered
+              ? `${turnPlayer.emoji} ${turnPlayer.name}'s turn. Voice or tap, then it locks in.`
+              : 'Tap Submit to reveal. Anyone still waiting scores 0.'}
         </Text>
       ) : settings.answerMode === 'buzz' ? (
         <Text style={styles.hint}>
@@ -283,12 +314,6 @@ export function GameScreen() {
         />
       ) : null}
 
-      {everyoneMode ? (
-        <>
-          <View style={{ height: 12 }} />
-          <PrimaryButton label="Submit" onPress={submitEveryoneRound} />
-        </>
-      ) : null}
       <View style={{ height: 12 }} />
       <HostBar
         line={listening ? `${hostLine} · listening` : hostLine}

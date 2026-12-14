@@ -34,11 +34,14 @@ import {
 } from '../game/attemptEngine';
 import {
   attributeEveryoneAttempt,
+  everyoneAnswerShouldWaitForHost,
   everyoneListeningReady,
   everyoneRevealLine,
   everyoneRosterIds,
+  lockEveryoneTurn,
   nextUnansweredIndex,
   revealEveryoneRound,
+  shouldAutoResolveOnTimeout,
   shuffleAnswerOrder,
   turnAnnouncement,
 } from '../game/everyoneAnswers';
@@ -406,6 +409,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const everyoneTurnRef = useRef(0);
   const previousFirstRef = useRef<string | null>(null);
   const everyoneClosedRef = useRef(false);
+  const everyoneSpeechRef = useRef(0);
   const announceTurnRef = useRef<(liveSession: string, question: Question) => void>(() => undefined);
   const lockEveryoneRef = useRef<
     (input: {
@@ -1192,10 +1196,15 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const tapChoice = useCallback(
     (choiceIndex: number) => {
       const early = isEarlyAnswerArmed(settingsRef.current);
-      if (!canAcceptAnswers(phaseRef.current, early) || lockedRef.current) {
+      const betweenTurns =
+        settingsRef.current.answerMode === 'everyone' &&
+        attemptsRef.current.some(
+          (attempt) => attempt.questionId === currentRef.current?.question_id,
+        );
+      if ((!canAcceptAnswers(phaseRef.current, early) && !betweenTurns) || lockedRef.current) {
         return;
       }
-      if (hostSpeakingRef.current && !early) {
+      if (hostSpeakingRef.current && !early && !betweenTurns) {
         return;
       }
       if (whoRef.current || clickerOpenRef.current) {
@@ -1225,16 +1234,26 @@ export function GameProvider({ children }: { children: ReactNode }) {
         overlap: 'SINGLE',
       };
 
-      if (usesClicker(cfg.hostMode)) {
-        openClicker(pending);
-        return;
-      }
-
       if (cfg.answerMode === 'everyone') {
-        const active = answerOrderRef.current[everyoneTurnRef.current];
+        const active = answerOrderRef.current[everyoneTurnRef.current] ?? null;
+        if (
+          everyoneAnswerShouldWaitForHost({
+            source: 'tap',
+            overlap: 'SINGLE',
+            activePlayerId: active,
+          })
+        ) {
+          openWhoSaidThat(choiceIndex, 'Tapped answer — who claimed it?');
+          return;
+        }
         if (active) {
           submitAnswer(active, choiceIndex, 'tap');
         }
+        return;
+      }
+
+      if (usesClicker(cfg.hostMode)) {
+        openClicker(pending);
         return;
       }
       if (cfg.answerMode === 'turn') {
@@ -1324,27 +1343,28 @@ export function GameProvider({ children }: { children: ReactNode }) {
           Boolean(pending.suggestedPlayerId) &&
           !shouldAskWhoSaidThat(guess) &&
           guess.confidence >= SPEAKER_AUTO_THRESHOLD;
+        if (
+          everyoneAnswerShouldWaitForHost({
+            source: 'voice',
+            overlap: pending.overlap,
+            activePlayerId: active,
+          })
+        ) {
+          openWhoSaidThat(pending.choiceIndex, text);
+          return;
+        }
         const decision = attributeEveryoneAttempt({
           activePlayerId: active,
           identifiedPlayerId: pending.suggestedPlayerId,
           confident,
           source: 'voice',
         });
-        if (usesClicker(cfg.hostMode) || pending.overlap === 'MULTIPLE_SPEAKERS' || decision.askWho) {
-          if (usesClicker(cfg.hostMode) || pending.overlap === 'MULTIPLE_SPEAKERS') {
-            openClicker({
-              ...pending,
-              suggestedPlayerId: decision.playerId,
-            });
-          } else {
-            openWhoSaidThat(pending.choiceIndex, text);
-          }
+        if (decision.askWho || !decision.playerId) {
+          openWhoSaidThat(pending.choiceIndex, text);
           return;
         }
-        if (decision.playerId) {
-          logEvent('SPEAKER_IDENTIFIED', decision.playerId);
-          submitAnswer(decision.playerId, pending.choiceIndex, 'voice');
-        }
+        logEvent('SPEAKER_IDENTIFIED', decision.playerId);
+        submitAnswer(decision.playerId, pending.choiceIndex, 'voice');
         return;
       }
       if (usesClicker(cfg.hostMode) || pending.overlap === 'MULTIPLE_SPEAKERS') {
@@ -1701,68 +1721,69 @@ export function GameProvider({ children }: { children: ReactNode }) {
       clearAiTimer();
       void closePlayerMic();
       setListening(false);
-      const answered = new Set(
-        nextAttempts
-          .filter((attempt) => attempt.questionId === question.question_id)
-          .map((attempt) => attempt.playerId),
+      const priorLocked = nextAttempts
+        .filter(
+          (attempt) =>
+            attempt.questionId === question.question_id && attempt.playerId !== input.player?.id,
+        )
+        .map((attempt) => attempt.playerId);
+      const names: Record<string, string> = {};
+      for (const player of playersRef.current) {
+        names[player.id] = player.name;
+      }
+      const step = lockEveryoneTurn(
+        {
+          order: answerOrderRef.current,
+          turnIndex: everyoneTurnRef.current,
+          lockedIds: priorLocked,
+        },
+        { playerId: input.player.id, names },
       );
-      const next = nextUnansweredIndex(
-        answerOrderRef.current,
-        answered,
-        everyoneTurnRef.current,
-        input.player.id,
-      );
+      if (step.rejected || !step.announcement) {
+        return;
+      }
+      everyoneTurnRef.current = step.state.turnIndex;
+      setEveryoneTurnIndex(step.state.turnIndex);
+      if (listenBufferRef.current) {
+        clearTimeout(listenBufferRef.current);
+        listenBufferRef.current = null;
+      }
       persistSessionRef.current();
       hostSpeakingRef.current = true;
       setHostSpeaking(true);
-      if (next === null) {
-        const line = `${input.player.name} is locked in. Tap Submit to reveal.`;
-        setHostLine(line);
-        applyPhase('HOST_SPEAKING');
-        void (async () => {
-          const outcome = await hostSay(line, ttsRequest(input.sessionId));
-          if (!isCurrentSession(input.sessionId) || everyoneClosedRef.current) {
-            return;
-          }
-          hostSpeakingRef.current = false;
-          setHostSpeaking(false);
-          if (everyoneListeningReady(outcome)) {
-            applyPhase('WAITING_FOR_ANSWERS');
-          }
-        })();
-        return;
-      }
-      everyoneTurnRef.current = next;
-      setEveryoneTurnIndex(next);
-      const nextPlayer = playersRef.current.find(
-        (entry) => entry.id === answerOrderRef.current[next],
-      );
-      const line = nextPlayer
-        ? `${input.player.name} is locked in. ${turnAnnouncement(nextPlayer.name, next)}`
-        : `${input.player.name} is locked in.`;
+      const line = step.announcement;
       setHostLine(line);
       applyPhase('HOST_SPEAKING');
       logEvent('TTS_STARTED', line);
+      const listenAfter = step.listenAfterSpeech;
+      const speechId = ++everyoneSpeechRef.current;
       void (async () => {
         const outcome = await hostSay(line, ttsRequest(input.sessionId));
+        if (speechId !== everyoneSpeechRef.current) {
+          return;
+        }
         if (!isCurrentSession(input.sessionId) || everyoneClosedRef.current) {
           return;
         }
         hostSpeakingRef.current = false;
         setHostSpeaking(false);
-        if (everyoneListeningReady(outcome)) {
+        if (!everyoneListeningReady(outcome)) {
+          if (outcome === 'stopped') {
+            applyPhase('HOST_STOPPED');
+            logEvent('TTS_STOPPED');
+            return;
+          }
+          applyPhase('TTS_ERROR');
+          setTtsFailed(true);
+          logEvent('TTS_ERROR', outcome);
+          setHostLine('Host voice failed. Retry, or read it yourself and start listening.');
+          return;
+        }
+        if (listenAfter) {
           unlockListening(input.sessionId, question);
           return;
         }
-        if (outcome === 'stopped') {
-          applyPhase('HOST_STOPPED');
-          logEvent('TTS_STOPPED');
-          return;
-        }
-        applyPhase('TTS_ERROR');
-        setTtsFailed(true);
-        logEvent('TTS_ERROR', outcome);
-        setHostLine('Host voice failed. Retry, or read it yourself and start listening.');
+        applyPhase('WAITING_FOR_ANSWERS');
       })();
     },
     [applyPhase, clearAiTimer, isCurrentSession, logEvent, ttsRequest, unlockListening],
@@ -2753,7 +2774,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
       setTimeLeft((prev) => {
         if (prev <= 1) {
           clearInterval(id);
-          if (settingsRef.current.answerMode !== 'everyone') {
+          if (shouldAutoResolveOnTimeout(settingsRef.current.answerMode)) {
             resolveRound({
               player: null,
               choiceIndex: null,

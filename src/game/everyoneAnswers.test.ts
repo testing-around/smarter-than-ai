@@ -8,13 +8,16 @@ import { decideAttemptOutcome } from './attemptEngine';
 import {
   applyEveryoneScores,
   attributeEveryoneAttempt,
+  everyoneAnswerShouldWaitForHost,
   everyoneListeningReady,
   fisherYates,
   isPermutation,
+  lockEveryoneTurn,
   nextUnansweredIndex,
   placeLabel,
   pointsForRecordedAttempt,
   revealEveryoneRound,
+  shouldAutoResolveOnTimeout,
   shuffleAnswerOrder,
   turnAnnouncement,
 } from './everyoneAnswers';
@@ -171,7 +174,7 @@ describe('everyone answers shuffle', () => {
 });
 
 describe('everyone answers turns', () => {
-  it('defaults attribution to the active turn and still asks who said that when unsure', () => {
+  it('defaults an unsure voice to the active turn instead of blocking on Who said that', () => {
     assert.deepEqual(
       attributeEveryoneAttempt({
         activePlayerId: 'daniel',
@@ -197,8 +200,116 @@ describe('everyone answers turns', () => {
         confident: false,
         source: 'voice',
       }),
-      { playerId: 'daniel', askWho: true },
+      { playerId: 'daniel', askWho: false },
     );
+  });
+
+  it('does not wait for Who said that on an in-turn tap or a single voice', () => {
+    assert.equal(
+      everyoneAnswerShouldWaitForHost({
+        source: 'tap',
+        overlap: 'SINGLE',
+        activePlayerId: 'daniel',
+      }),
+      false,
+    );
+    assert.equal(
+      everyoneAnswerShouldWaitForHost({
+        source: 'voice',
+        overlap: 'SINGLE',
+        activePlayerId: 'daniel',
+      }),
+      false,
+    );
+    assert.equal(
+      everyoneAnswerShouldWaitForHost({
+        source: 'voice',
+        overlap: 'MULTIPLE_SPEAKERS',
+        activePlayerId: 'daniel',
+      }),
+      true,
+    );
+  });
+
+  it('locks the first player and moves the turn to the next player', () => {
+    const names = {
+      amy: 'Amy',
+      ben: 'Ben',
+      cam: 'Cam',
+      dee: 'Dee',
+      eve: 'Eve',
+    };
+    let state = {
+      order: ['amy', 'ben', 'cam', 'dee', 'eve'],
+      turnIndex: 0,
+      lockedIds: [] as string[],
+    };
+
+    const firstTap = lockEveryoneTurn(state, { playerId: 'amy', names });
+    assert.equal(firstTap.rejected, false);
+    assert.equal(firstTap.lockedPlayerId, 'amy');
+    assert.equal(firstTap.state.turnIndex, 1);
+    assert.deepEqual(firstTap.state.lockedIds, ['amy']);
+    assert.equal(firstTap.readyToSubmit, false);
+    assert.equal(firstTap.listenAfterSpeech, true);
+    assert.equal(firstTap.announcement, "Amy is locked in. Ben, you're second.");
+    assert.equal(/wrong|correct/i.test(firstTap.announcement ?? ''), false);
+
+    const secondVoice = lockEveryoneTurn(firstTap.state, { playerId: 'ben', names });
+    assert.equal(secondVoice.lockedPlayerId, 'ben');
+    assert.equal(secondVoice.state.turnIndex, 2);
+    assert.equal(secondVoice.listenAfterSpeech, true);
+    assert.equal(secondVoice.announcement, "Ben is locked in. Cam, you're third.");
+    state = secondVoice.state;
+
+    for (const id of ['cam', 'dee'] as const) {
+      const step = lockEveryoneTurn(state, { playerId: id, names });
+      assert.equal(step.rejected, false);
+      assert.equal(step.listenAfterSpeech, true);
+      state = step.state;
+    }
+
+    const last = lockEveryoneTurn(state, { playerId: 'eve', names });
+    assert.equal(last.readyToSubmit, true);
+    assert.equal(last.listenAfterSpeech, false);
+    assert.equal(last.announcement, 'Eve is locked in. Tap Submit to reveal.');
+    assert.deepEqual(last.state.lockedIds, ['amy', 'ben', 'cam', 'dee', 'eve']);
+
+    const scored = revealEveryoneRound(
+      [
+        { id: 'amy', name: 'Amy', score: 0 },
+        { id: 'ben', name: 'Ben', score: 0 },
+        { id: 'cam', name: 'Cam', score: 2 },
+        { id: 'dee', name: 'Dee', score: 0 },
+        { id: 'eve', name: 'Eve', score: 0 },
+      ],
+      [
+        { playerId: 'amy', choiceIndex: 1, isCorrect: true, inputSource: 'tap' },
+        { playerId: 'ben', choiceIndex: 0, isCorrect: false, inputSource: 'voice' },
+        { playerId: 'cam', choiceIndex: 2, isCorrect: false, inputSource: 'tap' },
+      ],
+    );
+    assert.deepEqual(
+      scored.players.map((player) => player.score),
+      [1, 0, 2, 0, 0],
+    );
+  });
+
+  it('after the only player answers, the round is ready to submit and does not listen again', () => {
+    const step = lockEveryoneTurn(
+      { order: ['daniel'], turnIndex: 0, lockedIds: [] },
+      { playerId: 'daniel', names: { daniel: 'Daniel' } },
+    );
+    assert.equal(step.readyToSubmit, true);
+    assert.equal(step.listenAfterSpeech, false);
+    assert.equal(step.state.turnIndex, 0);
+  });
+
+  it('does not end an Everyone Answers round when the timer hits zero', () => {
+    assert.equal(shouldAutoResolveOnTimeout('everyone'), false);
+    assert.equal(shouldAutoResolveOnTimeout('shout'), true);
+    assert.equal(shouldAutoResolveOnTimeout('buzz'), true);
+    assert.equal(shouldAutoResolveOnTimeout('turn'), true);
   });
 
   it('advances to the next player who has not answered', () => {
