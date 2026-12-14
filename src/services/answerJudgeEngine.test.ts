@@ -74,6 +74,19 @@ describe('answer judge', () => {
     assert.equal(detectOverlap('Damian Mars', players), 'SINGLE');
   });
 
+  it('matches a symbol answer such as a hash mark', () => {
+    const code: Question = {
+      ...question,
+      question_id: 'code-hash',
+      question: 'Which symbol starts a Python comment?',
+      choices: ['//', '#', '<!--', '/*'],
+      correct_answer: '#',
+      accepted_answers: ['hash', 'pound'],
+    };
+    assert.equal(judgeChoice(code, 1), true);
+    assert.equal(judgeChoice(code, 0), false);
+  });
+
   it('scores wrong answers as incorrect', () => {
     const pending = evaluateTranscript('Damian, Venus', players, question, 200);
     assert.equal(pending?.suggestedPlayerId, 'p1');

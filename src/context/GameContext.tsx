@@ -38,11 +38,13 @@ import {
   everyoneListeningReady,
   everyoneRevealLine,
   everyoneRosterIds,
+  everyoneTurnSeconds,
   lockEveryoneTurn,
   nextUnansweredIndex,
   revealEveryoneRound,
   shouldAutoResolveOnTimeout,
   shuffleAnswerOrder,
+  ttsFailSafeMs,
   turnAnnouncement,
 } from '../game/everyoneAnswers';
 import { createGameSession, GAME_SESSION_SAVE_VERSION, isResumable } from '../game/gameSession';
@@ -410,6 +412,8 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const previousFirstRef = useRef<string | null>(null);
   const everyoneClosedRef = useRef(false);
   const everyoneSpeechRef = useRef(0);
+  const speechGenRef = useRef(0);
+  const speechTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const announceTurnRef = useRef<(liveSession: string, question: Question) => void>(() => undefined);
   const lockEveryoneRef = useRef<
     (input: {
@@ -1066,10 +1070,12 @@ export function GameProvider({ children }: { children: ReactNode }) {
         source === 'voice'
           ? isEarlyShoutArmed(settingsRef.current)
           : isEarlyAnswerArmed(settingsRef.current);
-      if (!canAcceptAnswers(phaseRef.current, early) || lockedRef.current) {
+      const hostTap =
+        settingsRef.current.answerMode === 'everyone' && source !== 'voice' && source !== 'timeout';
+      if ((!canAcceptAnswers(phaseRef.current, early) && !hostTap) || lockedRef.current) {
         return;
       }
-      if (hostSpeakingRef.current && !early) {
+      if (hostSpeakingRef.current && !early && !hostTap) {
         return;
       }
       if (whoRef.current || clickerOpenRef.current) {
@@ -1196,15 +1202,14 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const tapChoice = useCallback(
     (choiceIndex: number) => {
       const early = isEarlyAnswerArmed(settingsRef.current);
-      const betweenTurns =
-        settingsRef.current.answerMode === 'everyone' &&
-        attemptsRef.current.some(
-          (attempt) => attempt.questionId === currentRef.current?.question_id,
-        );
-      if ((!canAcceptAnswers(phaseRef.current, early) && !betweenTurns) || lockedRef.current) {
+      const everyoneTurn = settingsRef.current.answerMode === 'everyone';
+      if (everyoneTurn) {
+        if (lockedRef.current || whoRef.current || clickerOpenRef.current || pausedRef.current) {
+          return;
+        }
+      } else if (!canAcceptAnswers(phaseRef.current, early) || lockedRef.current) {
         return;
-      }
-      if (hostSpeakingRef.current && !early && !betweenTurns) {
+      } else if (hostSpeakingRef.current && !early) {
         return;
       }
       if (whoRef.current || clickerOpenRef.current) {
@@ -1588,7 +1593,9 @@ export function GameProvider({ children }: { children: ReactNode }) {
         setTimeLeft(
           resumeLeft !== null
             ? Math.max(1, Math.round(resumeLeft))
-            : settingsRef.current.timerSeconds,
+            : settingsRef.current.answerMode === 'everyone'
+              ? everyoneTurnSeconds(settingsRef.current.everyoneTurnSeconds)
+              : settingsRef.current.timerSeconds,
         );
         setHostLine(hostCopy.listening);
         beginListening();
@@ -1597,6 +1604,37 @@ export function GameProvider({ children }: { children: ReactNode }) {
       }, LISTEN_BUFFER_MS);
     },
     [applyPhase, beginListening, isCurrentSession, logEvent, scheduleAi],
+  );
+
+  const clearSpeechTimer = useCallback(() => {
+    if (speechTimerRef.current) {
+      clearTimeout(speechTimerRef.current);
+      speechTimerRef.current = null;
+    }
+  }, []);
+
+  const beginWatchedSpeech = useCallback(
+    (line: string, onFail: () => void) => {
+      clearSpeechTimer();
+      const ticket = ++speechGenRef.current;
+      speechTimerRef.current = setTimeout(() => {
+        if (ticket !== speechGenRef.current) {
+          return;
+        }
+        speechGenRef.current += 1;
+        void stopHostVoice();
+        void closePlayerMic();
+        setListening(false);
+        hostSpeakingRef.current = false;
+        setHostSpeaking(false);
+        onFail();
+      }, ttsFailSafeMs(line));
+      return {
+        ticket,
+        live: () => ticket === speechGenRef.current,
+      };
+    },
+    [clearSpeechTimer],
   );
 
   const announceTurnThenListen = useCallback(
@@ -1637,8 +1675,18 @@ export function GameProvider({ children }: { children: ReactNode }) {
       void closePlayerMic();
       setListening(false);
       logEvent('TTS_STARTED', line);
+      const watch = beginWatchedSpeech(line, () => {
+        if (!isCurrentSession(liveSession) || everyoneClosedRef.current) {
+          return;
+        }
+        unlockListening(liveSession, question);
+      });
       void (async () => {
         const sayOutcome = await hostSay(line, ttsRequest(liveSession));
+        if (!watch.live()) {
+          return;
+        }
+        clearSpeechTimer();
         if (!isCurrentSession(liveSession) || everyoneClosedRef.current) {
           return;
         }
@@ -1659,7 +1707,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
         setHostLine('Host voice failed. Retry, or read it yourself and start listening.');
       })();
     },
-    [applyPhase, isCurrentSession, logEvent, ttsRequest, unlockListening],
+    [applyPhase, beginWatchedSpeech, clearSpeechTimer, isCurrentSession, logEvent, ttsRequest, unlockListening],
   );
   announceTurnRef.current = announceTurnThenListen;
 
@@ -1737,13 +1785,20 @@ export function GameProvider({ children }: { children: ReactNode }) {
           turnIndex: everyoneTurnRef.current,
           lockedIds: priorLocked,
         },
-        { playerId: input.player.id, names },
+        {
+          playerId: input.player.id,
+          names,
+          reason: input.source === 'timeout' || input.timedOut ? 'timeout' : 'answer',
+        },
       );
       if (step.rejected || !step.announcement) {
         return;
       }
       everyoneTurnRef.current = step.state.turnIndex;
       setEveryoneTurnIndex(step.state.turnIndex);
+      if (!step.listenAfterSpeech) {
+        timerArmedRef.current = false;
+      }
       if (listenBufferRef.current) {
         clearTimeout(listenBufferRef.current);
         listenBufferRef.current = null;
@@ -1757,11 +1812,25 @@ export function GameProvider({ children }: { children: ReactNode }) {
       logEvent('TTS_STARTED', line);
       const listenAfter = step.listenAfterSpeech;
       const speechId = ++everyoneSpeechRef.current;
-      void (async () => {
-        const outcome = await hostSay(line, ttsRequest(input.sessionId));
+      const watch = beginWatchedSpeech(line, () => {
         if (speechId !== everyoneSpeechRef.current) {
           return;
         }
+        if (!isCurrentSession(input.sessionId) || everyoneClosedRef.current) {
+          return;
+        }
+        if (listenAfter) {
+          unlockListening(input.sessionId, question);
+          return;
+        }
+        applyPhase('WAITING_FOR_ANSWERS');
+      });
+      void (async () => {
+        const outcome = await hostSay(line, ttsRequest(input.sessionId));
+        if (!watch.live() || speechId !== everyoneSpeechRef.current) {
+          return;
+        }
+        clearSpeechTimer();
         if (!isCurrentSession(input.sessionId) || everyoneClosedRef.current) {
           return;
         }
@@ -1786,7 +1855,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
         applyPhase('WAITING_FOR_ANSWERS');
       })();
     },
-    [applyPhase, clearAiTimer, isCurrentSession, logEvent, ttsRequest, unlockListening],
+    [applyPhase, beginWatchedSpeech, clearAiTimer, clearSpeechTimer, isCurrentSession, logEvent, ttsRequest, unlockListening],
   );
   lockEveryoneRef.current = lockEveryoneAnswer;
 
@@ -1990,10 +2059,21 @@ export function GameProvider({ children }: { children: ReactNode }) {
         setListening(false);
       }
 
+      const watch = beginWatchedSpeech(utterance, () => {
+        if (!isCurrentSession(liveSession) || everyoneClosedRef.current) {
+          return;
+        }
+        if (settingsRef.current.answerMode === 'everyone') {
+          announceTurnRef.current(liveSession, question);
+          return;
+        }
+        unlockListening(liveSession, question);
+      });
       const outcome = await speakQuestion(question, number, boss, ttsRequest(liveSession));
-      if (!isCurrentSession(liveSession)) {
+      if (!watch.live() || !isCurrentSession(liveSession)) {
         return;
       }
+      clearSpeechTimer();
 
       const interruptInFlight =
         interruptRef.current ||
@@ -2032,6 +2112,8 @@ export function GameProvider({ children }: { children: ReactNode }) {
     [
       applyPhase,
       beginListening,
+      beginWatchedSpeech,
+      clearSpeechTimer,
       isCurrentSession,
       logEvent,
       resetRoundUi,
@@ -2774,7 +2856,21 @@ export function GameProvider({ children }: { children: ReactNode }) {
       setTimeLeft((prev) => {
         if (prev <= 1) {
           clearInterval(id);
-          if (shouldAutoResolveOnTimeout(settingsRef.current.answerMode)) {
+          if (settingsRef.current.answerMode === 'everyone') {
+            const activeId = answerOrderRef.current[everyoneTurnRef.current];
+            const active = playersRef.current.find((player) => player.id === activeId);
+            if (active) {
+              lockEveryoneRef.current({
+                player: active,
+                choiceIndex: null,
+                source: 'timeout',
+                responseMs: everyoneTurnSeconds(settingsRef.current.everyoneTurnSeconds) * 1000,
+                timedOut: true,
+                correctOverride: false,
+                sessionId: sessionIdRef.current,
+              });
+            }
+          } else if (shouldAutoResolveOnTimeout(settingsRef.current.answerMode)) {
             resolveRound({
               player: null,
               choiceIndex: null,

@@ -9,7 +9,10 @@ import {
   applyEveryoneScores,
   attributeEveryoneAttempt,
   everyoneAnswerShouldWaitForHost,
+  everyoneChoicesOpen,
   everyoneListeningReady,
+  everyoneTurnBanner,
+  everyoneTurnSeconds,
   fisherYates,
   isPermutation,
   lockEveryoneTurn,
@@ -19,6 +22,7 @@ import {
   revealEveryoneRound,
   shouldAutoResolveOnTimeout,
   shuffleAnswerOrder,
+  ttsFailSafeMs,
   turnAnnouncement,
 } from './everyoneAnswers';
 
@@ -303,6 +307,76 @@ describe('everyone answers turns', () => {
     assert.equal(step.readyToSubmit, true);
     assert.equal(step.listenAfterSpeech, false);
     assert.equal(step.state.turnIndex, 0);
+  });
+
+  it('clears a stuck announcement after a length-based deadline', () => {
+    const shortLine = "Dyala, you're first.";
+    const longLine = 'Question 1. Science. '.padEnd(400, 'a');
+    const shortWait = ttsFailSafeMs(shortLine);
+    const longWait = ttsFailSafeMs(longLine);
+    assert.ok(shortWait >= 2500 && shortWait <= 8000);
+    assert.ok(longWait > shortWait);
+    assert.ok(longWait <= 20000);
+    assert.equal(ttsFailSafeMs(''), 2500);
+  });
+
+  it('keeps choices open for the active player while the host is still announcing', () => {
+    assert.equal(
+      everyoneChoicesOpen({
+        activePlayerId: 'dyala',
+        answered: false,
+        paused: false,
+        identifying: false,
+        roundClosed: false,
+      }),
+      true,
+    );
+    assert.equal(
+      everyoneChoicesOpen({
+        activePlayerId: 'dyala',
+        answered: true,
+        paused: false,
+        identifying: false,
+        roundClosed: false,
+      }),
+      false,
+    );
+    assert.equal(everyoneTurnBanner('Dyala', '🌙'), "🌙 DYALA'S TURN");
+  });
+
+  it('a host tap for the current player locks them and names the next player', () => {
+    const step = lockEveryoneTurn(
+      { order: ['dyala', 'daniel'], turnIndex: 0, lockedIds: [] },
+      { playerId: 'dyala', names: { dyala: 'Dyala', daniel: 'Daniel' } },
+    );
+    assert.equal(step.lockedPlayerId, 'dyala');
+    assert.equal(step.state.turnIndex, 1);
+    assert.equal(step.announcement, "Dyala is locked in. Daniel, you're second.");
+    assert.equal(everyoneTurnBanner('Daniel', '🧠'), "🧠 DANIEL'S TURN");
+  });
+
+  it("locks a timed-out player as no answer and advances", () => {
+    const step = lockEveryoneTurn(
+      { order: ['dyala', 'daniel', 'miraida'], turnIndex: 0, lockedIds: [] },
+      { playerId: 'dyala', names: { dyala: 'Dyala', daniel: 'Daniel', miraida: 'Miraida' }, reason: 'timeout' },
+    );
+    assert.equal(step.lockedPlayerId, 'dyala');
+    assert.equal(step.state.turnIndex, 1);
+    assert.match(step.announcement ?? '', /Time's up/);
+    assert.match(step.announcement ?? '', /Daniel, you're second/);
+    const scored = revealEveryoneRound(
+      [
+        { id: 'dyala', name: 'Dyala', score: 0 },
+        { id: 'daniel', name: 'Daniel', score: 3 },
+      ],
+      [{ playerId: 'dyala', choiceIndex: null, isCorrect: false, inputSource: 'timeout' }],
+    );
+    assert.equal(scored.reveals[0]?.points, 0);
+    assert.equal(scored.players[0]?.score, 0);
+    assert.equal(scored.players[1]?.score, 3);
+    assert.equal(everyoneTurnSeconds(undefined), 20);
+    assert.equal(everyoneTurnSeconds(15), 15);
+    assert.equal(everyoneTurnSeconds(12), 20);
   });
 
   it('does not end an Everyone Answers round when the timer hits zero', () => {

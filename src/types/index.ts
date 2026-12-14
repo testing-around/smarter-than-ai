@@ -270,6 +270,8 @@ export interface GameSettings {
   answerMode: AnswerMode;
   difficulty: GameDifficulty;
   timerSeconds: number;
+  /** Everyone Answers countdown for the active player. Defaults to 20. */
+  everyoneTurnSeconds?: 10 | 15 | 20 | 30;
   voiceEnabled: boolean;
   beatTheAi: boolean;
   hostVoice: HostVoiceMode;

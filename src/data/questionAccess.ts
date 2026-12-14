@@ -23,6 +23,11 @@ export function bandToDifficulty(band: DifficultyBand): number {
 }
 
 export function correctChoiceIndex(question: Question): number {
+  const raw = question.correct_answer.trim().toLowerCase();
+  const rawMatch = question.choices.findIndex((choice) => choice.trim().toLowerCase() === raw);
+  if (rawMatch >= 0) {
+    return rawMatch;
+  }
   const target = normalizeAnswer(question.correct_answer);
   const exact = question.choices.findIndex((choice) => normalizeAnswer(choice) === target);
   if (exact >= 0) {

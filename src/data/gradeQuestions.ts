@@ -405,7 +405,7 @@ export const GRADE_QUESTIONS: Question[] = [
     explanation: 'Jupiter is the largest planet.',
   }),
   mc({
-    id: 'g5-photosynthesis-gas',
+    id: 'g5-photosynthesis-gas-during',
     grade: 5,
     category: 'Science',
     subcategory: 'Plants',
@@ -438,7 +438,7 @@ export const GRADE_QUESTIONS: Question[] = [
     explanation: 'Water is two hydrogen atoms and one oxygen atom.',
   }),
   mc({
-    id: 'g8-speed-light',
+    id: 'g8-speed-light-vacuum',
     grade: 8,
     category: 'Science',
     subcategory: 'Physics',

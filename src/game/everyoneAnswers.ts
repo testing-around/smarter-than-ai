@@ -266,7 +266,11 @@ export interface EveryoneLockStep {
 /** Record one attributed answer and move to the next player who has not answered. */
 export function lockEveryoneTurn(
   state: EveryoneTurnState,
-  input: { playerId: string; names: Readonly<Record<string, string>> },
+  input: {
+    playerId: string;
+    names: Readonly<Record<string, string>>;
+    reason?: 'answer' | 'timeout';
+  },
 ): EveryoneLockStep {
   const playerId = input.playerId;
   if (!playerId || !state.order.includes(playerId) || state.lockedIds.includes(playerId)) {
@@ -282,26 +286,69 @@ export function lockEveryoneTurn(
   const lockedIds = [...state.lockedIds, playerId];
   const next = nextUnansweredIndex(state.order, new Set(lockedIds), state.turnIndex, playerId);
   const name = input.names[playerId]?.trim() || 'Player';
+  const lead = input.reason === 'timeout' ? "Time's up. " : '';
   if (next === null) {
     return {
       state: { ...state, lockedIds },
       rejected: false,
       lockedPlayerId: playerId,
-      announcement: `${name} is locked in. Tap Submit to reveal.`,
+      announcement:
+        input.reason === 'timeout'
+          ? "Time's up. Tap Submit to reveal."
+          : `${name} is locked in. Tap Submit to reveal.`,
       listenAfterSpeech: false,
       readyToSubmit: true,
     };
   }
   const nextId = state.order[next] ?? '';
   const nextName = input.names[nextId]?.trim() || 'Player';
+  const lockedBit = input.reason === 'timeout' ? `${name} locked in` : `${name} is locked in`;
   return {
     state: { order: state.order, turnIndex: next, lockedIds },
     rejected: false,
     lockedPlayerId: playerId,
-    announcement: `${name} is locked in. ${turnAnnouncement(nextName, next)}`,
+    announcement: `${lead}${lockedBit}. ${turnAnnouncement(nextName, next)}`,
     listenAfterSpeech: true,
     readyToSubmit: false,
   };
+}
+
+/** How long to wait for expo-speech onDone before clearing the announcing state. */
+export function ttsFailSafeMs(utterance: string): number {
+  const chars = Math.max(utterance.trim().length, 1);
+  return Math.min(20000, Math.max(2500, 1200 + chars * 70));
+}
+
+export function everyoneTurnBanner(name: string, emoji: string): string {
+  const who = name.trim() || 'Player';
+  return `${emoji} ${who.toUpperCase()}'S TURN`;
+}
+
+/** Choices stay tappable for the active player even while the host is still speaking. */
+export function everyoneChoicesOpen(input: {
+  activePlayerId: string | null;
+  answered: boolean;
+  paused: boolean;
+  identifying: boolean;
+  roundClosed: boolean;
+}): boolean {
+  return (
+    Boolean(input.activePlayerId) &&
+    !input.answered &&
+    !input.paused &&
+    !input.identifying &&
+    !input.roundClosed
+  );
+}
+
+export const EVERYONE_TURN_SECOND_OPTIONS = [10, 15, 20, 30] as const;
+export type EveryoneTurnSeconds = (typeof EVERYONE_TURN_SECOND_OPTIONS)[number];
+
+export function everyoneTurnSeconds(value: number | undefined): EveryoneTurnSeconds {
+  if (value === 10 || value === 15 || value === 20 || value === 30) {
+    return value;
+  }
+  return 20;
 }
 
 /** Next player who has not locked an answer. Null when the round is full. */
