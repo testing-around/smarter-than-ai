@@ -4,7 +4,7 @@ This is a **standalone** build of Smarter Then AI (`com.smarterthanai.game`), no
 
 ## Install on a phone
 
-1. Download `SmarterThenAI-1.1.1-preview.apk` (versionName **1.1.1**, versionCode **9**, Smarter Then AI branding + FunFacts batch 001, 530 playable questions) from https://github.com/testing-around/smarter-than-ai/releases/download/v1.1.1-preview/SmarterThenAI-1.1.1-preview.apk (SHA-256 `c0f20859b1202052747148e00bfa121a873d2343c3bc38796dd673cabcc0c706`, 70490081 bytes). Previous: `SmarterThenAI-1.1.0-preview.apk` (1.1.0 / 8).
+1. Download `SmarterThenAI-1.1.2-preview.apk` (versionName **1.1.2**, versionCode **10**, Smarter Then AI branding, Everyone Answers mode, 530 playable questions) from https://github.com/testing-around/smarter-than-ai/releases/download/v1.1.2-preview/SmarterThenAI-1.1.2-preview.apk (SHA-256 `891231d5f30a773e8e5f195bafe7bd859f044f98fa191f7fcf6f0490e20533fc`, 70506917 bytes). Previous: `SmarterThenAI-1.1.1-preview.apk` (1.1.1 / 9).
 2. Open the file. If Android blocks it, allow **Install unknown apps** / **Install from this source** for Files, Chrome, or Drive — whichever you used to open the APK.
 3. Tap **Install**, then **Open**.
 
