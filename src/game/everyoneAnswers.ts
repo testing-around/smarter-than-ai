@@ -1,5 +1,5 @@
 import { listeningUnlocksOnTts } from './phases';
-import type { AnswerSource, TtsOutcome } from '../types';
+import type { AnswerMode, AnswerSource, OverlapFlag, TtsOutcome } from '../types';
 
 /** Everyone Answers awards a flat point. Wrong and blank answers add nothing. */
 export const EVERYONE_CORRECT_POINTS = 1;
@@ -220,7 +220,88 @@ export function attributeEveryoneAttempt(input: {
   if (input.confident && input.identifiedPlayerId) {
     return { playerId: input.identifiedPlayerId, askWho: false };
   }
-  return { playerId: input.activePlayerId, askWho: true };
+  // The active turn is the default. Asking "Who said that?" only when there is nobody to default to.
+  return { playerId: input.activePlayerId, askWho: !input.activePlayerId };
+}
+
+/**
+ * The default host is clicker-assisted. In this mode that panel was swallowing
+ * the first answer and never advancing the turn. An in-turn tap or a single
+ * voice locks immediately. Who said that stays only for overlapping speakers
+ * or when there is no active player to default to.
+ */
+export function everyoneAnswerShouldWaitForHost(input: {
+  source: 'tap' | 'voice' | 'claim' | 'ai';
+  overlap?: OverlapFlag;
+  activePlayerId: string | null;
+}): boolean {
+  if (input.source !== 'voice') {
+    return false;
+  }
+  if (input.overlap === 'MULTIPLE_SPEAKERS') {
+    return true;
+  }
+  return !input.activePlayerId;
+}
+
+export function shouldAutoResolveOnTimeout(answerMode: AnswerMode): boolean {
+  return answerMode !== 'everyone';
+}
+
+export interface EveryoneTurnState {
+  order: readonly string[];
+  turnIndex: number;
+  lockedIds: readonly string[];
+}
+
+export interface EveryoneLockStep {
+  state: EveryoneTurnState;
+  rejected: boolean;
+  lockedPlayerId: string | null;
+  announcement: string | null;
+  listenAfterSpeech: boolean;
+  readyToSubmit: boolean;
+}
+
+/** Record one attributed answer and move to the next player who has not answered. */
+export function lockEveryoneTurn(
+  state: EveryoneTurnState,
+  input: { playerId: string; names: Readonly<Record<string, string>> },
+): EveryoneLockStep {
+  const playerId = input.playerId;
+  if (!playerId || !state.order.includes(playerId) || state.lockedIds.includes(playerId)) {
+    return {
+      state,
+      rejected: true,
+      lockedPlayerId: null,
+      announcement: null,
+      listenAfterSpeech: false,
+      readyToSubmit: false,
+    };
+  }
+  const lockedIds = [...state.lockedIds, playerId];
+  const next = nextUnansweredIndex(state.order, new Set(lockedIds), state.turnIndex, playerId);
+  const name = input.names[playerId]?.trim() || 'Player';
+  if (next === null) {
+    return {
+      state: { ...state, lockedIds },
+      rejected: false,
+      lockedPlayerId: playerId,
+      announcement: `${name} is locked in. Tap Submit to reveal.`,
+      listenAfterSpeech: false,
+      readyToSubmit: true,
+    };
+  }
+  const nextId = state.order[next] ?? '';
+  const nextName = input.names[nextId]?.trim() || 'Player';
+  return {
+    state: { order: state.order, turnIndex: next, lockedIds },
+    rejected: false,
+    lockedPlayerId: playerId,
+    announcement: `${name} is locked in. ${turnAnnouncement(nextName, next)}`,
+    listenAfterSpeech: true,
+    readyToSubmit: false,
+  };
 }
 
 /** Next player who has not locked an answer. Null when the round is full. */
