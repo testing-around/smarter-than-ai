@@ -142,8 +142,15 @@ export function SetupScreen() {
           { value: 'shout', label: 'SHOUT OUT' },
           { value: 'buzz', label: 'BUZZ-IN' },
           { value: 'turn', label: 'TURN BASED' },
+          { value: 'everyone', label: 'EVERYONE ANSWERS' },
         ]}
       />
+      {settings.answerMode === 'everyone' ? (
+        <Text style={styles.modeHint}>
+          Everyone Answers: each player answers, in a new order every question. The host taps
+          Submit to reveal. A right answer is +1. A wrong answer or no answer stays at 0.
+        </Text>
+      ) : null}
 
       <Text style={styles.section}>DIFFICULTY</Text>
       <ChipSelect<GameDifficulty>

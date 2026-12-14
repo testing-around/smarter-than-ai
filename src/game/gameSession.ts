@@ -69,6 +69,9 @@ export function createGameSession(input: {
     questionSessionId: '',
     hostLine: '',
     tiebreakActive: false,
+    answerOrder: [],
+    everyoneTurnIndex: 0,
+    previousFirstPlayerId: null,
   };
 }
 
@@ -179,5 +182,15 @@ export function migrateSession(raw: unknown): GameSession | null {
     buzzedPlayerId: session.buzzedPlayerId ?? null,
     questionSessionId: session.questionSessionId ?? '',
     hostLine: session.hostLine ?? '',
+    tiebreakActive: Boolean(session.tiebreakActive),
+    answerOrder: Array.isArray(session.answerOrder)
+      ? session.answerOrder.filter((id): id is string => typeof id === 'string')
+      : [],
+    everyoneTurnIndex:
+      typeof session.everyoneTurnIndex === 'number' && session.everyoneTurnIndex >= 0
+        ? session.everyoneTurnIndex
+        : 0,
+    previousFirstPlayerId:
+      typeof session.previousFirstPlayerId === 'string' ? session.previousFirstPlayerId : null,
   };
 }

@@ -57,27 +57,44 @@ export function RoundResultScreen() {
         ROUND RESULT · {questionNumber}/{questionTotal}
       </Text>
       <Text style={[styles.banner, lastResult.correct ? styles.yes : styles.no]}>
-        {lastResult.source === 'skip'
-          ? 'SKIPPED'
-          : lastResult.source === 'host'
-            ? 'REVEALED'
-            : lastResult.correct
-              ? 'CORRECT'
-              : 'COMPLETE'}
+        {lastResult.everyoneReveals?.length
+          ? 'EVERYONE ANSWERED'
+          : lastResult.source === 'skip'
+            ? 'SKIPPED'
+            : lastResult.source === 'host'
+              ? 'REVEALED'
+              : lastResult.correct
+                ? 'CORRECT'
+                : 'COMPLETE'}
       </Text>
       <Text style={styles.title}>
-        {lastResult.playerName
-          ? `${lastResult.playerName} answered`
-          : 'Nobody claimed it'}
+        {lastResult.everyoneReveals?.length
+          ? 'Round locked'
+          : lastResult.playerName
+            ? `${lastResult.playerName} answered`
+            : 'Nobody claimed it'}
       </Text>
       <View style={{ height: 10 }} />
       <Panel gold={lastResult.isBoss}>
         <Text style={styles.q}>{lastResult.question.question}</Text>
-        <Text style={styles.row}>Answered: {choice}</Text>
+        {lastResult.everyoneReveals?.length ? (
+          lastResult.everyoneReveals.map((row) => (
+            <Text key={row.playerId} style={styles.row}>
+              {row.playerName}:{' '}
+              {!row.answered
+                ? 'No answer · +0'
+                : `${row.correct ? 'Right' : 'Wrong'}${
+                    row.choiceIndex !== null ? ` · ${letters[row.choiceIndex] ?? ''}` : ''
+                  } · ${row.correct ? '+1' : '+0'}`}
+            </Text>
+          ))
+        ) : (
+          <Text style={styles.row}>Answered: {choice}</Text>
+        )}
         <Text style={styles.row}>Correct: {correctLabel}</Text>
         <Text style={styles.row}>
           Points: {lastResult.points}
-          {lastResult.isBoss ? ' · boss 3×' : ''}
+          {lastResult.isBoss && !lastResult.everyoneReveals?.length ? ' · boss 3×' : ''}
         </Text>
         <Text style={styles.row}>Response: {lastResult.responseMs} ms</Text>
         <Text style={styles.row}>Source: {lastResult.source}</Text>

@@ -12,6 +12,7 @@ const MODE_LABEL = {
   shout: 'Shout out',
   buzz: 'Buzz-in',
   turn: 'Turn based',
+  everyone: 'Everyone Answers',
 } as const;
 
 const HOST_MODE_LABEL = {
@@ -64,6 +65,9 @@ export function LobbyScreen() {
             : ''}
           {settings.earlyShoutOut && settings.answerMode === 'shout'
             ? ' Early shout-out: interrupt the host, wrong stays live.'
+            : ''}
+          {settings.answerMode === 'everyone'
+            ? ' Everyone answers, then the host taps Submit. Correct is +1. Wrong or blank is 0.'
             : ''}
         </Text>
       </Panel>

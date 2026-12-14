@@ -16,6 +16,7 @@ import { WhoSaidThatModal } from '../components/WhoSaidThatModal';
 import { WrongAttemptCard } from '../components/WrongAttemptCard';
 import { useGame } from '../context/GameContext';
 import { isEarlyAnswerArmed, isEarlyShoutArmed } from '../game/earlyShout';
+import { placeLabel } from '../game/everyoneAnswers';
 import { canAcceptAnswers } from '../game/phases';
 import { CATEGORY_LABEL } from '../data/bank';
 import { difficultyBand } from '../data/questionAccess';
@@ -51,8 +52,11 @@ export function GameScreen() {
     interruptAlert,
     wrongOverlay,
     lockoutPlayerIds,
+    questionAttempts,
+    answerOrder,
     resumeCountdown,
     tapChoice,
+    submitEveryoneRound,
     buzzIn,
     claimAnswer,
     listenNow,
@@ -99,10 +103,18 @@ export function GameScreen() {
     canAcceptAnswers(phase, earlyTap) && !paused && (!hostSpeaking || earlyTap);
   const acceptingVoice =
     canAcceptAnswers(phase, earlyVoice) && !paused && (!hostSpeaking || earlyVoice);
+  const everyoneMode = settings.answerMode === 'everyone';
+  const answeredIds = new Set(
+    questionAttempts
+      .filter((attempt) => attempt.questionId === current.question_id)
+      .map((attempt) => attempt.playerId),
+  );
+  const activeAlreadyAnswered = Boolean(turnPlayerId && answeredIds.has(turnPlayerId));
   const choicesLocked =
     locked ||
     !acceptingTaps ||
     (settings.answerMode === 'buzz' && !buzzedPlayerId) ||
+    (everyoneMode && (!turnPlayerId || activeAlreadyAnswered)) ||
     Boolean(whoSaidThat) ||
     clickerOpen;
 
@@ -145,7 +157,9 @@ export function GameScreen() {
       ) : null}
       <Scoreboard
         players={seated}
-        highlightId={settings.answerMode === 'turn' ? turnPlayerId : buzzedPlayerId}
+        highlightId={
+          settings.answerMode === 'turn' || everyoneMode ? turnPlayerId : buzzedPlayerId
+        }
         preserveOrder
       />
       <View style={{ height: 12 }} />
@@ -159,13 +173,39 @@ export function GameScreen() {
           {current.question_type !== 'MULTIPLE_CHOICE' ? (
             <Text style={styles.tag}>{current.question_type.replace('_', ' ')}</Text>
           ) : null}
-          {isBoss ? <Text style={styles.boss}>BOSS ROUND · {multiplier}×</Text> : null}
+          {isBoss ? (
+            <Text style={styles.boss}>
+              {everyoneMode ? 'BOSS ROUND' : `BOSS ROUND · ${multiplier}×`}
+            </Text>
+          ) : null}
         </View>
         <Text style={styles.prompt}>{current.question}</Text>
       </Panel>
 
       {settings.answerMode === 'turn' ? (
         <Text style={styles.hint}>Turn: {turnPlayer ? `${turnPlayer.emoji} ${turnPlayer.name}` : '—'}</Text>
+      ) : null}
+      {everyoneMode ? (
+        <View style={styles.order}>
+          <Text style={styles.orderTitle}>ANSWER ORDER</Text>
+          {answerOrder.map((playerId, index) => {
+            const player = seated.find((entry) => entry.id === playerId);
+            const lockedIn = answeredIds.has(playerId);
+            const answering = playerId === turnPlayerId && !lockedIn;
+            return (
+              <Text
+                key={playerId}
+                style={[styles.orderRow, answering && styles.orderActive]}
+              >
+                {placeLabel(index)} {player ? `${player.emoji} ${player.name}` : 'Player'}
+                {lockedIn ? ' · Locked' : answering ? ' · Answering' : ''}
+              </Text>
+            );
+          })}
+          <Text style={styles.hint}>
+            Right or wrong stays hidden until Submit. A miss or a blank is 0, never minus.
+          </Text>
+        </View>
       ) : null}
       {lockoutPlayerIds.length ? (
         <Text style={styles.hint}>
@@ -176,7 +216,13 @@ export function GameScreen() {
             .join(', ')}
         </Text>
       ) : null}
-      {settings.answerMode === 'buzz' ? (
+      {everyoneMode ? (
+        <Text style={styles.hint}>
+          {turnPlayer && !activeAlreadyAnswered
+            ? `${turnPlayer.emoji} ${turnPlayer.name}'s turn. Voice or tap. Then the host taps Submit.`
+            : 'Tap Submit to lock the round. Anyone still waiting scores 0.'}
+        </Text>
+      ) : settings.answerMode === 'buzz' ? (
         <Text style={styles.hint}>
           {buzzed ? `${buzzed.emoji} ${buzzed.name} buzzed in` : 'Buzz after the host finishes'}
         </Text>
@@ -237,6 +283,12 @@ export function GameScreen() {
         />
       ) : null}
 
+      {everyoneMode ? (
+        <>
+          <View style={{ height: 12 }} />
+          <PrimaryButton label="Submit" onPress={submitEveryoneRound} />
+        </>
+      ) : null}
       <View style={{ height: 12 }} />
       <HostBar
         line={listening ? `${hostLine} · listening` : hostLine}
@@ -283,6 +335,7 @@ export function GameScreen() {
         choiceLabel={current.choices[whoSaidThat?.choiceIndex ?? 0] ?? ''}
         players={livePlayers.filter((p) => !lockoutPlayerIds.includes(p.id) || p.isAi)}
         onClaim={claimAnswer}
+        defaultPlayerId={everyoneMode ? turnPlayerId : null}
       />
       <ExitGameModal
         visible={leaveOpen}
@@ -374,6 +427,25 @@ const styles = StyleSheet.create({
   hint: {
     color: colors.muted,
     marginVertical: 10,
+  },
+  order: {
+    marginTop: 8,
+    marginBottom: 4,
+    gap: 4,
+  },
+  orderTitle: {
+    color: colors.gold,
+    fontWeight: '800',
+    letterSpacing: 1.2,
+    fontSize: 12,
+  },
+  orderRow: {
+    color: colors.muted,
+    fontWeight: '700',
+    fontSize: 16,
+  },
+  orderActive: {
+    color: colors.white,
   },
   buzzRow: {
     flexDirection: 'row',
