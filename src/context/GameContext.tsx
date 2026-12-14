@@ -32,6 +32,16 @@ import {
   lockoutsAfterWrong,
   resetLockouts,
 } from '../game/attemptEngine';
+import {
+  attributeEveryoneAttempt,
+  everyoneListeningReady,
+  everyoneRevealLine,
+  everyoneRosterIds,
+  nextUnansweredIndex,
+  revealEveryoneRound,
+  shuffleAnswerOrder,
+  turnAnnouncement,
+} from '../game/everyoneAnswers';
 import { createGameSession, GAME_SESSION_SAVE_VERSION, isResumable } from '../game/gameSession';
 import {
   bannerFor,
@@ -189,6 +199,7 @@ interface GameContextValue {
   ttsFailed: boolean;
   interruptAlert: boolean;
   questionAttempts: QuestionAttempt[];
+  answerOrder: string[];
   lockoutPlayerIds: string[];
   wrongOverlay: QuestionAttempt | null;
   resumeCountdown: number | null;
@@ -218,6 +229,7 @@ interface GameContextValue {
   finishVoiceCheck: () => void;
   startMatch: () => void;
   submitAnswer: (playerId: string, choiceIndex: number, source: AnswerSource) => void;
+  submitEveryoneRound: () => void;
   tapChoice: (choiceIndex: number) => void;
   buzzIn: (playerId: string) => void;
   claimAnswer: (playerId: string) => void;
@@ -324,6 +336,8 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const [voiceProfiles, setVoiceProfiles] = useState<VoiceProfile[]>([]);
   const [interruptAlert, setInterruptAlert] = useState(false);
   const [questionAttempts, setQuestionAttempts] = useState<QuestionAttempt[]>([]);
+  const [answerOrder, setAnswerOrder] = useState<string[]>([]);
+  const [everyoneTurnIndex, setEveryoneTurnIndex] = useState(0);
   const [lockoutPlayerIds, setLockoutPlayerIds] = useState<string[]>([]);
   const [wrongOverlay, setWrongOverlay] = useState<QuestionAttempt | null>(null);
   const [resumeCountdown, setResumeCountdown] = useState<number | null>(null);
@@ -388,6 +402,24 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const resumeTimeLeftRef = useRef<number | null>(null);
   const listenBufferRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const overlayTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const answerOrderRef = useRef<string[]>([]);
+  const everyoneTurnRef = useRef(0);
+  const previousFirstRef = useRef<string | null>(null);
+  const everyoneClosedRef = useRef(false);
+  const announceTurnRef = useRef<(liveSession: string, question: Question) => void>(() => undefined);
+  const lockEveryoneRef = useRef<
+    (input: {
+      player: Player | null;
+      choiceIndex: number | null;
+      source: AnswerSource;
+      responseMs: number;
+      timedOut: boolean;
+      correctOverride?: boolean;
+      sessionId: string;
+      speakerConfidence?: number | null;
+    }) => void
+  >(() => undefined);
+  const submitEveryoneRef = useRef<(reveal?: boolean) => void>(() => undefined);
 
   playersRef.current = players;
   settingsRef.current = settings;
@@ -407,11 +439,16 @@ export function GameProvider({ children }: { children: ReactNode }) {
   questionTotalRef.current = settings.questionCount;
   voiceProfilesRef.current = voiceProfiles;
   attemptsRef.current = questionAttempts;
+  answerOrderRef.current = answerOrder;
+  everyoneTurnRef.current = everyoneTurnIndex;
   lockoutsRef.current = lockoutPlayerIds;
   eventLogRef.current = eventLog;
   timeLeftRef.current = timeLeft;
 
-  const turnPlayerId = players[turnIndex % Math.max(players.length, 1)]?.id ?? null;
+  const turnPlayerId =
+    settings.answerMode === 'everyone'
+      ? (answerOrder[everyoneTurnIndex] ?? null)
+      : (players[turnIndex % Math.max(players.length, 1)]?.id ?? null);
   const multiplier = isBoss ? 3 : 1;
 
   const logEvent = useCallback((type: GameEventType, detail?: string) => {
@@ -604,6 +641,9 @@ export function GameProvider({ children }: { children: ReactNode }) {
       questionSessionId: sessionIdRef.current,
       hostLine: '',
       tiebreakActive: tiebreakRef.current,
+      answerOrder: [...answerOrderRef.current],
+      everyoneTurnIndex: everyoneTurnRef.current,
+      previousFirstPlayerId: previousFirstRef.current,
     };
   }, []);
 
@@ -813,6 +853,17 @@ export function GameProvider({ children }: { children: ReactNode }) {
       speakerConfidence?: number | null;
     }) => {
       if (!isCurrentSession(input.sessionId)) {
+        return;
+      }
+      if (settingsRef.current.answerMode === 'everyone') {
+        if (input.source === 'skip' || input.source === 'host') {
+          submitEveryoneRef.current(input.source === 'host');
+          return;
+        }
+        if (input.source === 'timeout' || !input.player) {
+          return;
+        }
+        lockEveryoneRef.current(input);
         return;
       }
       const question = currentRef.current;
@@ -1057,6 +1108,13 @@ export function GameProvider({ children }: { children: ReactNode }) {
         }
       }
 
+      if (cfg.answerMode === 'everyone' && (source === 'tap' || source === 'ai')) {
+        const active = answerOrderRef.current[everyoneTurnRef.current];
+        if (active && active !== playerId) {
+          return;
+        }
+      }
+
       if (cfg.answerMode === 'buzz' && source !== 'ai') {
         if (!buzzedRef.current) {
           buzzedRef.current = playerId;
@@ -1153,13 +1211,15 @@ export function GameProvider({ children }: { children: ReactNode }) {
         transcript: 'Tapped answer',
         choiceIndex,
         suggestedPlayerId:
-          cfg.answerMode === 'turn'
-            ? (roster[turnRef.current % roster.length]?.id ?? null)
-            : cfg.answerMode === 'buzz'
-              ? buzzedRef.current
-              : roster.filter((p) => !p.isAi).length === 1
-                ? (roster.find((p) => !p.isAi)?.id ?? null)
-                : null,
+          cfg.answerMode === 'everyone'
+            ? (answerOrderRef.current[everyoneTurnRef.current] ?? null)
+            : cfg.answerMode === 'turn'
+              ? (roster[turnRef.current % roster.length]?.id ?? null)
+              : cfg.answerMode === 'buzz'
+                ? buzzedRef.current
+                : roster.filter((p) => !p.isAi).length === 1
+                  ? (roster.find((p) => !p.isAi)?.id ?? null)
+                  : null,
         suggestedCorrect: judgeChoice(currentRef.current!, choiceIndex),
         responseMs,
         overlap: 'SINGLE',
@@ -1170,6 +1230,13 @@ export function GameProvider({ children }: { children: ReactNode }) {
         return;
       }
 
+      if (cfg.answerMode === 'everyone') {
+        const active = answerOrderRef.current[everyoneTurnRef.current];
+        if (active) {
+          submitAnswer(active, choiceIndex, 'tap');
+        }
+        return;
+      }
       if (cfg.answerMode === 'turn') {
         const currentTurn = roster[turnRef.current % roster.length];
         if (currentTurn && !currentTurn.isAi) {
@@ -1251,6 +1318,35 @@ export function GameProvider({ children }: { children: ReactNode }) {
       );
 
       const cfg = settingsRef.current;
+      if (cfg.answerMode === 'everyone') {
+        const active = answerOrderRef.current[everyoneTurnRef.current] ?? null;
+        const confident =
+          Boolean(pending.suggestedPlayerId) &&
+          !shouldAskWhoSaidThat(guess) &&
+          guess.confidence >= SPEAKER_AUTO_THRESHOLD;
+        const decision = attributeEveryoneAttempt({
+          activePlayerId: active,
+          identifiedPlayerId: pending.suggestedPlayerId,
+          confident,
+          source: 'voice',
+        });
+        if (usesClicker(cfg.hostMode) || pending.overlap === 'MULTIPLE_SPEAKERS' || decision.askWho) {
+          if (usesClicker(cfg.hostMode) || pending.overlap === 'MULTIPLE_SPEAKERS') {
+            openClicker({
+              ...pending,
+              suggestedPlayerId: decision.playerId,
+            });
+          } else {
+            openWhoSaidThat(pending.choiceIndex, text);
+          }
+          return;
+        }
+        if (decision.playerId) {
+          logEvent('SPEAKER_IDENTIFIED', decision.playerId);
+          submitAnswer(decision.playerId, pending.choiceIndex, 'voice');
+        }
+        return;
+      }
       if (usesClicker(cfg.hostMode) || pending.overlap === 'MULTIPLE_SPEAKERS') {
         openClicker({
           ...pending,
@@ -1420,6 +1516,19 @@ export function GameProvider({ children }: { children: ReactNode }) {
             return;
           }
         }
+        if (mode === 'everyone') {
+          const active = answerOrderRef.current[everyoneTurnRef.current];
+          if (active !== bot.id) {
+            return;
+          }
+          if (
+            attemptsRef.current.some(
+              (attempt) => attempt.questionId === question.question_id && attempt.playerId === bot.id,
+            )
+          ) {
+            return;
+          }
+        }
         const hits = Math.random() < aiAccuracy(settingsRef.current.difficulty);
         const correctIndex = correctChoiceIndex(question);
         const wrongPool = question.choices
@@ -1469,6 +1578,306 @@ export function GameProvider({ children }: { children: ReactNode }) {
     },
     [applyPhase, beginListening, isCurrentSession, logEvent, scheduleAi],
   );
+
+  const announceTurnThenListen = useCallback(
+    (liveSession: string, question: Question) => {
+      if (!isCurrentSession(liveSession) || everyoneClosedRef.current) {
+        return;
+      }
+      const order = answerOrderRef.current;
+      const index = everyoneTurnRef.current;
+      const playerId = order[index];
+      const player = playersRef.current.find((entry) => entry.id === playerId);
+      const answered = new Set(
+        attemptsRef.current
+          .filter((attempt) => attempt.questionId === question.question_id)
+          .map((attempt) => attempt.playerId),
+      );
+      if (!player || (playerId && answered.has(playerId))) {
+        const next = playerId
+          ? nextUnansweredIndex(order, answered, index, playerId)
+          : null;
+        if (next === null) {
+          hostSpeakingRef.current = false;
+          setHostSpeaking(false);
+          setHostLine('Everyone is locked in. Tap Submit.');
+          applyPhase('WAITING_FOR_ANSWERS');
+          return;
+        }
+        everyoneTurnRef.current = next;
+        setEveryoneTurnIndex(next);
+        announceTurnRef.current(liveSession, question);
+        return;
+      }
+      const line = turnAnnouncement(player.name, index);
+      setHostLine(line);
+      hostSpeakingRef.current = true;
+      setHostSpeaking(true);
+      applyPhase('HOST_SPEAKING');
+      void closePlayerMic();
+      setListening(false);
+      logEvent('TTS_STARTED', line);
+      void (async () => {
+        const sayOutcome = await hostSay(line, ttsRequest(liveSession));
+        if (!isCurrentSession(liveSession) || everyoneClosedRef.current) {
+          return;
+        }
+        hostSpeakingRef.current = false;
+        setHostSpeaking(false);
+        if (everyoneListeningReady(sayOutcome)) {
+          unlockListening(liveSession, question);
+          return;
+        }
+        if (sayOutcome === 'stopped') {
+          applyPhase('HOST_STOPPED');
+          logEvent('TTS_STOPPED');
+          return;
+        }
+        applyPhase('TTS_ERROR');
+        setTtsFailed(true);
+        logEvent('TTS_ERROR', sayOutcome);
+        setHostLine('Host voice failed. Retry, or read it yourself and start listening.');
+      })();
+    },
+    [applyPhase, isCurrentSession, logEvent, ttsRequest, unlockListening],
+  );
+  announceTurnRef.current = announceTurnThenListen;
+
+  const lockEveryoneAnswer = useCallback(
+    (input: {
+      player: Player | null;
+      choiceIndex: number | null;
+      source: AnswerSource;
+      responseMs: number;
+      timedOut: boolean;
+      correctOverride?: boolean;
+      sessionId: string;
+      speakerConfidence?: number | null;
+    }) => {
+      if (everyoneClosedRef.current || lockedRef.current || !input.player) {
+        return;
+      }
+      if (!isCurrentSession(input.sessionId)) {
+        return;
+      }
+      const question = currentRef.current;
+      if (!question) {
+        return;
+      }
+      const already = attemptsRef.current.some(
+        (attempt) =>
+          attempt.questionId === question.question_id && attempt.playerId === input.player?.id,
+      );
+      if (already) {
+        setHostLine(`${input.player.name} is already locked in.`);
+        return;
+      }
+      const correct = input.correctOverride ?? judgeChoice(question, input.choiceIndex);
+      const recorded = createAttempt({
+        question,
+        player: input.player,
+        choiceIndex: input.choiceIndex,
+        isCorrect: correct,
+        responseTimeMs: input.responseMs,
+        inputSource: input.source,
+        speakerConfidence: input.speakerConfidence,
+        priorAttempts: attemptsRef.current,
+      });
+      const nextAttempts = [...attemptsRef.current, recorded];
+      attemptsRef.current = nextAttempts;
+      setQuestionAttempts(nextAttempts);
+      logEvent('ATTEMPT_RECORDED', `${recorded.playerName} locked in`);
+      setWhoSaidThat(null);
+      whoRef.current = null;
+      setClickerOpen(false);
+      clickerOpenRef.current = false;
+      setPendingAnswer(null);
+      pendingAnswerRef.current = null;
+      pendingClaimRef.current = null;
+      setClickerWhoState(null);
+      setClickerCorrectState(null);
+      setInterruptAlert(false);
+      interruptRef.current = false;
+      clearAiTimer();
+      void closePlayerMic();
+      setListening(false);
+      const answered = new Set(
+        nextAttempts
+          .filter((attempt) => attempt.questionId === question.question_id)
+          .map((attempt) => attempt.playerId),
+      );
+      const next = nextUnansweredIndex(
+        answerOrderRef.current,
+        answered,
+        everyoneTurnRef.current,
+        input.player.id,
+      );
+      persistSessionRef.current();
+      hostSpeakingRef.current = true;
+      setHostSpeaking(true);
+      if (next === null) {
+        const line = `${input.player.name} is locked in. Tap Submit to reveal.`;
+        setHostLine(line);
+        applyPhase('HOST_SPEAKING');
+        void (async () => {
+          const outcome = await hostSay(line, ttsRequest(input.sessionId));
+          if (!isCurrentSession(input.sessionId) || everyoneClosedRef.current) {
+            return;
+          }
+          hostSpeakingRef.current = false;
+          setHostSpeaking(false);
+          if (everyoneListeningReady(outcome)) {
+            applyPhase('WAITING_FOR_ANSWERS');
+          }
+        })();
+        return;
+      }
+      everyoneTurnRef.current = next;
+      setEveryoneTurnIndex(next);
+      const nextPlayer = playersRef.current.find(
+        (entry) => entry.id === answerOrderRef.current[next],
+      );
+      const line = nextPlayer
+        ? `${input.player.name} is locked in. ${turnAnnouncement(nextPlayer.name, next)}`
+        : `${input.player.name} is locked in.`;
+      setHostLine(line);
+      applyPhase('HOST_SPEAKING');
+      logEvent('TTS_STARTED', line);
+      void (async () => {
+        const outcome = await hostSay(line, ttsRequest(input.sessionId));
+        if (!isCurrentSession(input.sessionId) || everyoneClosedRef.current) {
+          return;
+        }
+        hostSpeakingRef.current = false;
+        setHostSpeaking(false);
+        if (everyoneListeningReady(outcome)) {
+          unlockListening(input.sessionId, question);
+          return;
+        }
+        if (outcome === 'stopped') {
+          applyPhase('HOST_STOPPED');
+          logEvent('TTS_STOPPED');
+          return;
+        }
+        applyPhase('TTS_ERROR');
+        setTtsFailed(true);
+        logEvent('TTS_ERROR', outcome);
+        setHostLine('Host voice failed. Retry, or read it yourself and start listening.');
+      })();
+    },
+    [applyPhase, clearAiTimer, isCurrentSession, logEvent, ttsRequest, unlockListening],
+  );
+  lockEveryoneRef.current = lockEveryoneAnswer;
+
+  const submitEveryoneRound = useCallback(
+    (reveal = false) => {
+      if (settingsRef.current.answerMode !== 'everyone' || everyoneClosedRef.current) {
+        return;
+      }
+      const question = currentRef.current;
+      if (!question) {
+        return;
+      }
+      everyoneClosedRef.current = true;
+      lockedRef.current = true;
+      setLocked(true);
+      clearAiTimer();
+      clearFeedbackTimer();
+      void closePlayerMic();
+      void stopHostVoice();
+      setListening(false);
+      hostSpeakingRef.current = false;
+      setHostSpeaking(false);
+      timerArmedRef.current = false;
+      setWhoSaidThat(null);
+      whoRef.current = null;
+      setClickerOpen(false);
+      clickerOpenRef.current = false;
+      setPendingAnswer(null);
+      pendingAnswerRef.current = null;
+      pendingClaimRef.current = null;
+      const attempts = attemptsRef.current
+        .filter((attempt) => attempt.questionId === question.question_id)
+        .map((attempt) => ({
+          playerId: attempt.playerId,
+          choiceIndex: attempt.answerChoice,
+          isCorrect: attempt.isCorrect,
+          inputSource: attempt.inputSource,
+        }));
+      const scored = revealEveryoneRound(playersRef.current, attempts);
+      playersRef.current = scored.players;
+      setPlayers(scored.players);
+      for (const row of scored.reveals) {
+        if (row.points > 0) {
+          logEvent('SCORE_UPDATED', `${row.playerName} +${row.points}`);
+        }
+      }
+      const points = scored.reveals.reduce((sum, row) => sum + row.points, 0);
+      const anyCorrect = scored.reveals.some((row) => row.correct);
+      const result: RoundResult = {
+        question,
+        playerId: null,
+        playerName: null,
+        choiceIndex: null,
+        correct: anyCorrect,
+        points,
+        responseMs: 0,
+        timedOut: false,
+        source: reveal ? 'host' : 'tap',
+        isBoss: isBossQuestion(question, isBossRef.current),
+        everyoneReveals: scored.reveals,
+      };
+      lastCorrectRef.current = anyCorrect;
+      const nextResults = [...resultsRef.current, result];
+      resultsRef.current = nextResults;
+      setResults(nextResults);
+      setLastResult(result);
+      setCanAdvance(false);
+      setScreen('ROUND_RESULT');
+      applyPhase('QUESTION_COMPLETE');
+      persistSessionRef.current();
+      const summary = everyoneRevealLine(scored.reveals);
+      const line = reveal ? `${summary} ${hostCopy.reveal(question.correct_answer)}` : summary;
+      if (reveal) {
+        logEvent('QUESTION_REVEALED', question.correct_answer);
+      }
+      applyPhase('HOST_FEEDBACK');
+      setHostLine(line);
+      hostSpeakingRef.current = true;
+      setHostSpeaking(true);
+      logEvent('HOST_RESPONSE_STARTED', line);
+      const live = sessionIdRef.current;
+      void (async () => {
+        const sayOutcome = await hostSay(line, ttsRequest(live));
+        if (!isCurrentSession(live)) {
+          return;
+        }
+        hostSpeakingRef.current = false;
+        setHostSpeaking(false);
+        logEvent('HOST_RESPONSE_FINISHED', sayOutcome);
+        applyPhase('HOST_FEEDBACK_TTS_COMPLETE');
+        clearFeedbackTimer();
+        feedbackTimerRef.current = setTimeout(() => {
+          if (!isCurrentSession(live)) {
+            return;
+          }
+          setCanAdvance(true);
+          if (settingsRef.current.hostMode === 'FULL_AI_HOST') {
+            continueAfterRoundRef.current();
+          }
+        }, FEEDBACK_PAUSE_MS);
+      })();
+    },
+    [
+      applyPhase,
+      clearAiTimer,
+      clearFeedbackTimer,
+      isCurrentSession,
+      logEvent,
+      ttsRequest,
+    ],
+  );
+  submitEveryoneRef.current = submitEveryoneRound;
 
   const resumeAfterWrong = useCallback(
     (liveSession: string, question: Question) => {
@@ -1582,6 +1991,10 @@ export function GameProvider({ children }: { children: ReactNode }) {
       }
 
       if (outcome === 'done') {
+        if (settingsRef.current.answerMode === 'everyone') {
+          announceTurnRef.current(liveSession, question);
+          return;
+        }
         unlockListening(liveSession, question);
         return;
       }
@@ -1615,6 +2028,20 @@ export function GameProvider({ children }: { children: ReactNode }) {
       setLockoutPlayerIds([]);
       setWrongOverlay(null);
       repeatingRef.current = false;
+      everyoneClosedRef.current = false;
+      if (settingsRef.current.answerMode === 'everyone') {
+        const ids = everyoneRosterIds(
+          playersRef.current,
+          tiebreakRef.current,
+          tiebreakLeadersRef.current,
+        );
+        const order = shuffleAnswerOrder(ids, previousFirstRef.current);
+        previousFirstRef.current = order[0] ?? previousFirstRef.current;
+        answerOrderRef.current = order;
+        everyoneTurnRef.current = 0;
+        setAnswerOrder(order);
+        setEveryoneTurnIndex(0);
+      }
       const live = beginSession(question.question_id);
       logEvent('NEXT_QUESTION', `${number}/${total}`);
       void readQuestion(question, number, total, live);
@@ -1663,6 +2090,8 @@ export function GameProvider({ children }: { children: ReactNode }) {
     resultsRef.current = [];
     setTurnIndex(0);
     turnRef.current = 0;
+    previousFirstRef.current = null;
+    everyoneClosedRef.current = false;
     setLastResult(null);
     setEventLog([]);
     tiebreakRef.current = false;
@@ -2097,6 +2526,25 @@ export function GameProvider({ children }: { children: ReactNode }) {
     adaptiveRef.current = session.adaptiveLevel;
     setTurnIndex(session.turnIndex);
     turnRef.current = session.turnIndex;
+    const resumeLeaders = session.tiebreakActive
+      ? detectLeaders(session.players).leaders.map((player) => player.id)
+      : [];
+    let restoredOrder = session.answerOrder ?? [];
+    let restoredTurn = session.everyoneTurnIndex ?? 0;
+    const restoredPrevious = session.previousFirstPlayerId ?? null;
+    if (session.settings.answerMode === 'everyone' && restoredOrder.length === 0) {
+      restoredOrder = shuffleAnswerOrder(
+        everyoneRosterIds(session.players, Boolean(session.tiebreakActive), resumeLeaders),
+        restoredPrevious,
+      );
+      restoredTurn = 0;
+    }
+    answerOrderRef.current = restoredOrder;
+    setAnswerOrder(restoredOrder);
+    everyoneTurnRef.current = restoredTurn;
+    setEveryoneTurnIndex(restoredTurn);
+    previousFirstRef.current = restoredOrder[0] ?? restoredPrevious;
+    everyoneClosedRef.current = false;
     setIsBoss(session.isBoss);
     isBossRef.current = session.isBoss;
     setEventLog(session.eventLog);
@@ -2305,14 +2753,16 @@ export function GameProvider({ children }: { children: ReactNode }) {
       setTimeLeft((prev) => {
         if (prev <= 1) {
           clearInterval(id);
-          resolveRound({
-            player: null,
-            choiceIndex: null,
-            source: 'timeout',
-            responseMs: settingsRef.current.timerSeconds * 1000,
-            timedOut: true,
-            sessionId: sessionIdRef.current,
-          });
+          if (settingsRef.current.answerMode !== 'everyone') {
+            resolveRound({
+              player: null,
+              choiceIndex: null,
+              source: 'timeout',
+              responseMs: settingsRef.current.timerSeconds * 1000,
+              timedOut: true,
+              sessionId: sessionIdRef.current,
+            });
+          }
           return 0;
         }
         return prev - 1;
@@ -2376,6 +2826,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
       ttsFailed,
       interruptAlert,
       questionAttempts,
+      answerOrder,
       lockoutPlayerIds,
       wrongOverlay,
       resumeCountdown,
@@ -2402,6 +2853,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
       finishVoiceCheck,
       startMatch,
       submitAnswer,
+      submitEveryoneRound,
       tapChoice,
       buzzIn,
       claimAnswer,
@@ -2483,6 +2935,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
       playAgain,
       players,
       questionAttempts,
+      answerOrder,
       questionNumber,
       rematch,
       removePlayer,
@@ -2508,6 +2961,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
       startMatch,
       stopHostSpeaking,
       submitAnswer,
+      submitEveryoneRound,
       tapChoice,
       tiebreakActive,
       tiebreakLeaderIds,

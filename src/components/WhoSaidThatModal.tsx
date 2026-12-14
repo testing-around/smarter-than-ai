@@ -11,6 +11,8 @@ interface Props {
   choiceLabel: string;
   players: Player[];
   onClaim: (playerId: string) => void;
+  /** Active turn in Everyone Answers. Still requires a claim when the speaker is unsure. */
+  defaultPlayerId?: string | null;
 }
 
 export function WhoSaidThatModal({
@@ -20,7 +22,17 @@ export function WhoSaidThatModal({
   choiceLabel,
   players,
   onClaim,
+  defaultPlayerId = null,
 }: Props) {
+  const ordered = defaultPlayerId
+    ? [
+        ...players.filter((player) => player.id === defaultPlayerId),
+        ...players.filter((player) => player.id !== defaultPlayerId),
+      ]
+    : players;
+  const fallback =
+    ordered.find((player) => player.id === defaultPlayerId && !player.isAi) ??
+    ordered.find((player) => !player.isAi);
   return (
     <Modal visible={visible} transparent animationType="fade">
       <View style={styles.backdrop}>
@@ -37,7 +49,7 @@ export function WhoSaidThatModal({
             {transcript ? <Text style={styles.transcript}>“{transcript}”</Text> : null}
           </View>
           <View style={styles.claims}>
-            {players
+            {ordered
               .filter((p) => !p.isAi)
               .map((player) => (
                 <Pressable
@@ -52,12 +64,13 @@ export function WhoSaidThatModal({
               ))}
           </View>
           <PrimaryButton
-            label="It was me — first human"
+            label={
+              defaultPlayerId && fallback ? `It was ${fallback.name}` : 'It was me — first human'
+            }
             variant="ghost"
             onPress={() => {
-              const first = players.find((p) => !p.isAi);
-              if (first) {
-                onClaim(first.id);
+              if (fallback) {
+                onClaim(fallback.id);
               }
             }}
           />

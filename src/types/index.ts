@@ -61,7 +61,7 @@ export type QuestionType =
 
 export type DifficultyBand = 'easy' | 'medium' | 'hard';
 export type GameDifficulty = 'easy' | 'adaptive' | 'hard';
-export type AnswerMode = 'shout' | 'buzz' | 'turn';
+export type AnswerMode = 'shout' | 'buzz' | 'turn' | 'everyone';
 export type QuestionCount = 5 | 10 | 20;
 export type AnswerSource =
   | 'tap'
@@ -332,6 +332,12 @@ export interface GameSession {
   questionSessionId: string;
   hostLine: string;
   tiebreakActive?: boolean;
+  /** Shuffled player ids for the live Everyone Answers question. */
+  answerOrder: string[];
+  /** Index into answerOrder for the player whose turn it is. */
+  everyoneTurnIndex: number;
+  /** First player on the previous question, so the next shuffle can avoid a repeat. */
+  previousFirstPlayerId: string | null;
 }
 
 export interface GameSessionSummary {
@@ -357,6 +363,15 @@ export interface RoundResult {
   source: AnswerSource;
   isBoss: boolean;
   overridden?: boolean;
+  /** Present after Submit in Everyone Answers. Hidden until then. */
+  everyoneReveals?: {
+    playerId: string;
+    playerName: string;
+    choiceIndex: number | null;
+    correct: boolean;
+    points: number;
+    answered: boolean;
+  }[];
 }
 
 export interface LeaderboardRow {
