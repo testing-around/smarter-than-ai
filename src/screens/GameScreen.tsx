@@ -16,7 +16,7 @@ import { WhoSaidThatModal } from '../components/WhoSaidThatModal';
 import { WrongAttemptCard } from '../components/WrongAttemptCard';
 import { useGame } from '../context/GameContext';
 import { isEarlyAnswerArmed, isEarlyShoutArmed } from '../game/earlyShout';
-import { placeLabel } from '../game/everyoneAnswers';
+import { everyoneChoicesOpen, everyoneTurnBanner, everyoneTurnSeconds, placeLabel } from '../game/everyoneAnswers';
 import { canAcceptAnswers } from '../game/phases';
 import { CATEGORY_LABEL } from '../data/bank';
 import { difficultyBand } from '../data/questionAccess';
@@ -111,11 +111,15 @@ export function GameScreen() {
     .reverse()
     .find((attempt) => attempt.questionId === current.question_id);
   const lastLockedName = lastLockedAttempt?.playerName ?? null;
-  const betweenTurns = everyoneMode && Boolean(lastLockedName) && !allLocked;
-  const acceptingTaps =
-    (canAcceptAnswers(phase, earlyTap) || betweenTurns) &&
-    !paused &&
-    (!hostSpeaking || earlyTap || betweenTurns);
+  const acceptingTaps = everyoneMode
+    ? everyoneChoicesOpen({
+        activePlayerId: turnPlayerId,
+        answered: activeAlreadyAnswered,
+        paused,
+        identifying: Boolean(whoSaidThat) || clickerOpen,
+        roundClosed: locked,
+      })
+    : canAcceptAnswers(phase, earlyTap) && !paused && (!hostSpeaking || earlyTap);
   const acceptingVoice =
     canAcceptAnswers(phase, earlyVoice) && !paused && (!hostSpeaking || earlyVoice);
   const choicesLocked =
@@ -126,7 +130,10 @@ export function GameScreen() {
     Boolean(whoSaidThat) ||
     clickerOpen;
 
-  const timerArmed = phase === 'LISTENING_FOR_PLAYERS';
+  const turnSeconds = everyoneTurnSeconds(settings.everyoneTurnSeconds);
+  const timerArmed = everyoneMode
+    ? !hostSpeaking && !allLocked && (phase === 'WAITING_FOR_ANSWERS' || phase === 'LISTENING_FOR_PLAYERS')
+    : phase === 'LISTENING_FOR_PLAYERS';
   const timerColor =
     !timerArmed ? colors.muted : timeLeft <= 3 ? colors.red : timeLeft <= 6 ? colors.gold : colors.cyan;
   const showTtsRecovery = phase === 'TTS_ERROR' || phase === 'HOST_STOPPED';
@@ -141,7 +148,27 @@ export function GameScreen() {
           {timerArmed ? `${timeLeft}s` : '—'}
         </Text>
       </View>
-      <PhaseBanner banner={banner} />
+      {everyoneMode && turnPlayer && !allLocked ? (
+        <View style={styles.turnBanner}>
+          <Text style={styles.turnEmoji}>{turnPlayer.emoji}</Text>
+          <Text style={styles.turnName}>{everyoneTurnBanner(turnPlayer.name, turnPlayer.emoji)}</Text>
+          <View style={styles.turnTrack}>
+            <View
+              style={[
+                styles.turnFill,
+                {
+                  width: `${timerArmed ? Math.max(0, Math.min(100, (timeLeft / turnSeconds) * 100)) : 0}%`,
+                },
+              ]}
+            />
+          </View>
+          <Text style={styles.turnClock}>
+            {timerArmed ? `${timeLeft}s` : hostSpeaking ? 'Host speaking' : '—'}
+          </Text>
+        </View>
+      ) : (
+        <PhaseBanner banner={banner} />
+      )}
       {everyoneMode && lastLockedName ? (
         <View style={styles.alert}>
           <Text style={styles.alertTitle}>{lastLockedName} locked in ✓</Text>
@@ -226,7 +253,7 @@ export function GameScreen() {
             {allLocked
               ? 'Round ready. Tap Submit to reveal. Right answers are +1. Misses stay at 0.'
               : hostSpeaking
-                ? 'Host is announcing the next player. Right or wrong stays hidden.'
+                ? `Host is speaking. Tap a choice for ${turnPlayer?.name ?? 'this player'} — it still locks in.`
                 : 'Right or wrong stays hidden until Submit. A miss or a blank is 0, never minus.'}
           </Text>
           <PrimaryButton
@@ -471,6 +498,44 @@ const styles = StyleSheet.create({
   },
   orderActive: {
     color: colors.white,
+  },
+  turnBanner: {
+    backgroundColor: colors.panel,
+    borderColor: colors.gold,
+    borderWidth: 2,
+    borderRadius: 16,
+    paddingVertical: 12,
+    paddingHorizontal: 14,
+    marginBottom: 10,
+    alignItems: 'center',
+  },
+  turnEmoji: {
+    fontSize: 36,
+  },
+  turnName: {
+    color: colors.gold,
+    fontWeight: '900',
+    fontSize: 28,
+    letterSpacing: 1,
+    textAlign: 'center',
+    marginTop: 4,
+  },
+  turnTrack: {
+    marginTop: 10,
+    height: 10,
+    width: '100%',
+    borderRadius: 6,
+    backgroundColor: colors.panel2,
+    overflow: 'hidden',
+  },
+  turnFill: {
+    height: '100%',
+    backgroundColor: colors.cyan,
+  },
+  turnClock: {
+    color: colors.white,
+    fontWeight: '800',
+    marginTop: 6,
   },
   buzzRow: {
     flexDirection: 'row',

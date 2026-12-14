@@ -11,6 +11,7 @@ export const DEFAULT_SETTINGS: GameSettings = {
   answerMode: 'shout',
   difficulty: 'adaptive',
   timerSeconds: 15,
+  everyoneTurnSeconds: 20,
   voiceEnabled: true,
   beatTheAi: false,
   hostVoice: 'british-female',

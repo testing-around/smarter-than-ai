@@ -163,6 +163,30 @@ export function SetupScreen() {
         ]}
       />
 
+      {settings.answerMode === 'everyone' ? (
+        <>
+          <Text style={styles.section}>TURN TIMER</Text>
+          <ChipSelect<number>
+            value={settings.everyoneTurnSeconds ?? 20}
+            onChange={(everyoneTurnSeconds) =>
+              patchSettings({
+                everyoneTurnSeconds: everyoneTurnSeconds as 10 | 15 | 20 | 30,
+              })
+            }
+            options={[
+              { value: 10, label: '10s' },
+              { value: 15, label: '15s' },
+              { value: 20, label: '20s' },
+              { value: 30, label: '30s' },
+            ]}
+          />
+          <Text style={styles.modeHint}>
+            Each player gets this long after the host finishes announcing them. Time's up is no
+            answer and 0 points.
+          </Text>
+        </>
+      ) : null}
+
       <Text style={styles.section}>TIMER</Text>
       <ChipSelect<number>
         value={settings.timerSeconds}
