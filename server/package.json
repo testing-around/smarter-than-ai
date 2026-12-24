@@ -1,0 +1,14 @@
+{
+  "name": "smarter-then-ai-room-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Self-hosted room server for Smarter Then AI multi-device play",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test rooms.test.js server.test.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.3"
+  }
+}

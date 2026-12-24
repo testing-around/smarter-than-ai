@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Smarter Then AI</title>
+    <style>
+      :root {
+        --bg: #07111f;
+        --panel: #101c2e;
+        --panel2: #14243b;
+        --border: #243a5c;
+        --white: #f8fafc;
+        --muted: #9cb0ca;
+        --cyan: #36d1dc;
+        --gold: #f3c969;
+        --green: #42d392;
+        --red: #ff6b6b;
+        --purple: #7c5cfc;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        min-height: 100%;
+        background: var(--bg);
+        color: var(--white);
+        font-family: ui-rounded, "Segoe UI", system-ui, sans-serif;
+      }
+      body { padding: 20px 16px 40px; }
+      main { max-width: 520px; margin: 0 auto; }
+      .kicker { color: var(--cyan); letter-spacing: 3px; font-weight: 800; font-size: 12px; }
+      h1 { margin: 6px 0 8px; font-size: 32px; line-height: 1.05; }
+      p { color: var(--muted); line-height: 1.45; }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 16px;
+        margin: 12px 0;
+      }
+      label { display: block; color: var(--muted); font-weight: 700; margin: 10px 0 6px; }
+      input {
+        width: 100%;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--panel2);
+        color: var(--white);
+        font-size: 18px;
+        font-weight: 700;
+        padding: 12px;
+      }
+      .emojis { display: flex; flex-wrap: wrap; gap: 8px; }
+      .emojis button {
+        font-size: 26px;
+        background: transparent;
+        border: 0;
+        opacity: 0.4;
+        padding: 4px;
+      }
+      .emojis button.on { opacity: 1; outline: 2px solid var(--gold); border-radius: 10px; }
+      .btn {
+        width: 100%;
+        border: 0;
+        border-radius: 16px;
+        padding: 16px;
+        font-size: 18px;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--gold), #e0a93a);
+        color: var(--bg);
+        margin-top: 14px;
+      }
+      .btn:disabled { opacity: 0.45; }
+      .choice {
+        width: 100%;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        text-align: left;
+        background: var(--panel2);
+        color: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 16px;
+        margin-top: 10px;
+        min-height: 64px;
+        font-size: 18px;
+        font-weight: 700;
+      }
+      .letter {
+        width: 32px;
+        height: 32px;
+        border-radius: 16px;
+        background: var(--purple);
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+      }
+      .choice span:last-child { flex: 1; overflow-wrap: anywhere; }
+      .bar {
+        height: 10px;
+        background: var(--panel2);
+        border-radius: 999px;
+        overflow: hidden;
+        margin: 10px 0;
+      }
+      .fill { height: 100%; background: var(--cyan); width: 100%; }
+      .ok { color: var(--green); font-weight: 800; }
+      .bad { color: var(--red); font-weight: 800; }
+      .row { display: flex; gap: 10px; align-items: center; padding: 8px 0; }
+      .row .name { flex: 1; font-weight: 800; }
+      .muted { color: var(--muted); }
+      .hidden { display: none; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="kicker">SMARTER THEN AI</div>
+      <h1 id="title">Join the game</h1>
+      <p id="subtitle">Type the room code, pick a name, and tap Join Game.</p>
+
+      <section id="join" class="card">
+        <label for="code">Room code</label>
+        <input id="code" maxlength="4" autocapitalize="characters" value="__ROOM_CODE__" />
+        <label for="name">Your name</label>
+        <input id="name" maxlength="18" placeholder="Player name" />
+        <label>Avatar</label>
+        <div class="emojis" id="emojis"></div>
+        <button class="btn" id="joinBtn">Join Game</button>
+        <p id="joinError" class="bad"></p>
+      </section>
+
+      <section id="lobby" class="card hidden">
+        <p class="ok">You're in! Waiting for host to start...</p>
+        <div id="lobbyPlayers"></div>
+      </section>
+
+      <section id="play" class="hidden">
+        <div class="card">
+          <div class="muted" id="qMeta"></div>
+          <h2 id="qText"></h2>
+          <div class="bar"><div class="fill" id="timerFill"></div></div>
+          <div class="muted" id="timerLabel"></div>
+        </div>
+        <div id="choices"></div>
+        <p id="lockMsg" class="ok hidden">Locked in ✓ — Waiting for everyone else...</p>
+      </section>
+
+      <section id="reveal" class="card hidden">
+        <p id="revealResult"></p>
+        <p id="revealAnswer"></p>
+        <p id="revealExplain" class="muted"></p>
+        <div id="board"></div>
+      </section>
+
+      <section id="final" class="card hidden">
+        <h2>Final rankings</h2>
+        <div id="podium"></div>
+      </section>
+    </main>
+    <script>
+      const EMOJIS = ['🧠','🦖','⚡','🦊','🦄','🐲','🐱','🐸','🐼','🚀','🎯','🌟','🎮','🔥','💎'];
+      const LETTERS = ['A','B','C','D'];
+      const joinPath = location.pathname.match(/\/join\/([A-Za-z0-9]{4})/i);
+      const servedCode = (document.getElementById('code').value || '').trim().toUpperCase();
+      const prefill = joinPath ? joinPath[1].toUpperCase() : (/^[A-Z0-9]{4}$/.test(servedCode) ? servedCode : '');
+      document.getElementById('code').value = prefill;
+
+      let avatar = EMOJIS[0];
+      const emojiBox = document.getElementById('emojis');
+      EMOJIS.forEach((emoji) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = emoji;
+        btn.onclick = () => {
+          avatar = emoji;
+          [...emojiBox.children].forEach((el) => el.classList.toggle('on', el.textContent === emoji));
+        };
+        if (emoji === avatar) btn.classList.add('on');
+        emojiBox.appendChild(btn);
+      });
+
+      const storeKey = 'sta-player';
+      let socket = null;
+      let session = JSON.parse(localStorage.getItem(storeKey) || 'null');
+      let currentQuestion = null;
+      let locked = false;
+      let timer = null;
+      let endsAt = 0;
+      let totalMs = 20000;
+
+      function wsUrl() {
+        const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+        return proto + '//' + location.host;
+      }
+
+      function show(id) {
+        ['join','lobby','play','reveal','final'].forEach((key) => {
+          document.getElementById(key).classList.toggle('hidden', key !== id);
+        });
+      }
+
+      function renderPlayers(target, players) {
+        target.innerHTML = (players || []).map((p) =>
+          '<div class="row"><span>' + (p.avatar || '🎮') + '</span><span class="name">' +
+          escapeHtml(p.name) + '</span><span class="muted">' + (p.score ?? 0) + '</span></div>'
+        ).join('');
+      }
+
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, (ch) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[ch]));
+      }
+
+      function connect() {
+        socket = new WebSocket(wsUrl());
+        socket.addEventListener('open', () => {
+          const pathCode = (location.pathname.match(/\/join\/([A-Za-z0-9]{4})/i) || [])[1];
+          if (pathCode && session && session.roomCode && session.roomCode !== pathCode.toUpperCase()) {
+            localStorage.removeItem(storeKey);
+            session = null;
+          }
+          if (session && session.roomCode && session.playerId && session.reconnectToken) {
+            socket.send(JSON.stringify({
+              type: 'reconnect',
+              roomCode: session.roomCode,
+              playerId: session.playerId,
+              reconnectToken: session.reconnectToken,
+            }));
+          }
+        });
+        socket.addEventListener('message', (event) => onMessage(JSON.parse(event.data)));
+        socket.addEventListener('close', () => {
+          setTimeout(connect, 800);
+        });
+      }
+
+      function saveSession(next) {
+        session = next;
+        localStorage.setItem(storeKey, JSON.stringify(next));
+      }
+
+      function startTimer(seconds) {
+        clearInterval(timer);
+        totalMs = Math.max(1, seconds) * 1000;
+        endsAt = Date.now() + totalMs;
+        const tick = () => {
+          const left = Math.max(0, endsAt - Date.now());
+          document.getElementById('timerFill').style.width = ((left / totalMs) * 100) + '%';
+          document.getElementById('timerLabel').textContent = Math.ceil(left / 1000) + 's';
+        };
+        tick();
+        timer = setInterval(tick, 200);
+      }
+
+      function showQuestion(question, alreadyLocked) {
+        currentQuestion = question;
+        locked = Boolean(alreadyLocked);
+        show('play');
+        document.getElementById('title').textContent = 'Answer now';
+        document.getElementById('subtitle').textContent = 'Tap one answer. It locks in.';
+        document.getElementById('qMeta').textContent =
+          'Q ' + question.index + '/' + question.total + ' · ' + question.category;
+        document.getElementById('qText').textContent = question.text;
+        const box = document.getElementById('choices');
+        box.innerHTML = '';
+        question.choices.forEach((choice, index) => {
+          const btn = document.createElement('button');
+          btn.className = 'choice';
+          btn.innerHTML = '<span class="letter">' + LETTERS[index] + '</span><span>' + escapeHtml(choice) + '</span>';
+          btn.disabled = locked;
+          btn.onclick = () => {
+            if (locked) return;
+            locked = true;
+            [...box.children].forEach((el) => { el.disabled = true; });
+            document.getElementById('lockMsg').classList.remove('hidden');
+            socket.send(JSON.stringify({ type: 'submit_answer', questionId: question.questionId, choice: index }));
+          };
+          box.appendChild(btn);
+        });
+        document.getElementById('lockMsg').classList.toggle('hidden', !locked);
+        startTimer(question.countdownSeconds || 20);
+      }
+
+      function showReveal(reveal, you) {
+        show('reveal');
+        document.getElementById('title').textContent = 'Round result';
+        document.getElementById('subtitle').textContent = 'See who got it and the live leaderboard.';
+        const mine = (reveal.results || []).find((row) => row.playerId === (session && session.playerId));
+        const got = mine && mine.correct;
+        document.getElementById('revealResult').className = got ? 'ok' : 'bad';
+        document.getElementById('revealResult').textContent = got ? 'You got it! +1' : 'Not this time · +0';
+        document.getElementById('revealAnswer').textContent = 'Correct: ' + reveal.correctAnswer;
+        document.getElementById('revealExplain').textContent = reveal.explanation || '';
+        renderPlayers(document.getElementById('board'), reveal.scoreboard);
+      }
+
+      function onMessage(msg) {
+        if (msg.type === 'joined' || msg.type === 'reconnected') {
+          saveSession({
+            roomCode: msg.code || (session && session.roomCode) || document.getElementById('code').value.toUpperCase(),
+            playerId: msg.playerId,
+            reconnectToken: msg.reconnectToken,
+          });
+          document.getElementById('title').textContent = "You're in!";
+          document.getElementById('subtitle').textContent = 'Waiting for the host to start.';
+          if (msg.reveal) {
+            showReveal(msg.reveal);
+          } else if (msg.question) {
+            showQuestion(msg.question, msg.lockedIn);
+          } else {
+            show('lobby');
+            renderPlayers(document.getElementById('lobbyPlayers'), msg.players);
+          }
+          return;
+        }
+        if (msg.type === 'lobby') {
+          show('lobby');
+          renderPlayers(document.getElementById('lobbyPlayers'), msg.players);
+          return;
+        }
+        if (msg.type === 'game_started') {
+          show('lobby');
+          document.getElementById('subtitle').textContent = 'Host started. Next question is coming.';
+          return;
+        }
+        if (msg.type === 'question') {
+          showQuestion(msg.question, false);
+          return;
+        }
+        if (msg.type === 'reveal') {
+          showReveal(msg);
+          return;
+        }
+        if (msg.type === 'game_over') {
+          show('final');
+          document.getElementById('title').textContent = 'Game over';
+          document.getElementById('subtitle').textContent = 'Final podium.';
+          renderPlayers(document.getElementById('podium'), msg.scoreboard);
+          return;
+        }
+        if (msg.type === 'kicked') {
+          localStorage.removeItem(storeKey);
+          session = null;
+          show('join');
+          document.getElementById('joinError').textContent = 'The host removed you from the room.';
+          return;
+        }
+        if (msg.type === 'error') {
+          if (/not found|rejected/i.test(msg.message || '')) {
+            localStorage.removeItem(storeKey);
+            session = null;
+            show('join');
+          }
+          document.getElementById('joinError').textContent = msg.message || 'Something went wrong.';
+        }
+      }
+
+      document.getElementById('joinBtn').onclick = () => {
+        const code = document.getElementById('code').value.trim().toUpperCase();
+        const name = document.getElementById('name').value.trim() || 'Player';
+        document.getElementById('joinError').textContent = '';
+        if (!socket || socket.readyState !== 1) connect();
+        const sendJoin = () => socket.send(JSON.stringify({ type: 'join_room', code, name, avatar }));
+        if (socket.readyState === 1) sendJoin();
+        else socket.addEventListener('open', sendJoin, { once: true });
+      };
+
+      connect();
+    </script>
+  </body>
+</html>

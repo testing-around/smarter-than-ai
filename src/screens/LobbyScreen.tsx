@@ -13,6 +13,7 @@ const MODE_LABEL = {
   buzz: 'Buzz-in',
   turn: 'Turn based',
   everyone: 'Everyone Answers',
+  qr: 'Multi-Device (QR)',
 } as const;
 
 const HOST_MODE_LABEL = {

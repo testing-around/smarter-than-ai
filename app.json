@@ -18,7 +18,10 @@
       "bundleIdentifier": "com.smarterthanai.game",
       "infoPlist": {
         "NSMicrophoneUsageDescription": "Smarter Then AI listens so it can credit the player who shouted the answer.",
-        "NSSpeechRecognitionUsageDescription": "Smarter Then AI uses speech recognition to hear answers and announce who got it right."
+        "NSSpeechRecognitionUsageDescription": "Smarter Then AI uses speech recognition to hear answers and announce who got it right.",
+        "NSAppTransportSecurity": {
+          "NSAllowsLocalNetworking": true
+        }
       }
     },
     "android": {
@@ -31,6 +34,7 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
+      "usesCleartextTraffic": true,
       "permissions": ["RECORD_AUDIO"]
     },
     "web": {

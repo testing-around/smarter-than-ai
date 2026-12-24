@@ -12,6 +12,7 @@
     "expo-speech-recognition": "^57.0.0",
     "expo-status-bar": "~57.0.1",
     "expo-system-ui": "~57.0.4",
+    "qrcode-generator": "^2.0.4",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "react-native": "0.86.3",
@@ -30,7 +31,8 @@
     "apk:release": "cd android && ./gradlew assembleRelease",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
-    "test": "npx --yes tsx --test src/branding.test.ts src/data/expansionBatch.test.ts src/game/gameUi.test.ts src/game/tieDetection.test.ts src/game/gameMachine.test.ts src/game/enrollmentMachine.test.ts src/game/attemptEngine.test.ts src/game/gameSession.test.ts src/game/everyoneAnswers.test.ts src/services/answerJudgeEngine.test.ts src/services/hostQuestionEngine.test.ts src/services/speakerMatch.test.ts src/voice/recognitionSession.test.ts src/voice/mapRecognitionError.test.ts src/voice/audioFeatures.test.ts src/voice/speakerEngine.test.ts"
+    "server": "npm start --prefix server",
+    "test": "npx --yes tsx --test src/branding.test.ts src/data/expansionBatch.test.ts src/game/gameUi.test.ts src/game/tieDetection.test.ts src/game/gameMachine.test.ts src/game/enrollmentMachine.test.ts src/game/attemptEngine.test.ts src/game/gameSession.test.ts src/game/everyoneAnswers.test.ts src/services/answerJudgeEngine.test.ts src/services/hostQuestionEngine.test.ts src/services/speakerMatch.test.ts src/voice/recognitionSession.test.ts src/voice/mapRecognitionError.test.ts src/voice/audioFeatures.test.ts src/voice/speakerEngine.test.ts src/qr/qrMatrix.test.ts src/multiDevice/roomProtocol.test.ts src/multiDevice/hostRoomClient.test.ts && node --test server/rooms.test.js server/server.test.js"
   },
   "private": true
 }

@@ -3,6 +3,7 @@ export type ScreenName =
   | 'SETUP'
   | 'VOICE_CHECK'
   | 'LOBBY'
+  | 'QR_LOBBY'
   | 'GAME'
   | 'ROUND_RESULT'
   | 'FINAL'
@@ -61,7 +62,7 @@ export type QuestionType =
 
 export type DifficultyBand = 'easy' | 'medium' | 'hard';
 export type GameDifficulty = 'easy' | 'adaptive' | 'hard';
-export type AnswerMode = 'shout' | 'buzz' | 'turn' | 'everyone';
+export type AnswerMode = 'shout' | 'buzz' | 'turn' | 'everyone' | 'qr';
 export type QuestionCount = 5 | 10 | 20;
 export type AnswerSource =
   | 'tap'
