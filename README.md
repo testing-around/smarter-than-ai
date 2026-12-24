@@ -140,7 +140,7 @@ The playable bank is **726 unique items** after merge (`src/data/bank.ts`: seed 
 
 ## Android APK
 
-Sideload notes and rebuild commands: `docs/ANDROID-APK.md`. Latest preview: [SmarterThenAI-1.1.4-preview.apk](https://github.com/testing-around/smarter-than-ai/releases/download/v1.1.4-preview/SmarterThenAI-1.1.4-preview.apk) (versionName **1.1.4**, versionCode **12**, SHA-256 `8ea7c9ce218f6867df9d9cd081f5e04fe4d15bf3217b24ae6ba10ae10321d641`). Preview profile in `eas.json` outputs an **APK** (`buildType: apk`). This environment has no Expo login, so the preview APK is produced locally with `expo prebuild` + Gradle.
+Sideload notes and rebuild commands: `docs/ANDROID-APK.md`. Latest preview: [SmarterThenAI-1.1.5-preview.apk](https://github.com/testing-around/smarter-than-ai/releases/download/v1.1.5-preview/SmarterThenAI-1.1.5-preview.apk) (versionName **1.1.5**, versionCode **13**, SHA-256 `00d46e4edb5b8f1ba22b6a4b0a7529ffcdc9e3a57276a95e26f801a6d1f1cb94`). Preview profile in `eas.json` outputs an **APK** (`buildType: apk`). This environment has no Expo login, so the preview APK is produced locally with `expo prebuild` + Gradle.
 
 ## Config
 
