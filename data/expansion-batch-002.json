@@ -1,0 +1,5620 @@
+[
+  {
+    "question_id": "EXP2-001",
+    "category": "Art",
+    "subcategory": "Sculpture",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Who sculpted the marble statue of David in Florence?",
+    "choices": [
+      "Michelangelo",
+      "Claude Monet",
+      "Andy Warhol",
+      "Jackson Pollock"
+    ],
+    "correct_answer": "Michelangelo",
+    "accepted_answers": [
+      "Michelangelo",
+      "Michelangelo Buonarroti"
+    ],
+    "explanation": "Michelangelo carved David from a single block of marble in the early 1500s. The statue is now a symbol of Florence.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-002",
+    "category": "Art",
+    "subcategory": "Museums",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "In which city is the Louvre Museum?",
+    "choices": [
+      "Rome",
+      "Paris",
+      "Madrid",
+      "Berlin"
+    ],
+    "correct_answer": "Paris",
+    "accepted_answers": [
+      "Paris"
+    ],
+    "explanation": "The Louvre in Paris is one of the world's largest art museums. It was once a royal palace before it opened to the public.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-003",
+    "category": "Art",
+    "subcategory": "Painters",
+    "difficulty": 6,
+    "grade_min": 4,
+    "grade_max": 10,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Who painted melting clocks in The Persistence of Memory?",
+    "choices": [
+      "Salvador Dalí",
+      "Pablo Picasso",
+      "Jackson Pollock",
+      "Frida Kahlo"
+    ],
+    "correct_answer": "Salvador Dalí",
+    "accepted_answers": [
+      "Salvador Dalí",
+      "Dali",
+      "Salvador Dali"
+    ],
+    "explanation": "Dalí's 1931 painting shows soft watches drooping over a dreamlike shore. It became a famous image of Surrealism.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-004",
+    "category": "Art",
+    "subcategory": "Basics",
+    "difficulty": 1,
+    "grade_min": 1,
+    "grade_max": 4,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is a self-portrait?",
+    "choices": [
+      "A map of a city",
+      "A picture an artist makes of themselves",
+      "A song with no words",
+      "A statue of a horse"
+    ],
+    "correct_answer": "A picture an artist makes of themselves",
+    "accepted_answers": [
+      "A picture an artist makes of themselves",
+      "self portrait",
+      "self-portrait"
+    ],
+    "explanation": "Artists have made self-portraits for centuries to study their own faces and show how they wanted to be seen.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-005",
+    "category": "Art",
+    "subcategory": "Color",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 5,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "In traditional paint mixing, blue plus yellow usually makes…",
+    "choices": [
+      "Orange",
+      "Purple",
+      "Green",
+      "Pink"
+    ],
+    "correct_answer": "Green",
+    "accepted_answers": [
+      "Green"
+    ],
+    "explanation": "Blue and yellow pigments combine to make green. Red and yellow make orange, and red and blue make purple.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-006",
+    "category": "Art",
+    "subcategory": "American art",
+    "difficulty": 8,
+    "grade_min": 5,
+    "grade_max": 12,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Who painted the 1930 work American Gothic, showing a farmer and a woman with a pitchfork?",
+    "choices": [
+      "Grant Wood",
+      "Edward Hopper",
+      "Georgia O'Keeffe",
+      "Andy Warhol"
+    ],
+    "correct_answer": "Grant Wood",
+    "accepted_answers": [
+      "Grant Wood"
+    ],
+    "explanation": "Grant Wood's American Gothic is one of the best-known paintings in U.S. art. The house behind the figures still stands in Iowa.",
+    "time_limit_seconds": 20,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.92
+  },
+  {
+    "question_id": "EXP2-007",
+    "category": "Art",
+    "subcategory": "Crafts",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 5,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Origami is the art of folding what material?",
+    "choices": [
+      "Clay",
+      "Paper",
+      "Glass",
+      "Metal wire"
+    ],
+    "correct_answer": "Paper",
+    "accepted_answers": [
+      "Paper"
+    ],
+    "explanation": "Origami comes from Japanese traditions of folding paper into animals, flowers, and shapes without cutting.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-008",
+    "category": "Art",
+    "subcategory": "Painters",
+    "difficulty": 6,
+    "grade_min": 4,
+    "grade_max": 10,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which Spanish artist painted Guernica, a huge anti-war mural?",
+    "choices": [
+      "Pablo Picasso",
+      "Salvador Dalí",
+      "Diego Velázquez",
+      "Francisco Goya"
+    ],
+    "correct_answer": "Pablo Picasso",
+    "accepted_answers": [
+      "Pablo Picasso",
+      "Picasso"
+    ],
+    "explanation": "Picasso painted Guernica in 1937 after the bombing of the Basque town of Guernica during the Spanish Civil War.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-009",
+    "category": "Art",
+    "subcategory": "Techniques",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "A mosaic picture is made mainly from…",
+    "choices": [
+      "One sheet of blank paper",
+      "Many small pieces of tile, glass, or stone",
+      "Only melted crayons",
+      "A single photograph"
+    ],
+    "correct_answer": "Many small pieces of tile, glass, or stone",
+    "accepted_answers": [
+      "Many small pieces of tile, glass, or stone",
+      "tiles",
+      "tesserae"
+    ],
+    "explanation": "Mosaic artists fit tiny pieces, called tesserae, into a design. Ancient Romans used mosaics on floors and walls.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-010",
+    "category": "Art",
+    "subcategory": "Renaissance",
+    "difficulty": 5,
+    "grade_min": 3,
+    "grade_max": 9,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Who painted the famous ceiling of the Sistine Chapel?",
+    "choices": [
+      "Michelangelo",
+      "Raphael",
+      "Leonardo da Vinci",
+      "Sandro Botticelli"
+    ],
+    "correct_answer": "Michelangelo",
+    "accepted_answers": [
+      "Michelangelo",
+      "Michelangelo Buonarroti"
+    ],
+    "explanation": "Michelangelo painted the Sistine Chapel ceiling in Vatican City between 1508 and 1512, including the Creation of Adam.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-011",
+    "category": "Inventions",
+    "subcategory": "Internet",
+    "difficulty": 5,
+    "grade_min": 3,
+    "grade_max": 9,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Who invented the World Wide Web in 1989?",
+    "choices": [
+      "Tim Berners-Lee",
+      "Bill Gates",
+      "Steve Jobs",
+      "Mark Zuckerberg"
+    ],
+    "correct_answer": "Tim Berners-Lee",
+    "accepted_answers": [
+      "Tim Berners-Lee",
+      "Berners-Lee"
+    ],
+    "explanation": "Tim Berners-Lee proposed the World Wide Web while working at CERN. He wrote the first browser and web server.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-012",
+    "category": "Inventions",
+    "subcategory": "Flight",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What did the Wright brothers achieve in 1903?",
+    "choices": [
+      "The first successful powered airplane flight",
+      "The first steam locomotive",
+      "The first electric light bulb",
+      "The first radio broadcast"
+    ],
+    "correct_answer": "The first successful powered airplane flight",
+    "accepted_answers": [
+      "The first successful powered airplane flight",
+      "airplane",
+      "powered flight"
+    ],
+    "explanation": "Orville and Wilbur Wright flew their Flyer at Kitty Hawk, North Carolina. The first flight lasted 12 seconds.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-013",
+    "category": "Inventions",
+    "subcategory": "Electricity",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Who is credited with inventing the lightning rod?",
+    "choices": [
+      "Benjamin Franklin",
+      "Isaac Newton",
+      "Galileo Galilei",
+      "Nikola Tesla"
+    ],
+    "correct_answer": "Benjamin Franklin",
+    "accepted_answers": [
+      "Benjamin Franklin",
+      "Franklin"
+    ],
+    "explanation": "Franklin's lightning rod gave a metal path for lightning to travel safely into the ground, protecting buildings from fire.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-014",
+    "category": "Inventions",
+    "subcategory": "Accessibility",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What reading system of raised dots did Louis Braille create?",
+    "choices": [
+      "Morse code",
+      "Braille",
+      "Shorthand only",
+      "Hieroglyphs"
+    ],
+    "correct_answer": "Braille",
+    "accepted_answers": [
+      "Braille"
+    ],
+    "explanation": "Braille lets people read with their fingertips. Louis Braille developed it in France in the 1800s after losing his sight as a child.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-015",
+    "category": "Inventions",
+    "subcategory": "Chemistry",
+    "difficulty": 6,
+    "grade_min": 4,
+    "grade_max": 10,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Who invented dynamite and later funded the Nobel Prizes?",
+    "choices": [
+      "Alfred Nobel",
+      "Marie Curie",
+      "Dmitri Mendeleev",
+      "Robert Boyle"
+    ],
+    "correct_answer": "Alfred Nobel",
+    "accepted_answers": [
+      "Alfred Nobel",
+      "Nobel"
+    ],
+    "explanation": "Alfred Nobel patented dynamite in 1867. In his will he left a fortune to honor outstanding work in science, literature, and peace.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-016",
+    "category": "Inventions",
+    "subcategory": "Agriculture",
+    "difficulty": 5,
+    "grade_min": 3,
+    "grade_max": 9,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Who patented the cotton gin in 1794?",
+    "choices": [
+      "Eli Whitney",
+      "Henry Ford",
+      "Cyrus McCormick",
+      "George Washington Carver"
+    ],
+    "correct_answer": "Eli Whitney",
+    "accepted_answers": [
+      "Eli Whitney",
+      "Whitney"
+    ],
+    "explanation": "Eli Whitney's cotton gin quickly separated cotton fibers from seeds. It changed farming in the American South.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.92
+  },
+  {
+    "question_id": "EXP2-017",
+    "category": "Inventions",
+    "subcategory": "Astronomy",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which instrument did Galileo improve and use to study the Moon and Jupiter's moons?",
+    "choices": [
+      "Microscope",
+      "Telescope",
+      "Barometer",
+      "Compass"
+    ],
+    "correct_answer": "Telescope",
+    "accepted_answers": [
+      "Telescope"
+    ],
+    "explanation": "Galileo built better telescopes in 1609 and saw craters on the Moon and four large moons orbiting Jupiter.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-018",
+    "category": "Inventions",
+    "subcategory": "Sound",
+    "difficulty": 5,
+    "grade_min": 3,
+    "grade_max": 9,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Who invented the phonograph, an early machine that could record and play sound?",
+    "choices": [
+      "Thomas Edison",
+      "Alexander Graham Bell",
+      "Guglielmo Marconi",
+      "Nikola Tesla"
+    ],
+    "correct_answer": "Thomas Edison",
+    "accepted_answers": [
+      "Thomas Edison",
+      "Edison"
+    ],
+    "explanation": "Edison announced the phonograph in 1877. It recorded sound on a tinfoil cylinder and played it back.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-019",
+    "category": "Inventions",
+    "subcategory": "Communication",
+    "difficulty": 8,
+    "grade_min": 4,
+    "grade_max": 10,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Who pioneered long-distance radio communication and shared a Nobel Prize for it?",
+    "choices": [
+      "Guglielmo Marconi",
+      "Samuel Morse",
+      "Johannes Gutenberg",
+      "James Watt"
+    ],
+    "correct_answer": "Guglielmo Marconi",
+    "accepted_answers": [
+      "Guglielmo Marconi",
+      "Marconi"
+    ],
+    "explanation": "Marconi sent radio signals across the Atlantic in 1901. Radio later carried news, music, and emergency messages worldwide.",
+    "time_limit_seconds": 20,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.92
+  },
+  {
+    "question_id": "EXP2-020",
+    "category": "Inventions",
+    "subcategory": "Sewing",
+    "difficulty": 8,
+    "grade_min": 5,
+    "grade_max": 12,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Who received a U.S. patent in 1846 for a lockstitch sewing machine?",
+    "choices": [
+      "Elias Howe",
+      "Levi Strauss",
+      "Samuel Morse",
+      "Cyrus McCormick"
+    ],
+    "correct_answer": "Elias Howe",
+    "accepted_answers": [
+      "Elias Howe",
+      "Howe"
+    ],
+    "explanation": "Elias Howe's 1846 patent described a lockstitch machine. Isaac Singer later improved and sold sewing machines widely.",
+    "time_limit_seconds": 20,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.9
+  },
+  {
+    "question_id": "EXP2-021",
+    "category": "Money & Finance",
+    "subcategory": "Planning",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is a budget?",
+    "choices": [
+      "A type of coin",
+      "A plan for how to spend and save money",
+      "A bank building",
+      "A tax form only"
+    ],
+    "correct_answer": "A plan for how to spend and save money",
+    "accepted_answers": [
+      "A plan for how to spend and save money",
+      "budget"
+    ],
+    "explanation": "A budget lists money coming in and money going out. It helps people decide what they can afford.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-022",
+    "category": "Money & Finance",
+    "subcategory": "Banking",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is a loan?",
+    "choices": [
+      "Money you borrow and usually pay back, often with interest",
+      "A gift you never return",
+      "A kind of piggy bank",
+      "A store coupon"
+    ],
+    "correct_answer": "Money you borrow and usually pay back, often with interest",
+    "accepted_answers": [
+      "Money you borrow and usually pay back, often with interest",
+      "loan"
+    ],
+    "explanation": "Borrowers repay loans over time. Interest is the extra cost of using someone else's money.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-023",
+    "category": "Money & Finance",
+    "subcategory": "Saving",
+    "difficulty": 1,
+    "grade_min": 1,
+    "grade_max": 4,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "If you save $5 each week for 4 weeks, how much have you saved?",
+    "choices": [
+      "$9",
+      "$15",
+      "$20",
+      "$25"
+    ],
+    "correct_answer": "$20",
+    "accepted_answers": [
+      "$20",
+      "20",
+      "20 dollars"
+    ],
+    "explanation": "Five dollars times four weeks equals twenty dollars. Regular saving adds up even in small amounts.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-024",
+    "category": "Money & Finance",
+    "subcategory": "Banking",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What does ATM stand for?",
+    "choices": [
+      "Automatic Ticket Maker",
+      "Automated Teller Machine",
+      "Account Transfer Mail",
+      "Any Time Market"
+    ],
+    "correct_answer": "Automated Teller Machine",
+    "accepted_answers": [
+      "Automated Teller Machine",
+      "ATM"
+    ],
+    "explanation": "An ATM lets you withdraw cash or check a balance without standing in a teller line.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-025",
+    "category": "Money & Finance",
+    "subcategory": "Currency",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is the main currency of the United Kingdom?",
+    "choices": [
+      "Euro",
+      "Dollar",
+      "Pound sterling",
+      "Yen"
+    ],
+    "correct_answer": "Pound sterling",
+    "accepted_answers": [
+      "Pound sterling",
+      "pound",
+      "GBP"
+    ],
+    "explanation": "The British pound sterling is one of the oldest currencies still in use. Its symbol is £.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-026",
+    "category": "Money & Finance",
+    "subcategory": "Currency",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What currency is used by many countries in the eurozone?",
+    "choices": [
+      "Euro",
+      "Franc",
+      "Peso",
+      "Rupee"
+    ],
+    "correct_answer": "Euro",
+    "accepted_answers": [
+      "Euro"
+    ],
+    "explanation": "The euro launched as a cash currency in 2002. Euro notes and coins are shared across the eurozone.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-027",
+    "category": "Money & Finance",
+    "subcategory": "Tips",
+    "difficulty": 4,
+    "grade_min": 3,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "A 10% tip on a $20 meal is how much?",
+    "choices": [
+      "$1",
+      "$2",
+      "$4",
+      "$10"
+    ],
+    "correct_answer": "$2",
+    "accepted_answers": [
+      "$2",
+      "2",
+      "2 dollars"
+    ],
+    "explanation": "Ten percent of 20 is 2. A tip is extra money given for service.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-028",
+    "category": "Money & Finance",
+    "subcategory": "Business",
+    "difficulty": 5,
+    "grade_min": 3,
+    "grade_max": 9,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "In business, what is profit?",
+    "choices": [
+      "Money left after costs are paid",
+      "The total amount of sales only",
+      "A bank loan",
+      "A sales tax"
+    ],
+    "correct_answer": "Money left after costs are paid",
+    "accepted_answers": [
+      "Money left after costs are paid",
+      "profit"
+    ],
+    "explanation": "If a lemonade stand takes in $10 and spends $6 on supplies, the profit is $4.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-029",
+    "category": "Money & Finance",
+    "subcategory": "Banking",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What does it mean to deposit money in a bank?",
+    "choices": [
+      "To put money into an account",
+      "To throw money away",
+      "To print new bills",
+      "To close the bank"
+    ],
+    "correct_answer": "To put money into an account",
+    "accepted_answers": [
+      "To put money into an account",
+      "deposit"
+    ],
+    "explanation": "A deposit adds money to an account. A withdrawal takes money out.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-030",
+    "category": "Money & Finance",
+    "subcategory": "Discounts",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "A $40 shirt is half off. What is the sale price?",
+    "choices": [
+      "$10",
+      "$20",
+      "$30",
+      "$35"
+    ],
+    "correct_answer": "$20",
+    "accepted_answers": [
+      "$20",
+      "20",
+      "20 dollars"
+    ],
+    "explanation": "Half of 40 is 20. Half off means you pay 50 percent of the original price.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-031",
+    "category": "Mythology",
+    "subcategory": "Greek",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "In Greek mythology, who is the god of the sea?",
+    "choices": [
+      "Zeus",
+      "Poseidon",
+      "Hades",
+      "Apollo"
+    ],
+    "correct_answer": "Poseidon",
+    "accepted_answers": [
+      "Poseidon"
+    ],
+    "explanation": "Poseidon ruled the sea and was often shown with a trident. Romans later called him Neptune.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-032",
+    "category": "Mythology",
+    "subcategory": "Greek",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "In Greek mythology, who rules the underworld?",
+    "choices": [
+      "Hades",
+      "Hermes",
+      "Ares",
+      "Hephaestus"
+    ],
+    "correct_answer": "Hades",
+    "accepted_answers": [
+      "Hades"
+    ],
+    "explanation": "Hades was lord of the dead. The underworld itself is also often called Hades in later stories.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-033",
+    "category": "Mythology",
+    "subcategory": "Norse",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "In Norse mythology, who is the king of the gods and father of Thor?",
+    "choices": [
+      "Odin",
+      "Loki",
+      "Baldur",
+      "Heimdall"
+    ],
+    "correct_answer": "Odin",
+    "accepted_answers": [
+      "Odin"
+    ],
+    "explanation": "Odin is the Allfather in Norse myth. He traded an eye for wisdom at Mimir's well.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-034",
+    "category": "Mythology",
+    "subcategory": "Norse",
+    "difficulty": 5,
+    "grade_min": 3,
+    "grade_max": 9,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is the rainbow bridge to Asgard called in Norse myth?",
+    "choices": [
+      "Bifrost",
+      "Yggdrasil",
+      "Valhalla",
+      "Mjolnir"
+    ],
+    "correct_answer": "Bifrost",
+    "accepted_answers": [
+      "Bifrost"
+    ],
+    "explanation": "Bifrost connects the human world to Asgard, the realm of the gods. Heimdall stands guard there.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-035",
+    "category": "Mythology",
+    "subcategory": "Greek",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Who flew too close to the Sun on wings of feathers and wax?",
+    "choices": [
+      "Icarus",
+      "Perseus",
+      "Theseus",
+      "Jason"
+    ],
+    "correct_answer": "Icarus",
+    "accepted_answers": [
+      "Icarus"
+    ],
+    "explanation": "Icarus ignored his father Daedalus and flew too high. The wax melted, and he fell into the sea.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-036",
+    "category": "Mythology",
+    "subcategory": "Greek",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which Gorgon in Greek myth had snakes for hair and a gaze that turned people to stone?",
+    "choices": [
+      "Medusa",
+      "Athena",
+      "Hera",
+      "Circe"
+    ],
+    "correct_answer": "Medusa",
+    "accepted_answers": [
+      "Medusa"
+    ],
+    "explanation": "The hero Perseus beheaded Medusa by looking at her reflection in a shield instead of looking at her directly.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-037",
+    "category": "Mythology",
+    "subcategory": "Egyptian",
+    "difficulty": 5,
+    "grade_min": 3,
+    "grade_max": 9,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "The Egyptian god Anubis is usually shown with the head of which animal?",
+    "choices": [
+      "Jackal",
+      "Eagle",
+      "Crocodile",
+      "Cat"
+    ],
+    "correct_answer": "Jackal",
+    "accepted_answers": [
+      "Jackal"
+    ],
+    "explanation": "Anubis guided the dead and watched over mummification. Artists often gave him a jackal head.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-038",
+    "category": "Mythology",
+    "subcategory": "Egyptian",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Who is the ancient Egyptian sun god often shown with a falcon head?",
+    "choices": [
+      "Ra",
+      "Osiris",
+      "Set",
+      "Thoth"
+    ],
+    "correct_answer": "Ra",
+    "accepted_answers": [
+      "Ra",
+      "Re"
+    ],
+    "explanation": "Ra sailed across the sky each day in a solar boat. Pharaohs linked their rule to the sun god.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-039",
+    "category": "Mythology",
+    "subcategory": "Greek",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What creature, half man and half bull, lived in the Labyrinth of Crete?",
+    "choices": [
+      "Minotaur",
+      "Centaur",
+      "Cyclops",
+      "Griffin"
+    ],
+    "correct_answer": "Minotaur",
+    "accepted_answers": [
+      "Minotaur"
+    ],
+    "explanation": "King Minos kept the Minotaur in a maze built by Daedalus. Theseus later entered the Labyrinth to face it.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-040",
+    "category": "Mythology",
+    "subcategory": "Greek",
+    "difficulty": 6,
+    "grade_min": 4,
+    "grade_max": 10,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Who stole fire from the gods and gave it to humans in Greek myth?",
+    "choices": [
+      "Prometheus",
+      "Epimetheus",
+      "Atlas",
+      "Orpheus"
+    ],
+    "correct_answer": "Prometheus",
+    "accepted_answers": [
+      "Prometheus"
+    ],
+    "explanation": "Prometheus was punished for the theft, yet fire became a symbol of human skill and knowledge.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-041",
+    "category": "New Jersey",
+    "subcategory": "Nickname",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is New Jersey's official nickname?",
+    "choices": [
+      "The Garden State",
+      "The Sunshine State",
+      "The Lone Star State",
+      "The Peach State"
+    ],
+    "correct_answer": "The Garden State",
+    "accepted_answers": [
+      "The Garden State",
+      "Garden State"
+    ],
+    "explanation": "New Jersey is called the Garden State because of its farms and produce, even though much of the state is now suburban.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-042",
+    "category": "New Jersey",
+    "subcategory": "Rivers",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which river forms much of New Jersey's western border with Pennsylvania?",
+    "choices": [
+      "Delaware River",
+      "Hudson River",
+      "Mississippi River",
+      "Colorado River"
+    ],
+    "correct_answer": "Delaware River",
+    "accepted_answers": [
+      "Delaware River",
+      "Delaware"
+    ],
+    "explanation": "The Delaware River runs between New Jersey and Pennsylvania. Trenton, the capital, sits on its banks.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-043",
+    "category": "New Jersey",
+    "subcategory": "Cities",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which city is the most populous in New Jersey?",
+    "choices": [
+      "Newark",
+      "Trenton",
+      "Atlantic City",
+      "Princeton"
+    ],
+    "correct_answer": "Newark",
+    "accepted_answers": [
+      "Newark"
+    ],
+    "explanation": "Newark is New Jersey's largest city. Trenton is the capital, but it is smaller than Newark.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-044",
+    "category": "New Jersey",
+    "subcategory": "Coast",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 5,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which ocean lies off New Jersey's eastern shore?",
+    "choices": [
+      "Atlantic Ocean",
+      "Pacific Ocean",
+      "Indian Ocean",
+      "Arctic Ocean"
+    ],
+    "correct_answer": "Atlantic Ocean",
+    "accepted_answers": [
+      "Atlantic Ocean",
+      "Atlantic"
+    ],
+    "explanation": "New Jersey's famous beaches, from Sandy Hook to Cape May, face the Atlantic Ocean.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-045",
+    "category": "New Jersey",
+    "subcategory": "History",
+    "difficulty": 5,
+    "grade_min": 3,
+    "grade_max": 9,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which inventor opened a famous laboratory in Menlo Park, New Jersey?",
+    "choices": [
+      "Thomas Edison",
+      "Nikola Tesla",
+      "Alexander Graham Bell",
+      "Henry Ford"
+    ],
+    "correct_answer": "Thomas Edison",
+    "accepted_answers": [
+      "Thomas Edison",
+      "Edison"
+    ],
+    "explanation": "Edison's Menlo Park lab produced the phonograph and improved the electric light. The site is now a museum.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-046",
+    "category": "New Jersey",
+    "subcategory": "Symbols",
+    "difficulty": 6,
+    "grade_min": 4,
+    "grade_max": 10,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is New Jersey's state bird?",
+    "choices": [
+      "Eastern goldfinch",
+      "Bald eagle",
+      "Northern cardinal",
+      "Blue jay"
+    ],
+    "correct_answer": "Eastern goldfinch",
+    "accepted_answers": [
+      "Eastern goldfinch",
+      "goldfinch"
+    ],
+    "explanation": "The eastern goldfinch became New Jersey's state bird in 1935. It is a small yellow songbird.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.91
+  },
+  {
+    "question_id": "EXP2-047",
+    "category": "New Jersey",
+    "subcategory": "Cities",
+    "difficulty": 8,
+    "grade_min": 5,
+    "grade_max": 12,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which New Jersey city is nicknamed Brick City?",
+    "choices": [
+      "Newark",
+      "Hoboken",
+      "Camden",
+      "Paterson"
+    ],
+    "correct_answer": "Newark",
+    "accepted_answers": [
+      "Newark",
+      "Brick City"
+    ],
+    "explanation": "Newark's nickname Brick City comes from its many brick buildings and public housing blocks.",
+    "time_limit_seconds": 20,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.9
+  },
+  {
+    "question_id": "EXP2-048",
+    "category": "New Jersey",
+    "subcategory": "History",
+    "difficulty": 6,
+    "grade_min": 4,
+    "grade_max": 10,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "In what year did New Jersey become the third U.S. state?",
+    "choices": [
+      "1776",
+      "1787",
+      "1803",
+      "1865"
+    ],
+    "correct_answer": "1787",
+    "accepted_answers": [
+      "1787"
+    ],
+    "explanation": "New Jersey ratified the U.S. Constitution on December 18, 1787, becoming the third state.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.92
+  },
+  {
+    "question_id": "EXP2-049",
+    "category": "New Jersey",
+    "subcategory": "Geography",
+    "difficulty": 5,
+    "grade_min": 3,
+    "grade_max": 9,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is the highest point in New Jersey?",
+    "choices": [
+      "High Point",
+      "Mount Mitchell",
+      "Cadillac Mountain",
+      "Bear Mountain"
+    ],
+    "correct_answer": "High Point",
+    "accepted_answers": [
+      "High Point"
+    ],
+    "explanation": "High Point, in the Kittatinny Mountains, rises 1,803 feet. A monument there overlooks three states.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.92
+  },
+  {
+    "question_id": "EXP2-050",
+    "category": "New Jersey",
+    "subcategory": "Neighbors",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which state lies south of New Jersey along Delaware Bay?",
+    "choices": [
+      "Delaware",
+      "Maryland",
+      "Virginia",
+      "Connecticut"
+    ],
+    "correct_answer": "Delaware",
+    "accepted_answers": [
+      "Delaware"
+    ],
+    "explanation": "New Jersey borders New York, Pennsylvania, and Delaware. Delaware Bay sits between southern New Jersey and Delaware.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-051",
+    "category": "Caribbean",
+    "subcategory": "Capitals",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is the capital of Jamaica?",
+    "choices": [
+      "Kingston",
+      "Havana",
+      "Nassau",
+      "San Juan"
+    ],
+    "correct_answer": "Kingston",
+    "accepted_answers": [
+      "Kingston"
+    ],
+    "explanation": "Kingston is Jamaica's capital and largest city. It sits on a harbor on the island's southeast coast.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-052",
+    "category": "Caribbean",
+    "subcategory": "Capitals",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is the capital of Cuba?",
+    "choices": [
+      "Havana",
+      "Santiago",
+      "Kingston",
+      "Port-au-Prince"
+    ],
+    "correct_answer": "Havana",
+    "accepted_answers": [
+      "Havana",
+      "La Habana"
+    ],
+    "explanation": "Havana is Cuba's capital. Its old town, Habana Vieja, is famous for plazas, forts, and colorful streets.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-053",
+    "category": "Caribbean",
+    "subcategory": "Music",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Reggae music is strongly associated with which Caribbean country?",
+    "choices": [
+      "Jamaica",
+      "Cuba",
+      "Haiti",
+      "The Bahamas"
+    ],
+    "correct_answer": "Jamaica",
+    "accepted_answers": [
+      "Jamaica"
+    ],
+    "explanation": "Reggae grew in Jamaica in the late 1960s. Bob Marley helped carry the sound around the world.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-054",
+    "category": "Caribbean",
+    "subcategory": "Islands",
+    "difficulty": 8,
+    "grade_min": 4,
+    "grade_max": 10,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which Caribbean island is shared by Haiti and the Dominican Republic?",
+    "choices": [
+      "Hispaniola",
+      "Cuba",
+      "Puerto Rico",
+      "Jamaica"
+    ],
+    "correct_answer": "Hispaniola",
+    "accepted_answers": [
+      "Hispaniola"
+    ],
+    "explanation": "Hispaniola is the second-largest Caribbean island. Haiti is on the west and the Dominican Republic on the east.",
+    "time_limit_seconds": 20,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-055",
+    "category": "Caribbean",
+    "subcategory": "Capitals",
+    "difficulty": 5,
+    "grade_min": 3,
+    "grade_max": 9,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is the capital of Barbados?",
+    "choices": [
+      "Bridgetown",
+      "Castries",
+      "St. George's",
+      "Roseau"
+    ],
+    "correct_answer": "Bridgetown",
+    "accepted_answers": [
+      "Bridgetown"
+    ],
+    "explanation": "Bridgetown is Barbados's capital and main port. Historic Bridgetown is a UNESCO World Heritage site.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.92
+  },
+  {
+    "question_id": "EXP2-056",
+    "category": "Caribbean",
+    "subcategory": "Geography",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "The Bahamas lie mainly in which direction from Florida?",
+    "choices": [
+      "Southeast",
+      "Northwest",
+      "Due west",
+      "Far north"
+    ],
+    "correct_answer": "Southeast",
+    "accepted_answers": [
+      "Southeast"
+    ],
+    "explanation": "The Bahamas are an island chain in the Atlantic, southeast of Florida and north of Cuba.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.92
+  },
+  {
+    "question_id": "EXP2-057",
+    "category": "Caribbean",
+    "subcategory": "Language",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Besides English, what language is official in Puerto Rico?",
+    "choices": [
+      "Spanish",
+      "French",
+      "Dutch",
+      "Portuguese"
+    ],
+    "correct_answer": "Spanish",
+    "accepted_answers": [
+      "Spanish"
+    ],
+    "explanation": "Puerto Rico uses both Spanish and English as official languages. Spanish is the language of daily life for most residents.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-058",
+    "category": "Caribbean",
+    "subcategory": "Food",
+    "difficulty": 5,
+    "grade_min": 3,
+    "grade_max": 9,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which Caribbean island is famous for Blue Mountain coffee?",
+    "choices": [
+      "Jamaica",
+      "Aruba",
+      "Grenada",
+      "Antigua"
+    ],
+    "correct_answer": "Jamaica",
+    "accepted_answers": [
+      "Jamaica"
+    ],
+    "explanation": "Jamaica Blue Mountain coffee is grown in the island's cool highlands and is prized for its mild flavor.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-059",
+    "category": "Caribbean",
+    "subcategory": "Islands",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is the largest Caribbean island by area?",
+    "choices": [
+      "Cuba",
+      "Jamaica",
+      "Puerto Rico",
+      "Trinidad"
+    ],
+    "correct_answer": "Cuba",
+    "accepted_answers": [
+      "Cuba"
+    ],
+    "explanation": "Cuba is the largest island in the Caribbean. Hispaniola is second.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-060",
+    "category": "Caribbean",
+    "subcategory": "History",
+    "difficulty": 7,
+    "grade_min": 5,
+    "grade_max": 12,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which European explorer reached the Caribbean in 1492 on a voyage for Spain?",
+    "choices": [
+      "Christopher Columbus",
+      "Ferdinand Magellan",
+      "Vasco da Gama",
+      "James Cook"
+    ],
+    "correct_answer": "Christopher Columbus",
+    "accepted_answers": [
+      "Christopher Columbus",
+      "Columbus"
+    ],
+    "explanation": "Columbus landed in the Bahamas in October 1492. His voyages opened lasting contact between Europe and the Americas.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-061",
+    "category": "Artificial Intelligence",
+    "subcategory": "Basics",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "In technology, what does ML often stand for?",
+    "choices": [
+      "Machine Learning",
+      "Mega Laptop",
+      "Manual Logic",
+      "Memory Link"
+    ],
+    "correct_answer": "Machine Learning",
+    "accepted_answers": [
+      "Machine Learning",
+      "ML"
+    ],
+    "explanation": "Machine learning is a branch of AI in which computers improve at a task by finding patterns in examples.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-062",
+    "category": "Artificial Intelligence",
+    "subcategory": "Chat",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is a chatbot?",
+    "choices": [
+      "A program that talks with people in text or voice",
+      "A robot that only vacuum-cleans",
+      "A type of password",
+      "A computer fan"
+    ],
+    "correct_answer": "A program that talks with people in text or voice",
+    "accepted_answers": [
+      "A program that talks with people in text or voice",
+      "chatbot"
+    ],
+    "explanation": "Chatbots use language models or scripts to answer questions. Some are simple; others can hold longer conversations.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-063",
+    "category": "Artificial Intelligence",
+    "subcategory": "Safety",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Why should you double-check answers from an AI chatbot?",
+    "choices": [
+      "AI can sound sure and still be wrong",
+      "AI never uses electricity",
+      "AI answers are always secret codes",
+      "AI cannot write sentences"
+    ],
+    "correct_answer": "AI can sound sure and still be wrong",
+    "accepted_answers": [
+      "AI can sound sure and still be wrong"
+    ],
+    "explanation": "Language models predict likely words. They can invent facts, so important claims should be checked against trusted sources.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-064",
+    "category": "Artificial Intelligence",
+    "subcategory": "Models",
+    "difficulty": 6,
+    "grade_min": 4,
+    "grade_max": 10,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What are artificial neural networks loosely inspired by?",
+    "choices": [
+      "Connected neurons in a brain",
+      "Car engines",
+      "Library shelves",
+      "Ocean tides"
+    ],
+    "correct_answer": "Connected neurons in a brain",
+    "accepted_answers": [
+      "Connected neurons in a brain",
+      "the brain",
+      "neurons"
+    ],
+    "explanation": "Neural networks pass signals through layers of simple units. Training adjusts those connections so the system gets better at a task.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.92
+  },
+  {
+    "question_id": "EXP2-065",
+    "category": "Artificial Intelligence",
+    "subcategory": "Training",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What does it mean when people say an AI model was trained?",
+    "choices": [
+      "It learned patterns from example data",
+      "It went to the gym",
+      "It was painted a new color",
+      "It was unplugged overnight"
+    ],
+    "correct_answer": "It learned patterns from example data",
+    "accepted_answers": [
+      "It learned patterns from example data",
+      "trained"
+    ],
+    "explanation": "Training shows a model many examples so it can make predictions on new inputs it has not seen before.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-066",
+    "category": "Artificial Intelligence",
+    "subcategory": "Uses",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which of these is a helpful everyday use of AI?",
+    "choices": [
+      "Sorting photos by faces or objects",
+      "Replacing the need to sleep",
+      "Making water freeze at 100°C",
+      "Turning paper into gold"
+    ],
+    "correct_answer": "Sorting photos by faces or objects",
+    "accepted_answers": [
+      "Sorting photos by faces or objects"
+    ],
+    "explanation": "Photo apps use computer vision to group pictures. AI can assist people; it does not rewrite the laws of nature.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.92
+  },
+  {
+    "question_id": "EXP2-067",
+    "category": "Artificial Intelligence",
+    "subcategory": "Vision",
+    "difficulty": 5,
+    "grade_min": 3,
+    "grade_max": 9,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is computer vision?",
+    "choices": [
+      "AI that interprets images or video",
+      "Glasses for computers",
+      "A faster monitor",
+      "A type of keyboard"
+    ],
+    "correct_answer": "AI that interprets images or video",
+    "accepted_answers": [
+      "AI that interprets images or video",
+      "computer vision"
+    ],
+    "explanation": "Computer vision systems can detect objects, read text in photos, or help cars notice lane lines.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-068",
+    "category": "Artificial Intelligence",
+    "subcategory": "History",
+    "difficulty": 8,
+    "grade_min": 5,
+    "grade_max": 12,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Who proposed a famous test that asks whether a machine can converse like a person?",
+    "choices": [
+      "Alan Turing",
+      "Ada Lovelace",
+      "Charles Babbage",
+      "Grace Hopper"
+    ],
+    "correct_answer": "Alan Turing",
+    "accepted_answers": [
+      "Alan Turing",
+      "Turing"
+    ],
+    "explanation": "In 1950 Alan Turing described an imitation game, now called the Turing test, about machine conversation.",
+    "time_limit_seconds": 20,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-069",
+    "category": "Artificial Intelligence",
+    "subcategory": "Chat",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "In a chat AI, what is a prompt?",
+    "choices": [
+      "The instruction or question you give the model",
+      "The computer's power cord",
+      "A broken pixel",
+      "A type of printer ink"
+    ],
+    "correct_answer": "The instruction or question you give the model",
+    "accepted_answers": [
+      "The instruction or question you give the model",
+      "prompt"
+    ],
+    "explanation": "A clear prompt tells the model what you want. Better instructions usually produce more useful answers.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-070",
+    "category": "Artificial Intelligence",
+    "subcategory": "Safety",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What should you never paste into a public AI chat?",
+    "choices": [
+      "Passwords and private secrets",
+      "A homework topic",
+      "A recipe for pancakes",
+      "The name of a public park"
+    ],
+    "correct_answer": "Passwords and private secrets",
+    "accepted_answers": [
+      "Passwords and private secrets"
+    ],
+    "explanation": "Chats may be stored or reviewed. Treat public AI tools like a postcard: do not put secrets on them.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-071",
+    "category": "Cybersecurity",
+    "subcategory": "Scams",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is phishing?",
+    "choices": [
+      "Fake messages that try to steal information",
+      "A sport with a rod",
+      "Updating your phone",
+      "Backing up photos"
+    ],
+    "correct_answer": "Fake messages that try to steal information",
+    "accepted_answers": [
+      "Fake messages that try to steal information",
+      "phishing"
+    ],
+    "explanation": "Phishing emails or texts often pretend to be a bank, school, or game. They push you to click a link or share a password.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-072",
+    "category": "Cybersecurity",
+    "subcategory": "Devices",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Why put a PIN or password on your phone?",
+    "choices": [
+      "To keep other people out of your device",
+      "To make the battery last forever",
+      "To speed up the camera",
+      "To change the wallpaper"
+    ],
+    "correct_answer": "To keep other people out of your device",
+    "accepted_answers": [
+      "To keep other people out of your device"
+    ],
+    "explanation": "A screen lock is a first line of defense if a phone is lost or left on a table.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-073",
+    "category": "Cybersecurity",
+    "subcategory": "Malware",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is malware?",
+    "choices": [
+      "Software designed to harm, spy, or sneak into systems",
+      "A helpful spelling checker",
+      "A type of computer desk",
+      "A music playlist"
+    ],
+    "correct_answer": "Software designed to harm, spy, or sneak into systems",
+    "accepted_answers": [
+      "Software designed to harm, spy, or sneak into systems",
+      "malware"
+    ],
+    "explanation": "Malware includes viruses, spyware, and ransomware. It often arrives through unsafe downloads or links.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-074",
+    "category": "Cybersecurity",
+    "subcategory": "Habits",
+    "difficulty": 1,
+    "grade_min": 1,
+    "grade_max": 5,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Should you click unknown links from strangers?",
+    "choices": [
+      "No",
+      "Yes, always",
+      "Only if they use all caps",
+      "Only on weekends"
+    ],
+    "correct_answer": "No",
+    "accepted_answers": [
+      "No"
+    ],
+    "explanation": "Unknown links can lead to fake login pages or malware. When unsure, go to the official site yourself.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-075",
+    "category": "Cybersecurity",
+    "subcategory": "Networks",
+    "difficulty": 6,
+    "grade_min": 4,
+    "grade_max": 10,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is a firewall in computing?",
+    "choices": [
+      "A barrier that filters network traffic",
+      "A wall that cools a laptop",
+      "A kind of password manager",
+      "A broken keyboard"
+    ],
+    "correct_answer": "A barrier that filters network traffic",
+    "accepted_answers": [
+      "A barrier that filters network traffic",
+      "firewall"
+    ],
+    "explanation": "Firewalls allow trusted connections and block suspicious ones, like a security gate for data.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-076",
+    "category": "Cybersecurity",
+    "subcategory": "Web",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What does HTTPS help protect?",
+    "choices": [
+      "Data traveling between you and a website",
+      "The color of a website",
+      "The size of a monitor",
+      "The brand of a mouse"
+    ],
+    "correct_answer": "Data traveling between you and a website",
+    "accepted_answers": [
+      "Data traveling between you and a website",
+      "HTTPS"
+    ],
+    "explanation": "HTTPS encrypts the connection so others on the network cannot easily read passwords or messages in transit.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-077",
+    "category": "Cybersecurity",
+    "subcategory": "Accounts",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Why should you log out on a shared computer?",
+    "choices": [
+      "So the next person cannot use your account",
+      "So the computer can sleep faster",
+      "So the screen gets brighter",
+      "So the mouse charges"
+    ],
+    "correct_answer": "So the next person cannot use your account",
+    "accepted_answers": [
+      "So the next person cannot use your account"
+    ],
+    "explanation": "Staying signed in on a library or school computer can expose email, homework, and saved passwords.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-078",
+    "category": "Cybersecurity",
+    "subcategory": "People",
+    "difficulty": 8,
+    "grade_min": 5,
+    "grade_max": 12,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is social engineering in cybersecurity?",
+    "choices": [
+      "Tricking people, not just machines, to get access",
+      "Building a faster CPU",
+      "Drawing a network map",
+      "Writing a video game"
+    ],
+    "correct_answer": "Tricking people, not just machines, to get access",
+    "accepted_answers": [
+      "Tricking people, not just machines, to get access",
+      "social engineering"
+    ],
+    "explanation": "Attackers may pretend to be tech support or a friend. Good security includes spotting those stories.",
+    "time_limit_seconds": 20,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.92
+  },
+  {
+    "question_id": "EXP2-079",
+    "category": "Sports",
+    "subcategory": "Basketball",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "How many players from one basketball team are on the court at the start of play?",
+    "choices": [
+      "5",
+      "6",
+      "9",
+      "11"
+    ],
+    "correct_answer": "5",
+    "accepted_answers": [
+      "5",
+      "five"
+    ],
+    "explanation": "Each basketball team has five players on the court. Substitutes wait until the coach sends them in.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-080",
+    "category": "Sports",
+    "subcategory": "Baseball",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "How many bases are on a baseball diamond, counting home plate?",
+    "choices": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "correct_answer": "4",
+    "accepted_answers": [
+      "4",
+      "four"
+    ],
+    "explanation": "The bases are first, second, third, and home. A batter who circles all four scores a run.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-081",
+    "category": "Sports",
+    "subcategory": "Racket sports",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which sport is played with a shuttlecock?",
+    "choices": [
+      "Badminton",
+      "Tennis",
+      "Golf",
+      "Hockey"
+    ],
+    "correct_answer": "Badminton",
+    "accepted_answers": [
+      "Badminton"
+    ],
+    "explanation": "A shuttlecock, or birdie, has feathers or a plastic skirt. Players hit it over a high net.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-082",
+    "category": "Sports",
+    "subcategory": "Swimming",
+    "difficulty": 5,
+    "grade_min": 3,
+    "grade_max": 9,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "How long is an Olympic-size swimming pool?",
+    "choices": [
+      "25 meters",
+      "50 meters",
+      "100 meters",
+      "10 meters"
+    ],
+    "correct_answer": "50 meters",
+    "accepted_answers": [
+      "50 meters",
+      "50 m"
+    ],
+    "explanation": "Olympic pools are 50 meters long. Many local pools are 25 meters, called short course.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-083",
+    "category": "Sports",
+    "subcategory": "Football",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "In American football, how many points is a touchdown worth before any extra-point try?",
+    "choices": [
+      "3",
+      "6",
+      "7",
+      "1"
+    ],
+    "correct_answer": "6",
+    "accepted_answers": [
+      "6",
+      "six"
+    ],
+    "explanation": "A touchdown scores six points. Teams may then try a kick or a two-point conversion.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-084",
+    "category": "Sports",
+    "subcategory": "Soccer",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "In soccer, which color card means a player is sent off the field?",
+    "choices": [
+      "Red",
+      "Green",
+      "Blue",
+      "White"
+    ],
+    "correct_answer": "Red",
+    "accepted_answers": [
+      "Red"
+    ],
+    "explanation": "A yellow card is a warning. A red card means the player must leave and the team plays short.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-085",
+    "category": "Sports",
+    "subcategory": "Golf",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "How many holes are on a standard full golf course?",
+    "choices": [
+      "9",
+      "12",
+      "18",
+      "24"
+    ],
+    "correct_answer": "18",
+    "accepted_answers": [
+      "18",
+      "eighteen"
+    ],
+    "explanation": "A full round is 18 holes. Some smaller courses have 9 holes that players may loop twice.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-086",
+    "category": "Sports",
+    "subcategory": "Tennis",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "In tennis, what word is used for a score of zero?",
+    "choices": [
+      "Love",
+      "Nil only",
+      "Blank",
+      "Duck"
+    ],
+    "correct_answer": "Love",
+    "accepted_answers": [
+      "Love"
+    ],
+    "explanation": "Tennis scoring goes love, 15, 30, 40, game. Love means zero points in that game.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-087",
+    "category": "Coding",
+    "subcategory": "Tools",
+    "difficulty": 5,
+    "grade_min": 3,
+    "grade_max": 9,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What does IDE stand for in programming?",
+    "choices": [
+      "Integrated Development Environment",
+      "Internal Data Engine",
+      "Internet Design Editor",
+      "Instant Download Extension"
+    ],
+    "correct_answer": "Integrated Development Environment",
+    "accepted_answers": [
+      "Integrated Development Environment",
+      "IDE"
+    ],
+    "explanation": "An IDE is an app for writing, running, and debugging code, such as Visual Studio Code or PyCharm.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-088",
+    "category": "Coding",
+    "subcategory": "Python",
+    "difficulty": 4,
+    "grade_min": 3,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "In Python, which keyword starts a function definition?",
+    "choices": [
+      "def",
+      "func",
+      "function",
+      "define"
+    ],
+    "correct_answer": "def",
+    "accepted_answers": [
+      "def"
+    ],
+    "explanation": "Python uses def, as in def greet():. Other languages may use function or func.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-089",
+    "category": "Coding",
+    "subcategory": "Data",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is a list or array used for in programming?",
+    "choices": [
+      "Storing a sequence of values",
+      "Cooling the computer",
+      "Drawing only circles",
+      "Charging a battery"
+    ],
+    "correct_answer": "Storing a sequence of values",
+    "accepted_answers": [
+      "Storing a sequence of values"
+    ],
+    "explanation": "A list can hold scores, names, or levels in order. Programs can loop through each item.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-090",
+    "category": "Coding",
+    "subcategory": "Web",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What does HTML use to mark headings, paragraphs, and links?",
+    "choices": [
+      "Tags",
+      "Paintbrushes",
+      "Speaker volume",
+      "USB cables"
+    ],
+    "correct_answer": "Tags",
+    "accepted_answers": [
+      "Tags",
+      "HTML tags"
+    ],
+    "explanation": "HTML tags such as <p> and <h1> tell a browser what each piece of a page is.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-091",
+    "category": "Coding",
+    "subcategory": "Tools",
+    "difficulty": 5,
+    "grade_min": 3,
+    "grade_max": 9,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What does a compiler do?",
+    "choices": [
+      "Translates source code into a form a computer can run",
+      "Cleans the keyboard",
+      "Draws only website colors",
+      "Charges a laptop battery"
+    ],
+    "correct_answer": "Translates source code into a form a computer can run",
+    "accepted_answers": [
+      "Translates source code into a form a computer can run",
+      "compiler"
+    ],
+    "explanation": "A compiler reads human-written code and turns it into instructions the machine can execute.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.92
+  },
+  {
+    "question_id": "EXP2-092",
+    "category": "Coding",
+    "subcategory": "Web",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which language runs in web browsers to make pages interactive?",
+    "choices": [
+      "JavaScript",
+      "Only Latin",
+      "Only SQL",
+      "Only Morse code"
+    ],
+    "correct_answer": "JavaScript",
+    "accepted_answers": [
+      "JavaScript",
+      "JS"
+    ],
+    "explanation": "HTML structures a page, CSS styles it, and JavaScript can respond to clicks and update content.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-093",
+    "category": "Coding",
+    "subcategory": "Logic",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What does an if statement do?",
+    "choices": [
+      "Runs code only when a condition is true",
+      "Always deletes the program",
+      "Turns off the computer",
+      "Prints every file"
+    ],
+    "correct_answer": "Runs code only when a condition is true",
+    "accepted_answers": [
+      "Runs code only when a condition is true"
+    ],
+    "explanation": "If statements let programs make choices, such as showing a win screen only when the score is high enough.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-094",
+    "category": "Coding",
+    "subcategory": "Culture",
+    "difficulty": 6,
+    "grade_min": 4,
+    "grade_max": 10,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is open-source software?",
+    "choices": [
+      "Software whose source code can be viewed and often shared",
+      "Software that only works offline",
+      "Software with no files",
+      "Software that cannot be updated"
+    ],
+    "correct_answer": "Software whose source code can be viewed and often shared",
+    "accepted_answers": [
+      "Software whose source code can be viewed and often shared",
+      "open source"
+    ],
+    "explanation": "Open-source projects publish their code so others can study, fix, and improve it under a license.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.92
+  },
+  {
+    "question_id": "EXP2-095",
+    "category": "Dinosaurs",
+    "subcategory": "Sauropods",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which long-necked dinosaur was a giant plant-eater?",
+    "choices": [
+      "Brachiosaurus",
+      "Velociraptor",
+      "Tyrannosaurus rex",
+      "Pteranodon"
+    ],
+    "correct_answer": "Brachiosaurus",
+    "accepted_answers": [
+      "Brachiosaurus"
+    ],
+    "explanation": "Brachiosaurus had longer front legs than back legs, which helped it reach high leaves.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-096",
+    "category": "Dinosaurs",
+    "subcategory": "Science",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What does a paleontologist study?",
+    "choices": [
+      "Fossils and ancient life",
+      "Only living insects",
+      "Modern weather maps",
+      "Computer passwords"
+    ],
+    "correct_answer": "Fossils and ancient life",
+    "accepted_answers": [
+      "Fossils and ancient life",
+      "fossils"
+    ],
+    "explanation": "Paleontologists dig up bones, footprints, and plants to learn how prehistoric life lived.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-097",
+    "category": "Dinosaurs",
+    "subcategory": "Reptiles",
+    "difficulty": 5,
+    "grade_min": 3,
+    "grade_max": 9,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Pteranodon was a flying reptile. Was it a dinosaur?",
+    "choices": [
+      "No, it was a pterosaur",
+      "Yes, a flying dinosaur",
+      "Yes, a sea dinosaur",
+      "No, it was a mammal"
+    ],
+    "correct_answer": "No, it was a pterosaur",
+    "accepted_answers": [
+      "No, it was a pterosaur",
+      "pterosaur"
+    ],
+    "explanation": "Pterosaurs lived alongside dinosaurs but belong to a different reptile group. Dinosaurs' bird descendants fly today.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.92
+  },
+  {
+    "question_id": "EXP2-098",
+    "category": "Dinosaurs",
+    "subcategory": "Fossils",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is a fossil?",
+    "choices": [
+      "Remains or traces of ancient life preserved in rock",
+      "A living zoo animal",
+      "A type of cloud",
+      "A modern plastic toy"
+    ],
+    "correct_answer": "Remains or traces of ancient life preserved in rock",
+    "accepted_answers": [
+      "Remains or traces of ancient life preserved in rock",
+      "fossil"
+    ],
+    "explanation": "Fossils can be bones, shells, footprints, or leaf prints. They are clues from deep time.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-099",
+    "category": "Dinosaurs",
+    "subcategory": "Names",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which dinosaur name means swift thief?",
+    "choices": [
+      "Velociraptor",
+      "Stegosaurus",
+      "Triceratops",
+      "Ankylosaurus"
+    ],
+    "correct_answer": "Velociraptor",
+    "accepted_answers": [
+      "Velociraptor"
+    ],
+    "explanation": "Velociraptor was a small feathered hunter from Asia. Movies often show it much larger than the real animal.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-100",
+    "category": "Dinosaurs",
+    "subcategory": "Time",
+    "difficulty": 6,
+    "grade_min": 4,
+    "grade_max": 10,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Tyrannosaurus rex lived mainly in which period?",
+    "choices": [
+      "Cretaceous",
+      "Jurassic",
+      "Triassic",
+      "Cambrian"
+    ],
+    "correct_answer": "Cretaceous",
+    "accepted_answers": [
+      "Cretaceous"
+    ],
+    "explanation": "T. rex lived near the end of the Cretaceous, about 66 to 68 million years ago, not in the earlier Jurassic.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-101",
+    "category": "Dinosaurs",
+    "subcategory": "Hadrosaurs",
+    "difficulty": 8,
+    "grade_min": 5,
+    "grade_max": 12,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which duck-billed dinosaur is famous for a long backward-curving crest?",
+    "choices": [
+      "Parasaurolophus",
+      "Stegosaurus",
+      "Spinosaurus",
+      "Iguanodon"
+    ],
+    "correct_answer": "Parasaurolophus",
+    "accepted_answers": [
+      "Parasaurolophus"
+    ],
+    "explanation": "Scientists think the hollow crest of Parasaurolophus may have helped make loud calls.",
+    "time_limit_seconds": 20,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.91
+  },
+  {
+    "question_id": "EXP2-102",
+    "category": "Dinosaurs",
+    "subcategory": "Extinction",
+    "difficulty": 5,
+    "grade_min": 3,
+    "grade_max": 9,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What event is strongly linked to the extinction of non-avian dinosaurs about 66 million years ago?",
+    "choices": [
+      "A huge asteroid impact",
+      "The invention of cars",
+      "The Ice Age of the last 20,000 years",
+      "The building of the pyramids"
+    ],
+    "correct_answer": "A huge asteroid impact",
+    "accepted_answers": [
+      "A huge asteroid impact",
+      "asteroid"
+    ],
+    "explanation": "Evidence points to an asteroid strike near today's Yucatán, along with huge volcanic eruptions, ending the age of non-avian dinosaurs.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-103",
+    "category": "Government & Civics",
+    "subcategory": "Executive",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Who is the head of the U.S. executive branch?",
+    "choices": [
+      "The President",
+      "The Speaker only",
+      "The Chief Justice only",
+      "A state governor only"
+    ],
+    "correct_answer": "The President",
+    "accepted_answers": [
+      "The President",
+      "President"
+    ],
+    "explanation": "The president leads the executive branch, which carries out laws. Congress makes laws, and courts interpret them.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-104",
+    "category": "Government & Civics",
+    "subcategory": "Congress",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which building is the home of the U.S. Congress?",
+    "choices": [
+      "The Capitol",
+      "The White House",
+      "The Supreme Court building only",
+      "The Pentagon"
+    ],
+    "correct_answer": "The Capitol",
+    "accepted_answers": [
+      "The Capitol",
+      "Capitol"
+    ],
+    "explanation": "The Capitol in Washington, D.C., is where the Senate and House of Representatives meet.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-105",
+    "category": "Government & Civics",
+    "subcategory": "Elections",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "How many years is one term for the U.S. president?",
+    "choices": [
+      "2",
+      "4",
+      "6",
+      "8"
+    ],
+    "correct_answer": "4",
+    "accepted_answers": [
+      "4",
+      "four",
+      "4 years"
+    ],
+    "explanation": "A presidential term is four years. The 22nd Amendment limits a person to two elected terms.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-106",
+    "category": "Government & Civics",
+    "subcategory": "Constitution",
+    "difficulty": 4,
+    "grade_min": 3,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What do we call a formal change to the U.S. Constitution?",
+    "choices": [
+      "An amendment",
+      "A veto",
+      "A census",
+      "A treaty only"
+    ],
+    "correct_answer": "An amendment",
+    "accepted_answers": [
+      "An amendment",
+      "amendment"
+    ],
+    "explanation": "The Constitution has 27 amendments. The first ten are the Bill of Rights.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-107",
+    "category": "Government & Civics",
+    "subcategory": "Congress",
+    "difficulty": 8,
+    "grade_min": 4,
+    "grade_max": 10,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "How many voting members are in the U.S. House of Representatives?",
+    "choices": [
+      "100",
+      "435",
+      "50",
+      "270"
+    ],
+    "correct_answer": "435",
+    "accepted_answers": [
+      "435"
+    ],
+    "explanation": "The House has 435 voting representatives, apportioned by state population. The Senate has 100 members.",
+    "time_limit_seconds": 20,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-108",
+    "category": "Government & Civics",
+    "subcategory": "Succession",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "If the U.S. president cannot serve, who is next in line?",
+    "choices": [
+      "The Vice President",
+      "The Speaker of a state house",
+      "The oldest senator",
+      "A Supreme Court clerk"
+    ],
+    "correct_answer": "The Vice President",
+    "accepted_answers": [
+      "The Vice President",
+      "Vice President"
+    ],
+    "explanation": "The vice president is first in the presidential line of succession, followed by the Speaker of the House.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-109",
+    "category": "Government & Civics",
+    "subcategory": "Rights",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is the Bill of Rights?",
+    "choices": [
+      "The first 10 amendments to the U.S. Constitution",
+      "A list of state capitals",
+      "The Declaration of Independence",
+      "A tax law"
+    ],
+    "correct_answer": "The first 10 amendments to the U.S. Constitution",
+    "accepted_answers": [
+      "The first 10 amendments to the U.S. Constitution",
+      "Bill of Rights"
+    ],
+    "explanation": "The Bill of Rights protects freedoms such as speech, religion, and a fair trial.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-110",
+    "category": "Government & Civics",
+    "subcategory": "Voting",
+    "difficulty": 1,
+    "grade_min": 1,
+    "grade_max": 5,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is the main way citizens choose leaders in an election?",
+    "choices": [
+      "They vote",
+      "They flip a coin only",
+      "They guess a riddle",
+      "They draw a map"
+    ],
+    "correct_answer": "They vote",
+    "accepted_answers": [
+      "They vote",
+      "vote"
+    ],
+    "explanation": "Voting lets people pick representatives and decide some public questions. Each eligible vote is counted.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-111",
+    "category": "Literature",
+    "subcategory": "Epics",
+    "difficulty": 5,
+    "grade_min": 3,
+    "grade_max": 9,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Who is credited with the ancient Greek epic The Odyssey?",
+    "choices": [
+      "Homer",
+      "Virgil",
+      "Sophocles",
+      "Aesop"
+    ],
+    "correct_answer": "Homer",
+    "accepted_answers": [
+      "Homer"
+    ],
+    "explanation": "The Odyssey tells of Odysseus's long journey home after the Trojan War. Homer is also linked to The Iliad.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-112",
+    "category": "Literature",
+    "subcategory": "Children",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Who wrote Charlotte's Web?",
+    "choices": [
+      "E. B. White",
+      "Dr. Seuss",
+      "Roald Dahl",
+      "Beverly Cleary"
+    ],
+    "correct_answer": "E. B. White",
+    "accepted_answers": [
+      "E. B. White",
+      "EB White",
+      "Elwyn Brooks White"
+    ],
+    "explanation": "Charlotte's Web is the story of a pig named Wilbur and a spider named Charlotte who writes messages in her web.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-113",
+    "category": "Literature",
+    "subcategory": "Poetry",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is a haiku?",
+    "choices": [
+      "A short poem, often in three lines",
+      "A long novel",
+      "A stage play with songs",
+      "A newspaper headline"
+    ],
+    "correct_answer": "A short poem, often in three lines",
+    "accepted_answers": [
+      "A short poem, often in three lines",
+      "haiku"
+    ],
+    "explanation": "Traditional Japanese haiku often follow a 5-7-5 syllable pattern and capture a moment in nature.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-114",
+    "category": "Literature",
+    "subcategory": "Novels",
+    "difficulty": 8,
+    "grade_min": 4,
+    "grade_max": 10,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Who wrote Pride and Prejudice?",
+    "choices": [
+      "Jane Austen",
+      "Charlotte Brontë",
+      "Mary Shelley",
+      "Louisa May Alcott"
+    ],
+    "correct_answer": "Jane Austen",
+    "accepted_answers": [
+      "Jane Austen",
+      "Austen"
+    ],
+    "explanation": "Pride and Prejudice, published in 1813, follows Elizabeth Bennet and Mr. Darcy in Georgian England.",
+    "time_limit_seconds": 20,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-115",
+    "category": "Literature",
+    "subcategory": "Story terms",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What do we call the main character of a story?",
+    "choices": [
+      "The protagonist",
+      "The glossary",
+      "The index",
+      "The publisher"
+    ],
+    "correct_answer": "The protagonist",
+    "accepted_answers": [
+      "The protagonist",
+      "protagonist"
+    ],
+    "explanation": "The protagonist is the central character. An antagonist is the force or person who opposes them.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-116",
+    "category": "Literature",
+    "subcategory": "Children",
+    "difficulty": 1,
+    "grade_min": 1,
+    "grade_max": 4,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Who wrote The Cat in the Hat?",
+    "choices": [
+      "Dr. Seuss",
+      "Maurice Sendak",
+      "Eric Carle",
+      "Beatrix Potter"
+    ],
+    "correct_answer": "Dr. Seuss",
+    "accepted_answers": [
+      "Dr. Seuss",
+      "Seuss",
+      "Theodor Geisel"
+    ],
+    "explanation": "Dr. Seuss, whose real name was Theodor Geisel, wrote The Cat in the Hat in 1957 using a small set of easy words.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-117",
+    "category": "Literature",
+    "subcategory": "Nonfiction",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is a biography?",
+    "choices": [
+      "A life story written about a real person",
+      "A made-up fairy tale",
+      "A cookbook",
+      "A dictionary of rhymes"
+    ],
+    "correct_answer": "A life story written about a real person",
+    "accepted_answers": [
+      "A life story written about a real person",
+      "biography"
+    ],
+    "explanation": "If you write the story of your own life, that is an autobiography. A biography is about someone else.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-118",
+    "category": "Literature",
+    "subcategory": "Novels",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Who wrote A Christmas Carol?",
+    "choices": [
+      "Charles Dickens",
+      "Mark Twain",
+      "William Shakespeare",
+      "Jules Verne"
+    ],
+    "correct_answer": "Charles Dickens",
+    "accepted_answers": [
+      "Charles Dickens",
+      "Dickens"
+    ],
+    "explanation": "Dickens's 1843 tale follows Ebenezer Scrooge, who is visited by ghosts of Christmas past, present, and future.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-119",
+    "category": "Weather",
+    "subcategory": "Instruments",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which instrument measures wind speed?",
+    "choices": [
+      "Anemometer",
+      "Thermometer",
+      "Barometer",
+      "Rain gauge"
+    ],
+    "correct_answer": "Anemometer",
+    "accepted_answers": [
+      "Anemometer"
+    ],
+    "explanation": "Anemometers often use spinning cups. A wind vane shows direction, not speed.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-120",
+    "category": "Weather",
+    "subcategory": "Moisture",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is humidity?",
+    "choices": [
+      "The amount of water vapor in the air",
+      "The speed of the wind",
+      "The height of a cloud only",
+      "The color of the sky"
+    ],
+    "correct_answer": "The amount of water vapor in the air",
+    "accepted_answers": [
+      "The amount of water vapor in the air",
+      "humidity"
+    ],
+    "explanation": "High humidity can make a warm day feel sticky because sweat evaporates more slowly.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-121",
+    "category": "Weather",
+    "subcategory": "Storms",
+    "difficulty": 5,
+    "grade_min": 3,
+    "grade_max": 9,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which scale rates hurricane strength from Category 1 to Category 5?",
+    "choices": [
+      "Saffir-Simpson scale",
+      "Enhanced Fujita scale",
+      "Mohs scale",
+      "Richter scale"
+    ],
+    "correct_answer": "Saffir-Simpson scale",
+    "accepted_answers": [
+      "Saffir-Simpson scale",
+      "Saffir-Simpson"
+    ],
+    "explanation": "The Saffir-Simpson scale uses wind speed. Tornadoes are rated on the Enhanced Fujita scale.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-122",
+    "category": "Weather",
+    "subcategory": "Clouds",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is fog?",
+    "choices": [
+      "A cloud at ground level",
+      "Frozen rain only",
+      "A type of lightning",
+      "Dry desert sand"
+    ],
+    "correct_answer": "A cloud at ground level",
+    "accepted_answers": [
+      "A cloud at ground level",
+      "fog"
+    ],
+    "explanation": "Fog forms when air near the ground cools enough for water vapor to condense into tiny droplets.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-123",
+    "category": "Weather",
+    "subcategory": "Storms",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What causes thunder?",
+    "choices": [
+      "Air rapidly heated by lightning",
+      "Clouds bumping together",
+      "The Moon pulling on rain",
+      "Wind spinning leaves"
+    ],
+    "correct_answer": "Air rapidly heated by lightning",
+    "accepted_answers": [
+      "Air rapidly heated by lightning",
+      "lightning"
+    ],
+    "explanation": "Lightning heats air so fast that the air expands and makes a shock wave we hear as thunder.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-124",
+    "category": "Weather",
+    "subcategory": "Science",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is a meteorologist?",
+    "choices": [
+      "A scientist who studies weather",
+      "A person who studies rocks",
+      "A doctor for animals",
+      "A mapmaker of oceans only"
+    ],
+    "correct_answer": "A scientist who studies weather",
+    "accepted_answers": [
+      "A scientist who studies weather",
+      "meteorologist"
+    ],
+    "explanation": "Meteorologists use observations and computer models to forecast rain, storms, and temperature.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-125",
+    "category": "Weather",
+    "subcategory": "Clouds",
+    "difficulty": 6,
+    "grade_min": 4,
+    "grade_max": 10,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which tall storm cloud often brings thunder, lightning, and heavy rain?",
+    "choices": [
+      "Cumulonimbus",
+      "Cirrus",
+      "Stratus",
+      "Contrail"
+    ],
+    "correct_answer": "Cumulonimbus",
+    "accepted_answers": [
+      "Cumulonimbus"
+    ],
+    "explanation": "Cumulonimbus clouds can tower high into the sky. Their anvil tops are a classic sign of a thunderstorm.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.92
+  },
+  {
+    "question_id": "EXP2-126",
+    "category": "Weather",
+    "subcategory": "Precipitation",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is hail?",
+    "choices": [
+      "Balls or lumps of ice that fall from storms",
+      "Soft snowflakes only",
+      "Warm drizzle",
+      "Dust in the wind"
+    ],
+    "correct_answer": "Balls or lumps of ice that fall from storms",
+    "accepted_answers": [
+      "Balls or lumps of ice that fall from storms",
+      "hail"
+    ],
+    "explanation": "Hail forms in strong thunderstorms when ice is tossed up and down, collecting layers of frozen water.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-127",
+    "category": "Music",
+    "subcategory": "Notation",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "How many lines are on a standard musical staff?",
+    "choices": [
+      "4",
+      "5",
+      "6",
+      "8"
+    ],
+    "correct_answer": "5",
+    "accepted_answers": [
+      "5",
+      "five"
+    ],
+    "explanation": "A staff has five lines and four spaces. Notes sit on the lines or in the spaces to show pitch.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-128",
+    "category": "Music",
+    "subcategory": "Ensemble",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What does a conductor do in an orchestra?",
+    "choices": [
+      "Leads the musicians",
+      "Sells the tickets only",
+      "Tunes every piano in the city",
+      "Writes the audience programs only"
+    ],
+    "correct_answer": "Leads the musicians",
+    "accepted_answers": [
+      "Leads the musicians",
+      "conductor"
+    ],
+    "explanation": "The conductor keeps time, cues entrances, and shapes how loud or soft the music should be.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-129",
+    "category": "Music",
+    "subcategory": "Families",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "A flute belongs to which instrument family?",
+    "choices": [
+      "Woodwind",
+      "Brass",
+      "String",
+      "Percussion"
+    ],
+    "correct_answer": "Woodwind",
+    "accepted_answers": [
+      "Woodwind"
+    ],
+    "explanation": "Flutes are woodwinds even when made of metal, because the sound starts with a stream of air, not buzzing lips.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-130",
+    "category": "Music",
+    "subcategory": "Basics",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is a melody?",
+    "choices": [
+      "The main tune of a song",
+      "The silence between songs",
+      "The volume knob",
+      "The name of a drumstick"
+    ],
+    "correct_answer": "The main tune of a song",
+    "accepted_answers": [
+      "The main tune of a song",
+      "melody"
+    ],
+    "explanation": "A melody is the line you might hum. Harmony is the accompanying notes that support it.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-131",
+    "category": "Music",
+    "subcategory": "Rhythm",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "In 4/4 time, how many beats does a quarter note usually receive?",
+    "choices": [
+      "1",
+      "2",
+      "4",
+      "1/2"
+    ],
+    "correct_answer": "1",
+    "accepted_answers": [
+      "1",
+      "one",
+      "1 beat"
+    ],
+    "explanation": "In common time, a quarter note gets one beat. A half note gets two, and a whole note gets four.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-132",
+    "category": "Music",
+    "subcategory": "Voices",
+    "difficulty": 1,
+    "grade_min": 1,
+    "grade_max": 5,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is a choir?",
+    "choices": [
+      "A group of singers",
+      "A single trumpet",
+      "A type of guitar pick",
+      "A music stand"
+    ],
+    "correct_answer": "A group of singers",
+    "accepted_answers": [
+      "A group of singers",
+      "choir"
+    ],
+    "explanation": "Choirs blend many voices. Some sing in parts such as soprano, alto, tenor, and bass.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-133",
+    "category": "Music",
+    "subcategory": "Dynamics",
+    "difficulty": 5,
+    "grade_min": 3,
+    "grade_max": 9,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "In music, what does forte mean?",
+    "choices": [
+      "Loud",
+      "Soft",
+      "Fast",
+      "Slow"
+    ],
+    "correct_answer": "Loud",
+    "accepted_answers": [
+      "Loud"
+    ],
+    "explanation": "Forte, marked f, means loud. Piano, marked p, means soft. The piano instrument was named for playing both.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-134",
+    "category": "Music",
+    "subcategory": "Basics",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is tempo in music?",
+    "choices": [
+      "The speed of the beat",
+      "The height of a note only",
+      "The name of a singer",
+      "The color of a violin"
+    ],
+    "correct_answer": "The speed of the beat",
+    "accepted_answers": [
+      "The speed of the beat",
+      "tempo"
+    ],
+    "explanation": "A fast tempo might be allegro. A slow tempo might be largo. Tempo tells how quickly the music moves.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-135",
+    "category": "Earth Science",
+    "subcategory": "Water cycle",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "In the water cycle, what is rain, snow, or hail falling from clouds called?",
+    "choices": [
+      "Precipitation",
+      "Evaporation",
+      "Condensation",
+      "Erosion"
+    ],
+    "correct_answer": "Precipitation",
+    "accepted_answers": [
+      "Precipitation"
+    ],
+    "explanation": "Precipitation is water leaving clouds and falling to Earth. Evaporation sends water back up as vapor.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-136",
+    "category": "Earth Science",
+    "subcategory": "Rocks",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What type of rock forms when magma or lava cools and hardens?",
+    "choices": [
+      "Igneous",
+      "Sedimentary",
+      "Metamorphic",
+      "Fossil fuel"
+    ],
+    "correct_answer": "Igneous",
+    "accepted_answers": [
+      "Igneous"
+    ],
+    "explanation": "Igneous rock includes granite and basalt. Sedimentary rock forms from layers of sediment; metamorphic rock is changed by heat and pressure.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-137",
+    "category": "Earth Science",
+    "subcategory": "Earth layers",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is the very center of Earth called?",
+    "choices": [
+      "Inner core",
+      "Crust",
+      "Mantle",
+      "Atmosphere"
+    ],
+    "correct_answer": "Inner core",
+    "accepted_answers": [
+      "Inner core"
+    ],
+    "explanation": "Earth's inner core is a solid ball of iron and nickel, surrounded by a liquid outer core.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-138",
+    "category": "Earth Science",
+    "subcategory": "Earthquakes",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which instrument records the shaking of an earthquake?",
+    "choices": [
+      "Seismograph",
+      "Thermometer",
+      "Barometer",
+      "Telescope"
+    ],
+    "correct_answer": "Seismograph",
+    "accepted_answers": [
+      "Seismograph",
+      "seismometer"
+    ],
+    "explanation": "A seismograph draws or digitally records ground motion. Scientists use those records to locate and measure quakes.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-139",
+    "category": "Earth Science",
+    "subcategory": "Ice",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is a glacier?",
+    "choices": [
+      "A slow-moving mass of ice",
+      "A hot lava river",
+      "A desert dune",
+      "A tropical storm"
+    ],
+    "correct_answer": "A slow-moving mass of ice",
+    "accepted_answers": [
+      "A slow-moving mass of ice",
+      "glacier"
+    ],
+    "explanation": "Glaciers form where snow piles up faster than it melts. Over years the snow packs into ice that can flow downhill.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-140",
+    "category": "Earth Science",
+    "subcategory": "Earth layers",
+    "difficulty": 8,
+    "grade_min": 4,
+    "grade_max": 10,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which layer of Earth is made of liquid metal?",
+    "choices": [
+      "Outer core",
+      "Crust",
+      "Inner core",
+      "Lithosphere"
+    ],
+    "correct_answer": "Outer core",
+    "accepted_answers": [
+      "Outer core"
+    ],
+    "explanation": "The outer core is liquid iron and nickel. Motion in this layer helps generate Earth's magnetic field.",
+    "time_limit_seconds": 20,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.92
+  },
+  {
+    "question_id": "EXP2-141",
+    "category": "English",
+    "subcategory": "Vocabulary",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is a synonym?",
+    "choices": [
+      "A word with a similar meaning",
+      "A word with the opposite meaning",
+      "A silent letter",
+      "A punctuation mark"
+    ],
+    "correct_answer": "A word with a similar meaning",
+    "accepted_answers": [
+      "A word with a similar meaning",
+      "synonym"
+    ],
+    "explanation": "Happy and glad are synonyms. An antonym, such as happy and sad, has an opposite meaning.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-142",
+    "category": "English",
+    "subcategory": "Sentences",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which of these is a complete sentence?",
+    "choices": [
+      "The dog ran.",
+      "Running fast.",
+      "Because the dog.",
+      "The big."
+    ],
+    "correct_answer": "The dog ran.",
+    "accepted_answers": [
+      "The dog ran."
+    ],
+    "explanation": "A complete sentence needs a subject and a verb and should express a full thought.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-143",
+    "category": "English",
+    "subcategory": "Plurals",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 5,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is the plural of mouse when you mean the animal?",
+    "choices": [
+      "Mouses",
+      "Mice",
+      "Mouse's",
+      "Meese"
+    ],
+    "correct_answer": "Mice",
+    "accepted_answers": [
+      "Mice"
+    ],
+    "explanation": "Mouse becomes mice. Computer mouse is sometimes pluralized as mice or mouses, but the animal plural is mice.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-144",
+    "category": "English",
+    "subcategory": "Punctuation",
+    "difficulty": 5,
+    "grade_min": 3,
+    "grade_max": 9,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which mark can join two independent clauses with a coordinating conjunction such as and?",
+    "choices": [
+      "Comma",
+      "Apostrophe",
+      "Hyphen only",
+      "Quotation mark"
+    ],
+    "correct_answer": "Comma",
+    "accepted_answers": [
+      "Comma"
+    ],
+    "explanation": "Example: I wanted to play, and my sister wanted to read. The comma plus and links the two clauses.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.92
+  },
+  {
+    "question_id": "EXP2-145",
+    "category": "English",
+    "subcategory": "Word parts",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is a prefix?",
+    "choices": [
+      "Letters added to the beginning of a word",
+      "Letters added only to the end",
+      "A type of poem",
+      "A silent vowel"
+    ],
+    "correct_answer": "Letters added to the beginning of a word",
+    "accepted_answers": [
+      "Letters added to the beginning of a word",
+      "prefix"
+    ],
+    "explanation": "Un- in unhappy is a prefix. A suffix, such as -ness in happiness, is added to the end.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-146",
+    "category": "English",
+    "subcategory": "Grammar",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which word is a conjunction?",
+    "choices": [
+      "and",
+      "quickly",
+      "blue",
+      "jump"
+    ],
+    "correct_answer": "and",
+    "accepted_answers": [
+      "and"
+    ],
+    "explanation": "Conjunctions such as and, but, and or join words or clauses. Quickly is an adverb; blue is often an adjective.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-147",
+    "category": "Food",
+    "subcategory": "Grains",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What kind of rice is traditionally used for sushi?",
+    "choices": [
+      "Short-grain rice",
+      "Wild rice only",
+      "Instant pudding rice",
+      "Brown rice flour"
+    ],
+    "correct_answer": "Short-grain rice",
+    "accepted_answers": [
+      "Short-grain rice"
+    ],
+    "explanation": "Short-grain Japanese rice becomes sticky when cooked, which helps sushi hold its shape.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.92
+  },
+  {
+    "question_id": "EXP2-148",
+    "category": "Food",
+    "subcategory": "Nuts",
+    "difficulty": 5,
+    "grade_min": 3,
+    "grade_max": 9,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which nut is the main ingredient in marzipan?",
+    "choices": [
+      "Almond",
+      "Peanut",
+      "Cashew",
+      "Walnut"
+    ],
+    "correct_answer": "Almond",
+    "accepted_answers": [
+      "Almond"
+    ],
+    "explanation": "Marzipan is a sweet paste of almonds and sugar, often shaped into fruits or used in cakes.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-149",
+    "category": "Food",
+    "subcategory": "Protein",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is tofu made from?",
+    "choices": [
+      "Soybeans",
+      "Rice",
+      "Wheat",
+      "Corn"
+    ],
+    "correct_answer": "Soybeans",
+    "accepted_answers": [
+      "Soybeans",
+      "soy"
+    ],
+    "explanation": "Tofu is made by curdling soy milk and pressing the curds, similar to how cheese is made from dairy milk.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-150",
+    "category": "Food",
+    "subcategory": "Nutrition",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which vitamin is abundant in oranges?",
+    "choices": [
+      "Vitamin C",
+      "Vitamin D only",
+      "Vitamin K only",
+      "Vitamin B12 only"
+    ],
+    "correct_answer": "Vitamin C",
+    "accepted_answers": [
+      "Vitamin C"
+    ],
+    "explanation": "Citrus fruits are famous for vitamin C, which helps the body make collagen and supports the immune system.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-151",
+    "category": "Food",
+    "subcategory": "Dairy",
+    "difficulty": 6,
+    "grade_min": 4,
+    "grade_max": 10,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What does pasteurization do to milk?",
+    "choices": [
+      "Heats it to kill harmful microbes",
+      "Freezes it into ice cream",
+      "Turns it into cheese instantly",
+      "Removes all water"
+    ],
+    "correct_answer": "Heats it to kill harmful microbes",
+    "accepted_answers": [
+      "Heats it to kill harmful microbes",
+      "pasteurization"
+    ],
+    "explanation": "Louis Pasteur's heating method made milk safer to drink by reducing dangerous bacteria.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-152",
+    "category": "Technology",
+    "subcategory": "Hardware",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What does USB stand for?",
+    "choices": [
+      "Universal Serial Bus",
+      "United System Board",
+      "Ultra Sound Byte",
+      "User Save Button"
+    ],
+    "correct_answer": "Universal Serial Bus",
+    "accepted_answers": [
+      "Universal Serial Bus",
+      "USB"
+    ],
+    "explanation": "USB is a common standard for connecting devices such as keyboards, drives, and phones to a computer.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-153",
+    "category": "Technology",
+    "subcategory": "Internet",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is cloud storage?",
+    "choices": [
+      "Saving files on internet servers",
+      "Keeping files only on paper",
+      "Storing files in a refrigerator",
+      "Hiding files in a cloud photo"
+    ],
+    "correct_answer": "Saving files on internet servers",
+    "accepted_answers": [
+      "Saving files on internet servers",
+      "cloud"
+    ],
+    "explanation": "Cloud storage lets you open the same files from different devices because the data lives on remote computers.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-154",
+    "category": "Technology",
+    "subcategory": "Navigation",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What does GPS mainly help you do?",
+    "choices": [
+      "Find your location",
+      "Cook food",
+      "Charge a battery",
+      "Print a photo"
+    ],
+    "correct_answer": "Find your location",
+    "accepted_answers": [
+      "Find your location",
+      "GPS"
+    ],
+    "explanation": "GPS uses signals from satellites to calculate position. Phones and cars use it for maps and directions.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-155",
+    "category": "Technology",
+    "subcategory": "Images",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is a pixel?",
+    "choices": [
+      "The smallest unit of a digital image",
+      "A type of computer virus",
+      "A wireless password",
+      "A speaker brand"
+    ],
+    "correct_answer": "The smallest unit of a digital image",
+    "accepted_answers": [
+      "The smallest unit of a digital image",
+      "pixel"
+    ],
+    "explanation": "Screens and photos are made of many tiny colored dots called pixels. More pixels can mean a sharper picture.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-156",
+    "category": "Technology",
+    "subcategory": "Storage",
+    "difficulty": 5,
+    "grade_min": 3,
+    "grade_max": 9,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What does SSD stand for?",
+    "choices": [
+      "Solid State Drive",
+      "Super Sound Disk",
+      "System Save Date",
+      "Serial Screen Display"
+    ],
+    "correct_answer": "Solid State Drive",
+    "accepted_answers": [
+      "Solid State Drive",
+      "SSD"
+    ],
+    "explanation": "An SSD stores data on flash memory with no spinning disk, so it is usually faster and quieter than a hard disk drive.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-157",
+    "category": "Nature & Environment",
+    "subcategory": "Ecology",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is a habitat?",
+    "choices": [
+      "The natural home of a plant or animal",
+      "A type of rock",
+      "A weather tool",
+      "A city bus route"
+    ],
+    "correct_answer": "The natural home of a plant or animal",
+    "accepted_answers": [
+      "The natural home of a plant or animal",
+      "habitat"
+    ],
+    "explanation": "A desert, pond, or forest can be a habitat. Living things need food, water, and shelter from their habitat.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-158",
+    "category": "Nature & Environment",
+    "subcategory": "Waste",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is composting?",
+    "choices": [
+      "Turning food and yard waste into soil",
+      "Burning plastic",
+      "Dumping oil in a river",
+      "Throwing cans in a lake"
+    ],
+    "correct_answer": "Turning food and yard waste into soil",
+    "accepted_answers": [
+      "Turning food and yard waste into soil",
+      "compost"
+    ],
+    "explanation": "Compost piles let microbes break down scraps into a rich material that helps plants grow.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-159",
+    "category": "Nature & Environment",
+    "subcategory": "Wetlands",
+    "difficulty": 5,
+    "grade_min": 3,
+    "grade_max": 9,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Why are wetlands important?",
+    "choices": [
+      "They filter water and shelter wildlife",
+      "They stop all rain",
+      "They make deserts grow",
+      "They freeze the ocean"
+    ],
+    "correct_answer": "They filter water and shelter wildlife",
+    "accepted_answers": [
+      "They filter water and shelter wildlife"
+    ],
+    "explanation": "Marshes and swamps soak up floods, clean water, and give birds, fish, and amphibians a place to live.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-160",
+    "category": "Nature & Environment",
+    "subcategory": "Forests",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is deforestation?",
+    "choices": [
+      "Clearing forests",
+      "Planting a garden",
+      "Recycling paper",
+      "Measuring rainfall"
+    ],
+    "correct_answer": "Clearing forests",
+    "accepted_answers": [
+      "Clearing forests",
+      "deforestation"
+    ],
+    "explanation": "Deforestation removes trees that store carbon, hold soil, and provide homes for wildlife.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-161",
+    "category": "Nature & Environment",
+    "subcategory": "Air",
+    "difficulty": 1,
+    "grade_min": 1,
+    "grade_max": 5,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What gas do animals breathe out?",
+    "choices": [
+      "Carbon dioxide",
+      "Helium",
+      "Pure oxygen only",
+      "Nitrogen ice"
+    ],
+    "correct_answer": "Carbon dioxide",
+    "accepted_answers": [
+      "Carbon dioxide",
+      "CO2"
+    ],
+    "explanation": "Animals take in oxygen and breathe out carbon dioxide. Plants use carbon dioxide during photosynthesis.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-162",
+    "category": "Animals",
+    "subcategory": "Groups",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is a group of crows commonly called?",
+    "choices": [
+      "A murder",
+      "A pride",
+      "A school",
+      "A herd"
+    ],
+    "correct_answer": "A murder",
+    "accepted_answers": [
+      "A murder",
+      "murder"
+    ],
+    "explanation": "A group of crows is traditionally called a murder. Lions live in a pride, and fish swim in a school.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.92
+  },
+  {
+    "question_id": "EXP2-163",
+    "category": "Animals",
+    "subcategory": "Mammals",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which mammal can truly fly?",
+    "choices": [
+      "Bat",
+      "Flying squirrel",
+      "Ostrich",
+      "Penguin"
+    ],
+    "correct_answer": "Bat",
+    "accepted_answers": [
+      "Bat"
+    ],
+    "explanation": "Bats are the only mammals capable of powered flight. Flying squirrels glide, but they do not flap-fly.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-164",
+    "category": "Animals",
+    "subcategory": "Amphibians",
+    "difficulty": 1,
+    "grade_min": 1,
+    "grade_max": 4,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is a tadpole?",
+    "choices": [
+      "A young frog",
+      "A baby bird",
+      "A small snake",
+      "A type of beetle"
+    ],
+    "correct_answer": "A young frog",
+    "accepted_answers": [
+      "A young frog",
+      "tadpole"
+    ],
+    "explanation": "Tadpoles hatch from frog eggs, live in water, and later grow legs and lungs as they become frogs.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-165",
+    "category": "Animals",
+    "subcategory": "Marine",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "How many arms does a typical starfish have?",
+    "choices": [
+      "5",
+      "2",
+      "8",
+      "10"
+    ],
+    "correct_answer": "5",
+    "accepted_answers": [
+      "5",
+      "five"
+    ],
+    "explanation": "Most starfish have five arms, though some species have more. If an arm is lost, many starfish can regrow it.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-166",
+    "category": "Games & Gaming",
+    "subcategory": "Chess",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "In chess, which piece moves only diagonally?",
+    "choices": [
+      "Bishop",
+      "Rook",
+      "Knight",
+      "King"
+    ],
+    "correct_answer": "Bishop",
+    "accepted_answers": [
+      "Bishop"
+    ],
+    "explanation": "Bishops stay on one color for the whole game because they travel diagonally. Rooks move in straight lines.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-167",
+    "category": "Games & Gaming",
+    "subcategory": "Chess",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "How many squares are on a chessboard?",
+    "choices": [
+      "64",
+      "32",
+      "48",
+      "81"
+    ],
+    "correct_answer": "64",
+    "accepted_answers": [
+      "64",
+      "sixty-four"
+    ],
+    "explanation": "A chessboard is 8 by 8, which makes 64 squares, alternating light and dark.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-168",
+    "category": "Games & Gaming",
+    "subcategory": "Cards",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "In a standard deck, which rank is usually highest besides jokers?",
+    "choices": [
+      "Ace",
+      "King",
+      "Queen",
+      "Jack"
+    ],
+    "correct_answer": "Ace",
+    "accepted_answers": [
+      "Ace"
+    ],
+    "explanation": "In many games the ace ranks highest. In others, such as some trick-taking games, it can also count low.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.92
+  },
+  {
+    "question_id": "EXP2-169",
+    "category": "Games & Gaming",
+    "subcategory": "Classics",
+    "difficulty": 1,
+    "grade_min": 1,
+    "grade_max": 4,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "In rock-paper-scissors, what beats rock?",
+    "choices": [
+      "Paper",
+      "Scissors",
+      "Rock",
+      "Nothing ever"
+    ],
+    "correct_answer": "Paper",
+    "accepted_answers": [
+      "Paper"
+    ],
+    "explanation": "Paper covers rock, scissors cut paper, and rock crushes scissors. It is a simple game of choices.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-170",
+    "category": "Human Body",
+    "subcategory": "Voice",
+    "difficulty": 5,
+    "grade_min": 3,
+    "grade_max": 9,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is the voice box called?",
+    "choices": [
+      "Larynx",
+      "Esophagus",
+      "Trachea only",
+      "Diaphragm"
+    ],
+    "correct_answer": "Larynx",
+    "accepted_answers": [
+      "Larynx"
+    ],
+    "explanation": "The larynx holds the vocal cords. Air passing through them makes sound when you speak or sing.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-171",
+    "category": "Human Body",
+    "subcategory": "Organs",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which organs filter blood and make urine?",
+    "choices": [
+      "Kidneys",
+      "Lungs",
+      "Stomach",
+      "Spleen only"
+    ],
+    "correct_answer": "Kidneys",
+    "accepted_answers": [
+      "Kidneys",
+      "kidney"
+    ],
+    "explanation": "Most people have two kidneys. They clean waste from the blood and help balance water and salts.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-172",
+    "category": "Human Body",
+    "subcategory": "Senses",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is the dark opening in the center of the eye called?",
+    "choices": [
+      "Pupil",
+      "Iris",
+      "Eyelid",
+      "Retina"
+    ],
+    "correct_answer": "Pupil",
+    "accepted_answers": [
+      "Pupil"
+    ],
+    "explanation": "The pupil is the hole that lets light in. The iris is the colored ring that changes the pupil's size.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-173",
+    "category": "Human Body",
+    "subcategory": "Heart",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "How many chambers does the human heart have?",
+    "choices": [
+      "2",
+      "3",
+      "4",
+      "6"
+    ],
+    "correct_answer": "4",
+    "accepted_answers": [
+      "4",
+      "four"
+    ],
+    "explanation": "The heart has two atria and two ventricles. The right side sends blood to the lungs; the left side sends it to the body.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-174",
+    "category": "Logic",
+    "subcategory": "Sequences",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What comes next: 5, 10, 15, 20, ?",
+    "choices": [
+      "22",
+      "25",
+      "30",
+      "24"
+    ],
+    "correct_answer": "25",
+    "accepted_answers": [
+      "25"
+    ],
+    "explanation": "The pattern adds 5 each time. After 20, the next number is 25.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-175",
+    "category": "Logic",
+    "subcategory": "Reasoning",
+    "difficulty": 1,
+    "grade_min": 1,
+    "grade_max": 4,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "If it is not day, and we are talking about the daily cycle, it is…",
+    "choices": [
+      "Night",
+      "Noon",
+      "Sunrise only",
+      "A leap year"
+    ],
+    "correct_answer": "Night",
+    "accepted_answers": [
+      "Night"
+    ],
+    "explanation": "Day and night are opposites in the daily cycle. If it is not day, it is night.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-176",
+    "category": "Logic",
+    "subcategory": "Weight",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which is heavier: a pound of feathers or a pound of gold?",
+    "choices": [
+      "They weigh the same",
+      "The feathers",
+      "The gold",
+      "Neither has weight"
+    ],
+    "correct_answer": "They weigh the same",
+    "accepted_answers": [
+      "They weigh the same",
+      "same"
+    ],
+    "explanation": "A pound is a pound. The gold is denser, so it takes up less space, but the weight is equal.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-177",
+    "category": "Logic",
+    "subcategory": "Riddles",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "I have cities, but no houses; forests, but no trees; and water, but no fish. What am I?",
+    "choices": [
+      "A map",
+      "A globe stand",
+      "A postcard stamp",
+      "A compass needle"
+    ],
+    "correct_answer": "A map",
+    "accepted_answers": [
+      "A map",
+      "map"
+    ],
+    "explanation": "A map shows cities, forests, and rivers as drawings, not as real houses, trees, or fish.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-178",
+    "category": "Space",
+    "subcategory": "Planets",
+    "difficulty": 5,
+    "grade_min": 3,
+    "grade_max": 9,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which planet is famous for rotating almost on its side?",
+    "choices": [
+      "Uranus",
+      "Mars",
+      "Mercury",
+      "Earth"
+    ],
+    "correct_answer": "Uranus",
+    "accepted_answers": [
+      "Uranus"
+    ],
+    "explanation": "Uranus has an axial tilt of about 98 degrees, so it essentially rolls around the Sun on its side.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-179",
+    "category": "Space",
+    "subcategory": "Small bodies",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is a comet mostly made of?",
+    "choices": [
+      "Ice and dust",
+      "Solid gold",
+      "Liquid lava",
+      "Pure iron only"
+    ],
+    "correct_answer": "Ice and dust",
+    "accepted_answers": [
+      "Ice and dust"
+    ],
+    "explanation": "Comets are icy leftovers from the early solar system. Near the Sun, ice turns to gas and forms a glowing coma and tail.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-180",
+    "category": "Space",
+    "subcategory": "Exploration",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is the name of NASA's famous space telescope launched in 1990?",
+    "choices": [
+      "Hubble",
+      "Kepler",
+      "Spitzer",
+      "Chandra"
+    ],
+    "correct_answer": "Hubble",
+    "accepted_answers": [
+      "Hubble",
+      "Hubble Space Telescope"
+    ],
+    "explanation": "The Hubble Space Telescope orbits Earth above the blurring atmosphere and has photographed distant galaxies and nebulae.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-181",
+    "category": "Space",
+    "subcategory": "Solar system",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "How many planets are in our solar system?",
+    "choices": [
+      "8",
+      "7",
+      "9",
+      "10"
+    ],
+    "correct_answer": "8",
+    "accepted_answers": [
+      "8",
+      "eight"
+    ],
+    "explanation": "The eight planets are Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune. Pluto is a dwarf planet.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-182",
+    "category": "Kaiju",
+    "subcategory": "Gamera",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Gamera is typically portrayed as a giant what?",
+    "choices": [
+      "Turtle",
+      "Moth",
+      "Ape",
+      "Robot"
+    ],
+    "correct_answer": "Turtle",
+    "accepted_answers": [
+      "Turtle",
+      "giant turtle"
+    ],
+    "explanation": "Gamera is a giant fire-breathing turtle from rival studio Daiei. He is one of Japan's best-known kaiju besides Godzilla.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-183",
+    "category": "Kaiju",
+    "subcategory": "Toho",
+    "difficulty": 9,
+    "grade_min": 5,
+    "grade_max": 12,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which Toho kaiju is a giant crustacean-like monster that fought Godzilla?",
+    "choices": [
+      "Ebirah",
+      "Mothra",
+      "Rodan",
+      "Minilla"
+    ],
+    "correct_answer": "Ebirah",
+    "accepted_answers": [
+      "Ebirah"
+    ],
+    "explanation": "Ebirah, Horror of the Deep appeared in 1966 as a giant lobster-like sea monster.",
+    "time_limit_seconds": 20,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.9
+  },
+  {
+    "question_id": "EXP2-184",
+    "category": "Kaiju",
+    "subcategory": "Toho",
+    "difficulty": 5,
+    "grade_min": 3,
+    "grade_max": 9,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "In many Toho films, what is the name of Godzilla's son?",
+    "choices": [
+      "Minilla",
+      "Anguirus",
+      "Jet Jaguar",
+      "Gabara"
+    ],
+    "correct_answer": "Minilla",
+    "accepted_answers": [
+      "Minilla",
+      "Minya"
+    ],
+    "explanation": "Minilla, sometimes called Minya, is a small kaiju presented as Godzilla's offspring in several Showa-era films.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.91
+  },
+  {
+    "question_id": "EXP2-185",
+    "category": "History",
+    "subcategory": "Aviation",
+    "difficulty": 5,
+    "grade_min": 3,
+    "grade_max": 9,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Who made the first solo nonstop flight across the Atlantic Ocean in 1927?",
+    "choices": [
+      "Charles Lindbergh",
+      "Amelia Earhart",
+      "Wilbur Wright",
+      "Howard Hughes"
+    ],
+    "correct_answer": "Charles Lindbergh",
+    "accepted_answers": [
+      "Charles Lindbergh",
+      "Lindbergh"
+    ],
+    "explanation": "Lindbergh flew the Spirit of St. Louis from New York to Paris. Amelia Earhart later became the first woman to fly solo across the Atlantic.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.93
+  },
+  {
+    "question_id": "EXP2-186",
+    "category": "History",
+    "subcategory": "United States",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "In which city was the Declaration of Independence signed in 1776?",
+    "choices": [
+      "Philadelphia",
+      "Boston",
+      "New York City",
+      "Washington, D.C."
+    ],
+    "correct_answer": "Philadelphia",
+    "accepted_answers": [
+      "Philadelphia"
+    ],
+    "explanation": "Delegates met in Philadelphia, then the revolutionary capital. Washington, D.C., did not yet exist as the capital.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-187",
+    "category": "History",
+    "subcategory": "Ancient",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "The ancient Olympic Games began in which country?",
+    "choices": [
+      "Greece",
+      "Rome",
+      "Egypt",
+      "China"
+    ],
+    "correct_answer": "Greece",
+    "accepted_answers": [
+      "Greece"
+    ],
+    "explanation": "The ancient Olympics were held at Olympia in Greece, traditionally dated from 776 BCE.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-188",
+    "category": "Geography",
+    "subcategory": "Capitals",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is the capital of Italy?",
+    "choices": [
+      "Rome",
+      "Milan",
+      "Venice",
+      "Naples"
+    ],
+    "correct_answer": "Rome",
+    "accepted_answers": [
+      "Rome"
+    ],
+    "explanation": "Rome is Italy's capital and was the center of the ancient Roman Empire.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-189",
+    "category": "Geography",
+    "subcategory": "Capitals",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is the capital of Egypt?",
+    "choices": [
+      "Cairo",
+      "Alexandria",
+      "Giza",
+      "Luxor"
+    ],
+    "correct_answer": "Cairo",
+    "accepted_answers": [
+      "Cairo"
+    ],
+    "explanation": "Cairo sits on the Nile River. The Giza pyramids stand just outside the modern city.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-190",
+    "category": "Geography",
+    "subcategory": "United States",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "Which U.S. state is the largest by area?",
+    "choices": [
+      "Alaska",
+      "Texas",
+      "California",
+      "Montana"
+    ],
+    "correct_answer": "Alaska",
+    "accepted_answers": [
+      "Alaska"
+    ],
+    "explanation": "Alaska is more than twice the size of Texas. It became the 49th state in 1959.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-191",
+    "category": "Math",
+    "subcategory": "Addition",
+    "difficulty": 1,
+    "grade_min": 1,
+    "grade_max": 3,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is 9 + 6?",
+    "choices": [
+      "13",
+      "14",
+      "15",
+      "16"
+    ],
+    "correct_answer": "15",
+    "accepted_answers": [
+      "15",
+      "fifteen"
+    ],
+    "explanation": "Nine plus six equals fifteen. You can think of 9 + 1 = 10, then add 5 more.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-192",
+    "category": "Math",
+    "subcategory": "Division",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 5,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is 100 ÷ 4?",
+    "choices": [
+      "20",
+      "25",
+      "40",
+      "50"
+    ],
+    "correct_answer": "25",
+    "accepted_answers": [
+      "25",
+      "twenty-five"
+    ],
+    "explanation": "Four times 25 is 100, so 100 divided by 4 is 25.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-193",
+    "category": "Math",
+    "subcategory": "Geometry",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "How many degrees are in a right angle?",
+    "choices": [
+      "45",
+      "90",
+      "180",
+      "360"
+    ],
+    "correct_answer": "90",
+    "accepted_answers": [
+      "90",
+      "90 degrees"
+    ],
+    "explanation": "A right angle looks like the corner of a square. Two right angles make a straight line of 180 degrees.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-194",
+    "category": "Science",
+    "subcategory": "Chemistry",
+    "difficulty": 2,
+    "grade_min": 1,
+    "grade_max": 6,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What is the chemical symbol for oxygen?",
+    "choices": [
+      "O",
+      "Ox",
+      "Og",
+      "On"
+    ],
+    "correct_answer": "O",
+    "accepted_answers": [
+      "O"
+    ],
+    "explanation": "Oxygen's symbol is O. Water is H2O because each molecule has two hydrogen atoms and one oxygen atom.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.95
+  },
+  {
+    "question_id": "EXP2-195",
+    "category": "Science",
+    "subcategory": "Biology",
+    "difficulty": 3,
+    "grade_min": 2,
+    "grade_max": 7,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "What do we call animals that eat both plants and meat?",
+    "choices": [
+      "Omnivores",
+      "Herbivores",
+      "Carnivores",
+      "Producers"
+    ],
+    "correct_answer": "Omnivores",
+    "accepted_answers": [
+      "Omnivores"
+    ],
+    "explanation": "Humans, bears, and crows are examples of omnivores. Herbivores eat plants; carnivores eat animals.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  },
+  {
+    "question_id": "EXP2-196",
+    "category": "Science",
+    "subcategory": "Temperature",
+    "difficulty": 4,
+    "grade_min": 2,
+    "grade_max": 8,
+    "question_type": "MULTIPLE_CHOICE",
+    "question": "At sea level, what is the boiling point of water in degrees Fahrenheit?",
+    "choices": [
+      "32°F",
+      "98.6°F",
+      "212°F",
+      "100°F"
+    ],
+    "correct_answer": "212°F",
+    "accepted_answers": [
+      "212°F",
+      "212",
+      "212 F"
+    ],
+    "explanation": "Water boils at 212°F, which is the same temperature as 100°C. It freezes at 32°F or 0°C.",
+    "time_limit_seconds": 15,
+    "base_points": 100,
+    "speed_bonus": true,
+    "steal_allowed": true,
+    "source_verified": true,
+    "active": true,
+    "quality_score": 0.94
+  }
+]

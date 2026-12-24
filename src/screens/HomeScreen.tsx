@@ -32,10 +32,7 @@ export function HomeScreen() {
     <Screen>
       <Text style={styles.eyebrow}>ARE YOU</Text>
       <Text style={styles.hero}>SMARTER{'\n'}THEN AI?</Text>
-      <Text style={styles.sub}>
-        Multiplayer trivia. Enter names, shout the letter, and let the host credit the right
-        player.
-      </Text>
+      <Text style={styles.sub}>Family trivia. Enter names, answer, and let the host keep score.</Text>
       <AiHostOrb />
       <HostBar line={hostLine} />
       <View style={{ height: 16 }} />

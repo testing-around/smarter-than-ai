@@ -1,12 +1,11 @@
 import { useState } from 'react';
-import { Modal, StyleSheet, Text, View } from 'react-native';
+import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { ChipSelect } from '../components/ChipSelect';
 import { ChoiceButton } from '../components/ChoiceButton';
 import { ClickerPanel } from '../components/ClickerPanel';
-import { EventLogPanel } from '../components/EventLogPanel';
 import { ExitGameModal } from '../components/ExitGameModal';
+import { GameMorePanel } from '../components/GameMorePanel';
 import { HostBar } from '../components/HostBar';
-import { HostControls } from '../components/HostControls';
 import { Panel } from '../components/Panel';
 import { PhaseBanner } from '../components/PhaseBanner';
 import { PrimaryButton } from '../components/PrimaryButton';
@@ -81,6 +80,7 @@ export function GameScreen() {
   } = useGame();
   const [leaveOpen, setLeaveOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
 
   if (!current) {
     return (
@@ -144,9 +144,25 @@ export function GameScreen() {
         <Text style={styles.kicker}>
           {tiebreakActive ? 'TIEBREAK' : `Q ${questionNumber}/${questionTotal}`}
         </Text>
-        <Text style={[styles.timer, { color: timerColor }]}>
-          {timerArmed ? `${timeLeft}s` : '—'}
-        </Text>
+        <View style={styles.topRight}>
+          <Text style={[styles.timer, { color: timerColor }]}>
+            {timerArmed ? `${timeLeft}s` : '—'}
+          </Text>
+          <Pressable
+            onPress={paused ? resumeRound : pauseRound}
+            style={styles.headerBtn}
+            accessibilityRole="button"
+          >
+            <Text style={styles.headerBtnText}>{paused ? 'Resume' : 'Pause'}</Text>
+          </Pressable>
+          <Pressable
+            onPress={() => setMoreOpen(true)}
+            style={styles.headerBtn}
+            accessibilityRole="button"
+          >
+            <Text style={styles.headerBtnText}>More</Text>
+          </Pressable>
+        </View>
       </View>
       {everyoneMode && turnPlayer && !allLocked ? (
         <View style={styles.turnBanner}>
@@ -213,7 +229,11 @@ export function GameScreen() {
       <Panel gold={isBoss}>
         <View style={styles.tags}>
           <Text style={styles.tag}>{CATEGORY_LABEL[current.category]}</Text>
-          {current.subcategory ? <Text style={styles.tag}>{current.subcategory}</Text> : null}
+          {current.subcategory &&
+          current.subcategory.trim().toLowerCase() !== current.category.trim().toLowerCase() &&
+          current.subcategory.trim().toLowerCase() !== CATEGORY_LABEL[current.category].trim().toLowerCase() ? (
+            <Text style={styles.tag}>{current.subcategory}</Text>
+          ) : null}
           <Text style={styles.tag}>
             {difficultyBand(current.difficulty).toUpperCase()} · {current.difficulty}/10
           </Text>
@@ -249,18 +269,6 @@ export function GameScreen() {
               </Text>
             );
           })}
-          <Text style={styles.hint}>
-            {allLocked
-              ? 'Round ready. Tap Submit to reveal. Right answers are +1. Misses stay at 0.'
-              : hostSpeaking
-                ? `Host is speaking. Tap a choice for ${turnPlayer?.name ?? 'this player'} — it still locks in.`
-                : 'Right or wrong stays hidden until Submit. A miss or a blank is 0, never minus.'}
-          </Text>
-          <PrimaryButton
-            label={allLocked ? 'Submit — reveal answers' : 'Submit'}
-            variant="gold"
-            onPress={submitEveryoneRound}
-          />
         </View>
       ) : null}
       {lockoutPlayerIds.length ? (
@@ -275,10 +283,12 @@ export function GameScreen() {
       {everyoneMode ? (
         <Text style={styles.hint}>
           {allLocked
-            ? 'Everyone has answered. Submit is ready.'
-            : turnPlayer && !activeAlreadyAnswered
-              ? `${turnPlayer.emoji} ${turnPlayer.name}'s turn. Voice or tap, then it locks in.`
-              : 'Tap Submit to reveal. Anyone still waiting scores 0.'}
+            ? 'Everyone has answered. Tap Submit to reveal.'
+            : hostSpeaking
+              ? `Host is speaking. Tap a choice for ${turnPlayer?.name ?? 'this player'}.`
+              : turnPlayer && !activeAlreadyAnswered
+                ? `${turnPlayer.emoji} ${turnPlayer.name}'s turn. Tap a choice.`
+                : 'Tap Submit to reveal. Anyone still waiting scores 0.'}
         </Text>
       ) : settings.answerMode === 'buzz' ? (
         <Text style={styles.hint}>
@@ -317,16 +327,24 @@ export function GameScreen() {
 
       <View style={styles.grid}>
         {current.choices.map((choice, index) => (
-          <View key={choice} style={styles.cell}>
-            <ChoiceButton
-              index={index}
-              label={choice}
-              disabled={choicesLocked}
-              onPress={() => tapChoice(index)}
-            />
-          </View>
+          <ChoiceButton
+            key={choice}
+            index={index}
+            label={choice}
+            disabled={choicesLocked}
+            onPress={() => tapChoice(index)}
+          />
         ))}
       </View>
+      {everyoneMode ? (
+        <View style={{ marginTop: 12 }}>
+          <PrimaryButton
+            label={allLocked ? 'Submit — reveal answers' : 'Submit'}
+            variant="gold"
+            onPress={submitEveryoneRound}
+          />
+        </View>
+      ) : null}
 
       {clickerOpen && pendingAnswer ? (
         <ClickerPanel
@@ -342,43 +360,36 @@ export function GameScreen() {
       ) : null}
 
       <View style={{ height: 12 }} />
-      <HostBar
-        line={listening ? `${hostLine} · listening` : hostLine}
-        compact
-        paused={paused}
-        onHome={() => setLeaveOpen(true)}
-        onPause={paused ? resumeRound : pauseRound}
-        onRepeat={repeatQuestion}
-        onSkip={skipQuestion}
-        onSettings={() => setSettingsOpen(true)}
-      />
+      <HostBar line={listening ? `${hostLine} · listening` : hostLine} />
       {transcript ? <Text style={styles.heard}>Heard: {transcript}</Text> : null}
-      <HostControls
-        paused={paused}
-        hostSpeaking={hostSpeaking}
-        showTtsRecovery={showTtsRecovery}
-        onPause={pauseRound}
-        onResume={resumeRound}
-        onRepeat={repeatQuestion}
-        onSkip={skipQuestion}
-        onReveal={revealAnswer}
-        onIdentify={identifyPlayer}
-        onSave={saveGameNow}
-        onStopSpeaking={stopHostSpeaking}
-        onRetryTts={retryHostSpeech}
-        onSkipToListening={skipToListening}
-      />
-      <View style={{ height: 10 }} />
-      {settings.voiceEnabled ? (
-        <PrimaryButton
-          label={listening ? 'Listening…' : 'Listen now'}
-          disabled={!acceptingVoice}
-          onPress={listenNow}
-        />
+      <View style={styles.quickRow}>
+        <View style={styles.quickCell}>
+          <PrimaryButton label="Repeat" variant="ghost" onPress={repeatQuestion} />
+        </View>
+        <View style={styles.quickCell}>
+          <PrimaryButton label="Skip" variant="ghost" onPress={skipQuestion} />
+        </View>
+      </View>
+      {showTtsRecovery ? (
+        <View style={styles.quickRow}>
+          <View style={styles.quickCell}>
+            <PrimaryButton label="Retry host voice" variant="ghost" onPress={retryHostSpeech} />
+          </View>
+          <View style={styles.quickCell}>
+            <PrimaryButton label="I read it — listen" variant="purple" onPress={skipToListening} />
+          </View>
+        </View>
       ) : null}
-      <View style={{ height: 8 }} />
-      <PrimaryButton label="🏠 Home" variant="ghost" onPress={() => setLeaveOpen(true)} />
-      <EventLogPanel events={eventLog} />
+      {settings.voiceEnabled ? (
+        <>
+          <View style={{ height: 10 }} />
+          <PrimaryButton
+            label={listening ? 'Listening…' : 'Listen now'}
+            disabled={!acceptingVoice}
+            onPress={listenNow}
+          />
+        </>
+      ) : null}
 
       <WhoSaidThatModal
         visible={Boolean(whoSaidThat) && !clickerOpen}
@@ -388,6 +399,36 @@ export function GameScreen() {
         players={livePlayers.filter((p) => !lockoutPlayerIds.includes(p.id) || p.isAi)}
         onClaim={claimAnswer}
         defaultPlayerId={everyoneMode ? turnPlayerId : null}
+      />
+      <GameMorePanel
+        visible={moreOpen}
+        hostSpeaking={hostSpeaking}
+        events={eventLog}
+        onClose={() => setMoreOpen(false)}
+        onReveal={() => {
+          setMoreOpen(false);
+          revealAnswer();
+        }}
+        onIdentify={() => {
+          setMoreOpen(false);
+          identifyPlayer();
+        }}
+        onSave={() => {
+          setMoreOpen(false);
+          saveGameNow();
+        }}
+        onStopSpeaking={() => {
+          setMoreOpen(false);
+          stopHostSpeaking();
+        }}
+        onSettings={() => {
+          setMoreOpen(false);
+          setSettingsOpen(true);
+        }}
+        onHome={() => {
+          setMoreOpen(false);
+          setLeaveOpen(true);
+        }}
       />
       <ExitGameModal
         visible={leaveOpen}
@@ -436,8 +477,29 @@ const styles = StyleSheet.create({
   top: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'flex-end',
+    alignItems: 'center',
     marginBottom: 10,
+    gap: 8,
+  },
+  topRight: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  headerBtn: {
+    backgroundColor: colors.panel,
+    borderColor: colors.border,
+    borderWidth: 1,
+    borderRadius: 10,
+    paddingVertical: 8,
+    paddingHorizontal: 10,
+    minHeight: 40,
+    justifyContent: 'center',
+  },
+  headerBtnText: {
+    color: colors.white,
+    fontWeight: '800',
+    fontSize: 13,
   },
   kicker: {
     color: colors.muted,
@@ -543,14 +605,15 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   grid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
     gap: 10,
   },
-  cell: {
-    width: '48%',
-    flexGrow: 1,
-    minWidth: 140,
+  quickRow: {
+    flexDirection: 'row',
+    gap: 8,
+    marginTop: 10,
+  },
+  quickCell: {
+    flex: 1,
   },
   heard: {
     color: colors.green,

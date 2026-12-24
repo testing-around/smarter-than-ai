@@ -47,6 +47,7 @@ export function VoiceCheckScreen() {
   const [lastScore, setLastScore] = useState<number | null>(null);
   const [lobbyError, setLobbyError] = useState('');
   const [diagnosticsOpen, setDiagnosticsOpen] = useState(false);
+  const [deviceDetailsOpen, setDeviceDetailsOpen] = useState(false);
   const [testLine, setTestLine] = useState('');
   const [testingId, setTestingId] = useState<string | null>(null);
 
@@ -241,13 +242,18 @@ export function VoiceCheckScreen() {
       </Text>
 
       <Panel>
-        <Text style={styles.voiceTitle}>{voice.available ? 'Mic path ready' : 'Tap-only fallback'}</Text>
+        <Text style={styles.voiceTitle}>{voice.available ? 'Mic ready' : 'Tap-only fallback'}</Text>
         <Text style={styles.voiceDetail}>{voice.detail}</Text>
-        <Text style={styles.voiceDetail}>
-          On-device STT: {voice.onDevice ? 'supported' : 'unknown'} · English pack:{' '}
-          {voice.offlineEnUs ? 'detected' : 'not detected'} · Recording:{' '}
-          {voice.recording ? 'yes' : 'no'}
-        </Text>
+        <Pressable onPress={() => setDeviceDetailsOpen((open) => !open)}>
+          <Text style={styles.phrase}>{deviceDetailsOpen ? 'Hide device details' : 'Device details'}</Text>
+        </Pressable>
+        {deviceDetailsOpen ? (
+          <Text style={styles.voiceDetail}>
+            On-device STT: {voice.onDevice ? 'supported' : 'unknown'} · English pack:{' '}
+            {voice.offlineEnUs ? 'detected' : 'not detected'} · Recording:{' '}
+            {voice.recording ? 'yes' : 'no'}
+          </Text>
+        ) : null}
       </Panel>
 
       {training && currentPhrase ? (
