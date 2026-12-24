@@ -38,9 +38,9 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 16,
     paddingVertical: 16,
-    paddingHorizontal: 14,
-    minHeight: 80,
-    flex: 1,
+    paddingHorizontal: 16,
+    minHeight: 64,
+    width: '100%',
   },
   pressed: {
     borderColor: colors.cyan,
@@ -56,6 +56,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.purple,
     alignItems: 'center',
     justifyContent: 'center',
+    flexShrink: 0,
   },
   letterText: {
     color: colors.white,
@@ -65,7 +66,8 @@ const styles = StyleSheet.create({
     color: colors.white,
     fontWeight: '700',
     fontSize: 18,
-    lineHeight: 22,
+    lineHeight: 24,
     flex: 1,
+    flexShrink: 1,
   },
 });

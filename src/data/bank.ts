@@ -1,3 +1,4 @@
+import expansion from '../../data/expansion-batch-002.json';
 import funfacts from '../../data/funfacts-batch-001.json';
 import seed from '../../data/master-seed-questions.json';
 import type { MasterCategory, Question, QuestionType } from '../types';
@@ -136,6 +137,7 @@ export const QUESTIONS: Question[] = mergeUnique([
   legacy,
   GAP_QUESTIONS,
   funfacts.map(fromSeed),
+  expansion.map(fromSeed),
 ]);
 
 export const CATEGORY_LABEL: Record<MasterCategory, string> = {

@@ -96,24 +96,20 @@ export function RoundResultScreen() {
           Points: {lastResult.points}
           {lastResult.isBoss && !lastResult.everyoneReveals?.length ? ' · boss 3×' : ''}
         </Text>
-        <Text style={styles.row}>Response: {lastResult.responseMs} ms</Text>
-        <Text style={styles.row}>Source: {lastResult.source}</Text>
         <Text style={styles.explain}>{lastResult.question.explanation}</Text>
       </Panel>
       <View style={{ height: 12 }} />
       <Scoreboard players={players} highlightId={lastResult.playerId} preserveOrder />
       <View style={{ height: 12 }} />
-      <HostBar
-        line={hostLine}
-        compact
-        onHome={() => setLeaveOpen(true)}
-      />
+      <HostBar line={hostLine} />
       <View style={{ height: 18 }} />
       <PrimaryButton
         label={nextLabel}
         disabled={settings.hostMode === 'FULL_AI_HOST' && !canAdvance}
         onPress={continueAfterRound}
       />
+      <View style={{ height: 10 }} />
+      <PrimaryButton label="Home" variant="ghost" onPress={() => setLeaveOpen(true)} />
       <ExitGameModal
         visible={leaveOpen}
         onSaveAndExit={() => {
