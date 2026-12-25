@@ -29,8 +29,14 @@ export function SetupScreen() {
     patchSettings,
     continueToVoiceCheck,
     goHome,
+    roomServerUrl,
+    roomServerStatus,
+    setRoomServerUrl,
+    testRoomServerConnection,
+    createQrRoom,
   } = useGame();
   const [moreOpen, setMoreOpen] = useState(false);
+  const qrMode = settings.answerMode === 'qr';
 
   useEffect(() => {
     if (settings.winCondition === 'TIMER') {
@@ -44,7 +50,15 @@ export function SetupScreen() {
       <Text style={styles.title}>Who is playing?</Text>
       <Text style={styles.sub}>Name the players, pick a mode, then continue.</Text>
 
-      {players
+      {qrMode ? (
+        <Panel>
+          <Text style={styles.modeHint}>
+            Players join on their own phones. You can add a host player after the room opens.
+          </Text>
+        </Panel>
+      ) : null}
+      {!qrMode
+        ? players
         .filter((p) => !p.isAi)
         .map((player) => (
           <Panel key={player.id}>
@@ -71,8 +85,10 @@ export function SetupScreen() {
               ))}
             </View>
           </Panel>
-        ))}
+        ))
+        : null}
 
+      {!qrMode ? (
       <View style={styles.rowBtns}>
         <View style={{ flex: 1 }}>
           <PrimaryButton label="Add player" variant="ghost" onPress={addPlayer} />
@@ -81,6 +97,7 @@ export function SetupScreen() {
           <PrimaryButton label="Load family" variant="ghost" onPress={loadFamily} />
         </View>
       </View>
+      ) : null}
 
       <Text style={styles.section}>QUESTIONS</Text>
       <ChipSelect<QuestionCount>
@@ -102,6 +119,7 @@ export function SetupScreen() {
           { value: 'buzz', label: 'BUZZ-IN' },
           { value: 'turn', label: 'TURN BASED' },
           { value: 'everyone', label: 'EVERYONE ANSWERS' },
+          { value: 'qr', label: 'MULTI-DEVICE (QR)' },
         ]}
       />
       {settings.answerMode === 'everyone' ? (
@@ -109,6 +127,41 @@ export function SetupScreen() {
           Each player answers in a new order. The host taps Submit to reveal. Right is +1. Wrong or
           blank is 0.
         </Text>
+      ) : null}
+      {qrMode ? (
+        <>
+          <Text style={styles.modeHint}>
+            Everyone answers at the same time on their own device. Right is +1. Wrong or blank is 0.
+          </Text>
+          <Text style={styles.section}>ROOM SERVER URL</Text>
+          <View style={styles.serverRow}>
+            <TextInput
+              value={roomServerUrl}
+              onChangeText={setRoomServerUrl}
+              placeholder="http://192.168.1.20:8787"
+              placeholderTextColor={colors.muted}
+              autoCapitalize="none"
+              autoCorrect={false}
+              style={[styles.input, { flex: 1 }]}
+            />
+            <Pressable onPress={testRoomServerConnection} style={styles.testPill}>
+              <Text style={styles.testPillText}>Test</Text>
+            </Pressable>
+          </View>
+          <Text
+            style={[
+              styles.modeHint,
+              roomServerStatus === 'connected' && { color: colors.green },
+              roomServerStatus === 'offline' && { color: colors.red },
+            ]}
+          >
+            {roomServerStatus === 'connected'
+              ? 'Connected'
+              : roomServerStatus === 'offline'
+                ? 'Offline'
+                : 'Enter the URL printed by the room server.'}
+          </Text>
+        </>
       ) : null}
 
       <Text style={styles.section}>DIFFICULTY</Text>
@@ -170,7 +223,7 @@ export function SetupScreen() {
             ]}
           />
 
-          {settings.answerMode === 'everyone' ? (
+          {settings.answerMode === 'everyone' || settings.answerMode === 'qr' ? (
             <>
               <Text style={styles.section}>TURN TIMER</Text>
               <ChipSelect<number>
@@ -277,7 +330,11 @@ export function SetupScreen() {
       ) : null}
 
       <View style={{ height: 16 }} />
-      <PrimaryButton label="Continue" variant="gold" onPress={continueToVoiceCheck} />
+      {qrMode ? (
+        <PrimaryButton label="Create Room" variant="gold" onPress={createQrRoom} />
+      ) : (
+        <PrimaryButton label="Continue" variant="gold" onPress={continueToVoiceCheck} />
+      )}
       <View style={{ height: 10 }} />
       <PrimaryButton label="Back" variant="ghost" onPress={goHome} />
     </Screen>
@@ -374,5 +431,22 @@ const styles = StyleSheet.create({
   toggleText: {
     color: colors.white,
     fontWeight: '700',
+  },
+  serverRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  testPill: {
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: colors.cyan,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    backgroundColor: colors.panel2,
+  },
+  testPillText: {
+    color: colors.cyan,
+    fontWeight: '800',
   },
 });

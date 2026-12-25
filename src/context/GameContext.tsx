@@ -97,6 +97,19 @@ import { configureHostVoice, hostCopy, hostSay, stopHostVoice } from '../service
 import { shuffle } from '../utils/shuffle';
 import { warmHostVoice } from '../services/hostVoice';
 import { checkVoiceAvailable } from '../services/voice';
+import { HostRoomClient, LocalPlayerClient, testRoomServer } from '../multiDevice/hostRoomClient';
+import {
+  allPlayersLocked,
+  applyLockNotice,
+  DEFAULT_ROOM_SERVER_URL,
+  hostQuestionPayload,
+  normalizeServerUrl,
+  type QrLockStripEntry,
+  type QrRevealPayload,
+} from '../multiDevice/roomProtocol';
+import { joinUrlForRoom } from '../qr/qrMatrix';
+import { loadRoomServerUrl, saveRoomServerUrl } from '../services/roomServerStorage';
+import type { RoomPlayer } from '../multiDevice/hostRoomClient';
 import type {
   AnswerMode,
   AnswerSource,
@@ -235,7 +248,22 @@ interface GameContextValue {
   startMatch: () => void;
   submitAnswer: (playerId: string, choiceIndex: number, source: AnswerSource) => void;
   submitEveryoneRound: () => void;
+  submitQrRound: () => void;
   tapChoice: (choiceIndex: number) => void;
+  roomServerUrl: string;
+  roomServerStatus: 'idle' | 'connected' | 'offline';
+  setRoomServerUrl: (url: string) => void;
+  testRoomServerConnection: () => void;
+  createQrRoom: () => void;
+  qrRoomCode: string | null;
+  qrJoinUrl: string | null;
+  qrPlayers: RoomPlayer[];
+  qrLockStrip: QrLockStripEntry[];
+  localHostPlayerId: string | null;
+  kickQrPlayer: (playerId: string) => void;
+  addLocalHostPlayer: () => void;
+  startQrMatch: () => void;
+  lockLocalHostAnswer: (choiceIndex: number) => void;
   buzzIn: (playerId: string) => void;
   claimAnswer: (playerId: string) => void;
   continueAfterRound: () => void;
@@ -326,6 +354,19 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const [lastResult, setLastResult] = useState<RoundResult | null>(null);
   const [results, setResults] = useState<RoundResult[]>([]);
   const [hydrated, setHydrated] = useState(false);
+  const [roomServerUrl, setRoomServerUrlState] = useState(DEFAULT_ROOM_SERVER_URL);
+  const [roomServerStatus, setRoomServerStatus] = useState<'idle' | 'connected' | 'offline'>('idle');
+  const [qrRoomCode, setQrRoomCode] = useState<string | null>(null);
+  const [qrJoinUrl, setQrJoinUrl] = useState<string | null>(null);
+  const [qrPlayers, setQrPlayers] = useState<RoomPlayer[]>([]);
+  const [qrLockStrip, setQrLockStrip] = useState<QrLockStripEntry[]>([]);
+  const [localHostPlayerId, setLocalHostPlayerId] = useState<string | null>(null);
+  const qrPlayersRef = useRef<RoomPlayer[]>([]);
+  const qrLockStripRef = useRef<QrLockStripEntry[]>([]);
+  const roomServerUrlRef = useRef(DEFAULT_ROOM_SERVER_URL);
+  qrPlayersRef.current = qrPlayers;
+  qrLockStripRef.current = qrLockStrip;
+  roomServerUrlRef.current = roomServerUrl;
   const [phase, setPhase] = useState<RoundPhase>('IDLE');
   const [banner, setBanner] = useState<PhaseBannerId>('asking');
   const [sessionId, setSessionId] = useState('');
@@ -428,6 +469,10 @@ export function GameProvider({ children }: { children: ReactNode }) {
     }) => void
   >(() => undefined);
   const submitEveryoneRef = useRef<(reveal?: boolean) => void>(() => undefined);
+  const submitQrRef = useRef<() => void>(() => undefined);
+  const hostRoomRef = useRef<HostRoomClient | null>(null);
+  const localPlayerRef = useRef<LocalPlayerClient | null>(null);
+  const qrRevealWaitRef = useRef<((payload: QrRevealPayload) => void) | null>(null);
 
   playersRef.current = players;
   settingsRef.current = settings;
@@ -528,9 +573,10 @@ export function GameProvider({ children }: { children: ReactNode }) {
     let cancelled = false;
     void (async () => {
       const saved = await loadPersisted();
-      const [voiceStatus, profiles] = await Promise.all([
+      const [voiceStatus, profiles, savedRoomUrl] = await Promise.all([
         checkVoiceAvailable(),
         loadVoiceProfiles(),
+        loadRoomServerUrl(),
       ]);
       if (cancelled) {
         return;
@@ -538,6 +584,8 @@ export function GameProvider({ children }: { children: ReactNode }) {
       setPlayers(saved.players);
       setSettings(saved.settings);
       setLeaderboard(saved.leaderboard);
+      setRoomServerUrlState(savedRoomUrl);
+      roomServerUrlRef.current = savedRoomUrl;
       setVoiceProfiles(profiles);
       voiceProfilesRef.current = profiles;
       configureHostVoice(saved.settings.hostVoice ?? 'british-female');
@@ -861,6 +909,12 @@ export function GameProvider({ children }: { children: ReactNode }) {
       speakerConfidence?: number | null;
     }) => {
       if (!isCurrentSession(input.sessionId)) {
+        return;
+      }
+      if (settingsRef.current.answerMode === 'qr') {
+        if (input.source === 'skip' || input.source === 'host' || input.source === 'timeout') {
+          submitQrRef.current();
+        }
         return;
       }
       if (settingsRef.current.answerMode === 'everyone') {
@@ -1593,10 +1647,35 @@ export function GameProvider({ children }: { children: ReactNode }) {
         setTimeLeft(
           resumeLeft !== null
             ? Math.max(1, Math.round(resumeLeft))
-            : settingsRef.current.answerMode === 'everyone'
+            : settingsRef.current.answerMode === 'everyone' || settingsRef.current.answerMode === 'qr'
               ? everyoneTurnSeconds(settingsRef.current.everyoneTurnSeconds)
               : settingsRef.current.timerSeconds,
         );
+        if (settingsRef.current.answerMode === 'qr') {
+          const strip = qrPlayersRef.current.map((player) => ({
+            playerId: player.id,
+            name: player.name,
+            emoji: player.avatar,
+            lockedIn: false,
+          }));
+          qrLockStripRef.current = strip;
+          setQrLockStrip(strip);
+          try {
+            hostRoomRef.current?.pushQuestion(
+              hostQuestionPayload(
+                question,
+                questionNumberRef.current,
+                settingsRef.current.questionCount,
+                everyoneTurnSeconds(settingsRef.current.everyoneTurnSeconds),
+              ),
+            );
+          } catch {
+            setLine('Could not push the question to player devices.', true);
+          }
+          setHostLine('Players are answering on their devices.');
+          persistSessionRef.current();
+          return;
+        }
         setHostLine(hostCopy.listening);
         beginListening();
         scheduleAi(question, settingsRef.current.answerMode, liveSession);
@@ -1969,6 +2048,98 @@ export function GameProvider({ children }: { children: ReactNode }) {
   );
   submitEveryoneRef.current = submitEveryoneRound;
 
+  const applyQrReveal = useCallback(
+    (reveal: QrRevealPayload, revealHost = false) => {
+      const question = currentRef.current;
+      if (!question) {
+        return;
+      }
+      const reveals = reveal.results.map((row) => ({
+        playerId: row.playerId,
+        playerName: row.name,
+        choiceIndex: row.choiceIndex,
+        correct: row.correct,
+        points: row.points,
+        answered: row.answered,
+      }));
+      const scoredPlayers = playersRef.current.map((player) => {
+        const board = reveal.scoreboard.find((row) => row.playerId === player.id);
+        return board ? { ...player, score: board.score } : player;
+      });
+      playersRef.current = scoredPlayers;
+      setPlayers(scoredPlayers);
+      const points = reveals.reduce((sum, row) => sum + row.points, 0);
+      const anyCorrect = reveals.some((row) => row.correct);
+      const result: RoundResult = {
+        question,
+        playerId: null,
+        playerName: null,
+        choiceIndex: null,
+        correct: anyCorrect,
+        points,
+        responseMs: 0,
+        timedOut: false,
+        source: revealHost ? 'host' : 'tap',
+        isBoss: isBossQuestion(question, isBossRef.current),
+        everyoneReveals: reveals,
+      };
+      lastCorrectRef.current = anyCorrect;
+      const nextResults = [...resultsRef.current, result];
+      resultsRef.current = nextResults;
+      setResults(nextResults);
+      setLastResult(result);
+      setCanAdvance(false);
+      setScreen('ROUND_RESULT');
+      applyPhase('QUESTION_COMPLETE');
+      persistSessionRef.current();
+      const summary = everyoneRevealLine(reveals);
+      const line = revealHost ? `${summary} ${hostCopy.reveal(question.correct_answer)}` : summary;
+      applyPhase('HOST_FEEDBACK');
+      setHostLine(line);
+      setCanAdvance(true);
+      hostSpeakingRef.current = true;
+      setHostSpeaking(true);
+      const live = sessionIdRef.current;
+      void (async () => {
+        const sayOutcome = await hostSay(line, ttsRequest(live));
+        if (!isCurrentSession(live)) {
+          return;
+        }
+        hostSpeakingRef.current = false;
+        setHostSpeaking(false);
+        logEvent('HOST_RESPONSE_FINISHED', sayOutcome);
+        applyPhase('HOST_FEEDBACK_TTS_COMPLETE');
+      })();
+    },
+    [applyPhase, isCurrentSession, logEvent, ttsRequest],
+  );
+
+  const submitQrRound = useCallback(() => {
+    if (settingsRef.current.answerMode !== 'qr' || everyoneClosedRef.current) {
+      return;
+    }
+    const question = currentRef.current;
+    if (!question) {
+      return;
+    }
+    everyoneClosedRef.current = true;
+    lockedRef.current = true;
+    setLocked(true);
+    timerArmedRef.current = false;
+    void closePlayerMic();
+    void stopHostVoice();
+    setListening(false);
+    hostSpeakingRef.current = false;
+    setHostSpeaking(false);
+    qrRevealWaitRef.current = (payload) => applyQrReveal(payload);
+    try {
+      hostRoomRef.current?.revealRound(question.question_id);
+    } catch {
+      setLine('Could not reveal the round on player devices.', true);
+    }
+  }, [applyQrReveal, setLine]);
+  submitQrRef.current = submitQrRound;
+
   const resumeAfterWrong = useCallback(
     (liveSession: string, question: Question) => {
       if (!isCurrentSession(liveSession)) {
@@ -2132,6 +2303,16 @@ export function GameProvider({ children }: { children: ReactNode }) {
       setWrongOverlay(null);
       repeatingRef.current = false;
       everyoneClosedRef.current = false;
+      if (settingsRef.current.answerMode === 'qr') {
+        const strip = qrPlayersRef.current.map((player) => ({
+          playerId: player.id,
+          name: player.name,
+          emoji: player.avatar,
+          lockedIn: false,
+        }));
+        qrLockStripRef.current = strip;
+        setQrLockStrip(strip);
+      }
       if (settingsRef.current.answerMode === 'everyone') {
         const ids = everyoneRosterIds(
           playersRef.current,
@@ -2152,6 +2333,186 @@ export function GameProvider({ children }: { children: ReactNode }) {
     },
     [beginSession, logEvent, readQuestion],
   );
+
+  const mapRoomPlayers = (roomPlayers: RoomPlayer[]): Player[] =>
+    roomPlayers.map((player) => ({
+      id: player.id,
+      name: player.name,
+      emoji: player.avatar,
+      score: player.score,
+      enrolled: false,
+      tapOnly: true,
+    }));
+
+  const attachHostRoom = useCallback((client: HostRoomClient) => {
+    client.on((event) => {
+      if (event.type === 'lobby') {
+        setQrPlayers(event.players);
+        qrPlayersRef.current = event.players;
+        if (settingsRef.current.answerMode === 'qr') {
+          setPlayers(mapRoomPlayers(event.players).map((player) => {
+            const currentPlayer = playersRef.current.find((entry) => entry.id === player.id);
+            return currentPlayer ? { ...player, score: currentPlayer.score } : player;
+          }));
+        }
+      }
+      if (event.type === 'player_locked') {
+        const next = applyLockNotice(qrLockStripRef.current, { playerId: event.playerId });
+        qrLockStripRef.current = next;
+        setQrLockStrip(next);
+        if (allPlayersLocked(next)) {
+          submitQrRef.current();
+        }
+      }
+      if (event.type === 'reveal') {
+        qrRevealWaitRef.current?.(event);
+        qrRevealWaitRef.current = null;
+      }
+    });
+  }, []);
+
+  const setRoomServerUrl = useCallback((url: string) => {
+    setRoomServerUrlState(url);
+    setRoomServerStatus('idle');
+  }, []);
+
+  const testRoomServerConnection = useCallback(() => {
+    void (async () => {
+      const url = normalizeServerUrl(roomServerUrlRef.current);
+      setRoomServerUrlState(url);
+      const ok = await testRoomServer(url);
+      setRoomServerStatus(ok ? 'connected' : 'offline');
+      if (ok) {
+        void saveRoomServerUrl(url);
+      }
+    })();
+  }, []);
+
+  const createQrRoom = useCallback(() => {
+    void (async () => {
+      const url = normalizeServerUrl(roomServerUrlRef.current);
+      setRoomServerUrlState(url);
+      void saveRoomServerUrl(url);
+      hostRoomRef.current?.close();
+      localPlayerRef.current?.close();
+      localPlayerRef.current = null;
+      setLocalHostPlayerId(null);
+      const client = new HostRoomClient(url);
+      try {
+        await client.connect();
+      } catch {
+        setRoomServerStatus('offline');
+        setLine('Room server is offline. Start it on your computer, then try again.', true);
+        return;
+      }
+      hostRoomRef.current = client;
+      attachHostRoom(client);
+      const created = await new Promise<{ code: string }>((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error('Room server did not create a room')), 4000);
+        const off = client.on((event) => {
+          if (event.type === 'room_created') {
+            clearTimeout(timer);
+            off();
+            resolve(event);
+          }
+        });
+        client.createRoom();
+      });
+      setQrRoomCode(created.code);
+      setQrJoinUrl(joinUrlForRoom(url, created.code));
+      setQrPlayers([]);
+      setRoomServerStatus('connected');
+      setSettings((prev) => ({ ...prev, answerMode: 'qr', beatTheAi: false, voiceEnabled: false }));
+      settingsRef.current = { ...settingsRef.current, answerMode: 'qr', beatTheAi: false, voiceEnabled: false };
+      setScreen('QR_LOBBY');
+      setLine('Scan the QR code to join.');
+    })();
+  }, [attachHostRoom, setLine]);
+
+  const kickQrPlayer = useCallback((playerId: string) => {
+    hostRoomRef.current?.kickPlayer(playerId);
+    if (localHostPlayerId === playerId) {
+      localPlayerRef.current?.close();
+      localPlayerRef.current = null;
+      setLocalHostPlayerId(null);
+    }
+  }, [localHostPlayerId]);
+
+  const addLocalHostPlayer = useCallback(() => {
+    void (async () => {
+      if (!qrRoomCode || localPlayerRef.current) {
+        return;
+      }
+      const client = new LocalPlayerClient(roomServerUrlRef.current, qrRoomCode);
+      try {
+        const joined = await client.join('Host', '🎮');
+        localPlayerRef.current = client;
+        setLocalHostPlayerId(joined.playerId);
+      } catch {
+        setLine('Could not add a host player.', true);
+      }
+    })();
+  }, [qrRoomCode, setLine]);
+
+  const lockLocalHostAnswer = useCallback((choiceIndex: number) => {
+    const question = currentRef.current;
+    if (!question || !localPlayerRef.current || everyoneClosedRef.current) {
+      return;
+    }
+    localPlayerRef.current.submit(question.question_id, choiceIndex);
+  }, []);
+
+  const startQrMatch = useCallback(() => {
+    if (qrPlayersRef.current.length < 1) {
+      setLine('Wait for at least one player to join.', true);
+      return;
+    }
+    try {
+      hostRoomRef.current?.startGame();
+    } catch {
+      setLine('Could not start the room.', true);
+      return;
+    }
+    const roster = mapRoomPlayers(qrPlayersRef.current).map((player) => ({ ...player, score: 0 }));
+    setPlayers(roster);
+    playersRef.current = roster;
+    const cfg = settingsRef.current;
+    const deck = pickDeck(cfg.questionCount, cfg.difficulty);
+    const firstDifficulty: QuestionDifficulty =
+      cfg.difficulty === 'easy' ? 'easy' : cfg.difficulty === 'hard' ? 'hard' : 'medium';
+    const { next, rest } = takeMatching(deck, firstDifficulty);
+    questionOrderRef.current = [next.question_id, ...rest.map((q) => q.question_id)];
+    const created = createGameSession({
+      settings: cfg,
+      players: roster,
+      questionOrder: questionOrderRef.current,
+      remainingQuestionIds: rest.map((q) => q.question_id),
+      currentQuestionId: next.question_id,
+      questionNumber: 1,
+    });
+    gameSessionIdRef.current = created.id;
+    gameSessionNameRef.current = created.name;
+    gameSessionCreatedRef.current = created.createdAt;
+    void gameSessionStore.saveSession(created).then(() => {
+      void refreshSessionLists();
+    });
+    setRemaining(rest);
+    remainingRef.current = rest;
+    setAdaptiveLevel(firstDifficulty);
+    adaptiveRef.current = firstDifficulty;
+    setResults([]);
+    resultsRef.current = [];
+    previousFirstRef.current = null;
+    everyoneClosedRef.current = false;
+    setLastResult(null);
+    setEventLog([]);
+    tiebreakRef.current = false;
+    setTiebreakActive(false);
+    setTiebreakLeaderIds([]);
+    tiebreakLeadersRef.current = [];
+    resetPersonalityHistory();
+    openQuestion(next, 1, cfg.questionCount);
+  }, [openQuestion, refreshSessionLists, setLine]);
 
   const startMatch = useCallback(() => {
     const cfg = settingsRef.current;
@@ -2393,6 +2754,13 @@ export function GameProvider({ children }: { children: ReactNode }) {
     });
 
     if (decision.kind === 'winner') {
+      if (settingsRef.current.answerMode === 'qr') {
+        try {
+          hostRoomRef.current?.endGame();
+        } catch {
+          // Player devices can refresh to see the last scoreboard.
+        }
+      }
       finishGame(decision.winner);
       return;
     }
@@ -2416,6 +2784,13 @@ export function GameProvider({ children }: { children: ReactNode }) {
       return;
     }
 
+    if (settingsRef.current.answerMode === 'qr') {
+      try {
+        hostRoomRef.current?.nextQuestion();
+      } catch {
+        // The next push_question still updates player devices.
+      }
+    }
     dealNextQuestion();
   }, [applyTiebreak, clearFeedbackTimer, dealNextQuestion, finishGame, logEvent]);
 
@@ -2856,7 +3231,9 @@ export function GameProvider({ children }: { children: ReactNode }) {
       setTimeLeft((prev) => {
         if (prev <= 1) {
           clearInterval(id);
-          if (settingsRef.current.answerMode === 'everyone') {
+          if (settingsRef.current.answerMode === 'qr') {
+            submitQrRef.current();
+          } else if (settingsRef.current.answerMode === 'everyone') {
             const activeId = answerOrderRef.current[everyoneTurnRef.current];
             const active = playersRef.current.find((player) => player.id === activeId);
             if (active) {
@@ -2971,7 +3348,22 @@ export function GameProvider({ children }: { children: ReactNode }) {
       startMatch,
       submitAnswer,
       submitEveryoneRound,
+      submitQrRound,
       tapChoice,
+      roomServerUrl,
+      roomServerStatus,
+      setRoomServerUrl,
+      testRoomServerConnection,
+      createQrRoom,
+      qrRoomCode,
+      qrJoinUrl,
+      qrPlayers,
+      qrLockStrip,
+      localHostPlayerId,
+      kickQrPlayer,
+      addLocalHostPlayer,
+      startQrMatch,
+      lockLocalHostAnswer,
       buzzIn,
       claimAnswer,
       continueAfterRound,
@@ -3079,7 +3471,22 @@ export function GameProvider({ children }: { children: ReactNode }) {
       stopHostSpeaking,
       submitAnswer,
       submitEveryoneRound,
+      submitQrRound,
       tapChoice,
+      roomServerUrl,
+      roomServerStatus,
+      setRoomServerUrl,
+      testRoomServerConnection,
+      createQrRoom,
+      qrRoomCode,
+      qrJoinUrl,
+      qrPlayers,
+      qrLockStrip,
+      localHostPlayerId,
+      kickQrPlayer,
+      addLocalHostPlayer,
+      startQrMatch,
+      lockLocalHostAnswer,
       tiebreakActive,
       tiebreakLeaderIds,
       timeLeft,

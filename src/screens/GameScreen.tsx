@@ -16,6 +16,7 @@ import { WrongAttemptCard } from '../components/WrongAttemptCard';
 import { useGame } from '../context/GameContext';
 import { isEarlyAnswerArmed, isEarlyShoutArmed } from '../game/earlyShout';
 import { everyoneChoicesOpen, everyoneTurnBanner, everyoneTurnSeconds, placeLabel } from '../game/everyoneAnswers';
+import { playerStatusLabel } from '../multiDevice/roomProtocol';
 import { canAcceptAnswers } from '../game/phases';
 import { CATEGORY_LABEL } from '../data/bank';
 import { difficultyBand } from '../data/questionAccess';
@@ -56,6 +57,10 @@ export function GameScreen() {
     resumeCountdown,
     tapChoice,
     submitEveryoneRound,
+    submitQrRound,
+    qrLockStrip,
+    localHostPlayerId,
+    lockLocalHostAnswer,
     buzzIn,
     claimAnswer,
     listenNow,
@@ -100,6 +105,10 @@ export function GameScreen() {
   const earlyTap = isEarlyAnswerArmed(settings);
   const earlyVoice = isEarlyShoutArmed(settings);
   const everyoneMode = settings.answerMode === 'everyone';
+  const qrMode = settings.answerMode === 'qr';
+  const localHostLocked = Boolean(
+    localHostPlayerId && qrLockStrip.find((entry) => entry.playerId === localHostPlayerId)?.lockedIn,
+  );
   const answeredIds = new Set(
     questionAttempts
       .filter((attempt) => attempt.questionId === current.question_id)
@@ -111,7 +120,9 @@ export function GameScreen() {
     .reverse()
     .find((attempt) => attempt.questionId === current.question_id);
   const lastLockedName = lastLockedAttempt?.playerName ?? null;
-  const acceptingTaps = everyoneMode
+  const acceptingTaps = qrMode
+    ? Boolean(localHostPlayerId) && !localHostLocked && !paused && !locked
+    : everyoneMode
     ? everyoneChoicesOpen({
         activePlayerId: turnPlayerId,
         answered: activeAlreadyAnswered,
@@ -127,11 +138,15 @@ export function GameScreen() {
     !acceptingTaps ||
     (settings.answerMode === 'buzz' && !buzzedPlayerId) ||
     (everyoneMode && (!turnPlayerId || activeAlreadyAnswered)) ||
+    (qrMode && (!localHostPlayerId || localHostLocked)) ||
     Boolean(whoSaidThat) ||
     clickerOpen;
 
   const turnSeconds = everyoneTurnSeconds(settings.everyoneTurnSeconds);
-  const timerArmed = everyoneMode
+  const qrAllLocked = qrLockStrip.length > 0 && qrLockStrip.every((entry) => entry.lockedIn);
+  const timerArmed = qrMode
+    ? !hostSpeaking && !qrAllLocked && !locked && (phase === 'WAITING_FOR_ANSWERS' || phase === 'LISTENING_FOR_PLAYERS')
+    : everyoneMode
     ? !hostSpeaking && !allLocked && (phase === 'WAITING_FOR_ANSWERS' || phase === 'LISTENING_FOR_PLAYERS')
     : phase === 'LISTENING_FOR_PLAYERS';
   const timerColor =
@@ -164,7 +179,24 @@ export function GameScreen() {
           </Pressable>
         </View>
       </View>
-      {everyoneMode && turnPlayer && !allLocked ? (
+      {qrMode ? (
+        <View style={styles.turnBanner}>
+          <Text style={styles.turnName}>EVERYONE ANSWERS</Text>
+          <View style={styles.turnTrack}>
+            <View
+              style={[
+                styles.turnFill,
+                {
+                  width: `${timerArmed ? Math.max(0, Math.min(100, (timeLeft / turnSeconds) * 100)) : 0}%`,
+                },
+              ]}
+            />
+          </View>
+          <Text style={styles.turnClock}>
+            {timerArmed ? `${timeLeft}s` : hostSpeaking ? 'Host speaking' : '—'}
+          </Text>
+        </View>
+      ) : everyoneMode && turnPlayer && !allLocked ? (
         <View style={styles.turnBanner}>
           <Text style={styles.turnEmoji}>{turnPlayer.emoji}</Text>
           <Text style={styles.turnName}>{everyoneTurnBanner(turnPlayer.name, turnPlayer.emoji)}</Text>
@@ -252,7 +284,16 @@ export function GameScreen() {
       {settings.answerMode === 'turn' ? (
         <Text style={styles.hint}>Turn: {turnPlayer ? `${turnPlayer.emoji} ${turnPlayer.name}` : '—'}</Text>
       ) : null}
-      {everyoneMode ? (
+      {qrMode ? (
+        <View style={styles.order}>
+          <Text style={styles.orderTitle}>LIVE ANSWERS</Text>
+          {qrLockStrip.map((entry) => (
+            <Text key={entry.playerId} style={styles.orderRow}>
+              {entry.emoji} {entry.name} · {playerStatusLabel(entry)}
+            </Text>
+          ))}
+        </View>
+      ) : everyoneMode ? (
         <View style={styles.order}>
           <Text style={styles.orderTitle}>ANSWER ORDER</Text>
           {answerOrder.map((playerId, index) => {
@@ -280,7 +321,15 @@ export function GameScreen() {
             .join(', ')}
         </Text>
       ) : null}
-      {everyoneMode ? (
+      {qrMode ? (
+        <Text style={styles.hint}>
+          {qrAllLocked
+            ? 'Everyone has locked in. Tap Submit to reveal.'
+            : hostSpeaking
+              ? 'Host is reading. Phones unlock when the question is pushed.'
+              : 'Players answer on their own devices. Picks stay hidden until Submit.'}
+        </Text>
+      ) : everyoneMode ? (
         <Text style={styles.hint}>
           {allLocked
             ? 'Everyone has answered. Tap Submit to reveal.'
@@ -325,6 +374,7 @@ export function GameScreen() {
         </View>
       ) : null}
 
+      {qrMode && !localHostPlayerId ? null : (
       <View style={styles.grid}>
         {current.choices.map((choice, index) => (
           <ChoiceButton
@@ -332,16 +382,19 @@ export function GameScreen() {
             index={index}
             label={choice}
             disabled={choicesLocked}
-            onPress={() => tapChoice(index)}
+            onPress={() => (qrMode ? lockLocalHostAnswer(index) : tapChoice(index))}
           />
         ))}
       </View>
-      {everyoneMode ? (
+      )}
+      {everyoneMode || qrMode ? (
         <View style={{ marginTop: 12 }}>
           <PrimaryButton
-            label={allLocked ? 'Submit — reveal answers' : 'Submit'}
+            label={
+              (qrMode ? qrAllLocked : allLocked) ? 'Submit — reveal answers' : 'Submit'
+            }
             variant="gold"
-            onPress={submitEveryoneRound}
+            onPress={qrMode ? submitQrRound : submitEveryoneRound}
           />
         </View>
       ) : null}
@@ -380,7 +433,7 @@ export function GameScreen() {
           </View>
         </View>
       ) : null}
-      {settings.voiceEnabled ? (
+      {settings.voiceEnabled && !qrMode ? (
         <>
           <View style={{ height: 10 }} />
           <PrimaryButton

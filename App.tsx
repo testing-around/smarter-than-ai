@@ -7,6 +7,7 @@ import { GameScreen } from './src/screens/GameScreen';
 import { HomeScreen } from './src/screens/HomeScreen';
 import { PastGamesScreen } from './src/screens/PastGamesScreen';
 import { LobbyScreen } from './src/screens/LobbyScreen';
+import { QrLobbyScreen } from './src/screens/QrLobbyScreen';
 import { RoundResultScreen } from './src/screens/RoundResultScreen';
 import { SetupScreen } from './src/screens/SetupScreen';
 import { VoiceCheckScreen } from './src/screens/VoiceCheckScreen';
@@ -34,6 +35,8 @@ function Router() {
       return <VoiceCheckScreen />;
     case 'LOBBY':
       return <LobbyScreen />;
+    case 'QR_LOBBY':
+      return <QrLobbyScreen />;
     case 'GAME':
       return <GameScreen />;
     case 'ROUND_RESULT':
