@@ -150,7 +150,7 @@ npm run server
 
 ## Android APK
 
-Sideload notes and rebuild commands: `docs/ANDROID-APK.md`. Latest preview: [SmarterThenAI-1.1.5-preview.apk](https://github.com/testing-around/smarter-than-ai/releases/download/v1.1.5-preview/SmarterThenAI-1.1.5-preview.apk) (versionName **1.1.5**, versionCode **13**, SHA-256 `00d46e4edb5b8f1ba22b6a4b0a7529ffcdc9e3a57276a95e26f801a6d1f1cb94`). Preview profile in `eas.json` outputs an **APK** (`buildType: apk`). This environment has no Expo login, so the preview APK is produced locally with `expo prebuild` + Gradle.
+Sideload notes and rebuild commands: `docs/ANDROID-APK.md`. Latest preview: [SmarterThenAI-1.1.7-preview.apk](https://github.com/testing-around/smarter-than-ai/releases/download/v1.1.7-preview/SmarterThenAI-1.1.7-preview.apk) (versionName **1.1.7**, versionCode **15**, SHA-256 `21f175958ce9eef2e089ac389306065bd881e165b81a572a552e273cf34e45d8`). Preview profile in `eas.json` outputs an **APK** (`buildType: apk`). This environment has no Expo login, so the preview APK is produced locally with `expo prebuild` + Gradle.
 
 ## Config
 
