@@ -14,7 +14,7 @@ Use one computer as the room server while you test Smarter Then AI at home. Late
      ```
    - From the repo root you can also run `npm run server` after `server/npm install`.
 2. Allow port **8787** through Windows Firewall if Windows asks. Choose **Private networks**.
-3. Copy the URL the server prints, for example `http://192.168.x.x:8787` or a Tailscale `http://100.x.y.z:8787`. In the app: **New game → MULTI-DEVICE (QR)**, paste the URL, tap **Test**, then **Create Room**. Players scan the QR code. No app install is required on their phones.
+3. Copy the URL the server prints, for example `http://192.168.x.x:8787` or a Tailscale `http://100.x.y.z:8787`. In the app: **Host QR Game** (or **New game**, then **MULTI-DEVICE (QR)** at the top of Setup), paste the URL, tap **Test**, then **Create Room**. Players scan the QR code. No app install is required on their phones.
 
 The host phone or tablet and every player device must be able to reach that URL (same Wi-Fi, or Tailscale).
 

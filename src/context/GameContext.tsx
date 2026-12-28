@@ -48,6 +48,7 @@ import {
   turnAnnouncement,
 } from '../game/everyoneAnswers';
 import { createGameSession, GAME_SESSION_SAVE_VERSION, isResumable } from '../game/gameSession';
+import { hostQrSetupPatch } from '../game/setupUi';
 import {
   bannerFor,
   canAcceptAnswers,
@@ -226,6 +227,7 @@ interface GameContextValue {
   crashRecovery: GameSessionSummary | null;
   goHome: () => void;
   goSetup: () => void;
+  goHostQr: () => void;
   goPastGames: () => void;
   applyQuickMode: (id: QuickModeId) => void;
   setPlayerName: (id: string, name: string) => void;
@@ -736,6 +738,15 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const goSetup = useCallback(() => {
     setScreen('SETUP');
     setLine('Set the rules, then enroll voices.', false);
+  }, [setLine]);
+
+  const goHostQr = useCallback(() => {
+    const patch = hostQrSetupPatch();
+    setSettings((prev) => ({ ...prev, ...patch }));
+    settingsRef.current = { ...settingsRef.current, ...patch };
+    setPlayers((prev) => prev.filter((player) => !player.isAi));
+    setScreen('SETUP');
+    setLine('Host a QR game. Start the room server, then create a room.', false);
   }, [setLine]);
 
   const goPastGames = useCallback(() => {
@@ -3330,6 +3341,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
       crashRecovery,
       goHome,
       goSetup,
+      goHostQr,
       goPastGames,
       applyQuickMode,
       setPlayerName,
@@ -3418,6 +3430,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
       eventLog,
       finishVoiceCheck,
       goHome,
+      goHostQr,
       goPastGames,
       goSetup,
       hostLine,
