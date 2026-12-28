@@ -33,8 +33,8 @@ npx tsc --noEmit
 
 `HOME → SETUP → VOICE_CHECK → LOBBY → GAME → ROUND_RESULT → FINAL` (rematch). Multi-Device (QR) goes `SETUP → QR_LOBBY → GAME`.
 
-1. **Home** — **New game**, **Continue game** (unfinished save), **Past games**, or jump into Family Battle, Lightning, Beat the AI, or Grade Challenge.
-2. **Setup** — names + emoji (defaults: Damian 🧠, Dorian 🦖, Delissa ⚡), question count 5/10/20, shout out / buzz-in / turn based / Everyone Answers / Multi-Device (QR), and easy / adaptive / hard. Timers, host voice, personality, and extra scoring toggles sit under **More options**.
+1. **Home** — **New game**, **Host QR Game**, **Continue game** (unfinished save), **Past games**, or jump into Family Battle, Lightning, Beat the AI, or Grade Challenge.
+2. **Setup** — **Game Mode** sits at the top (shout out / buzz-in / turn based / Everyone Answers / Multi-Device (QR)). Names + emoji (defaults: Damian 🧠, Dorian 🦖, Delissa ⚡), question count 5/10/20, and easy / adaptive / hard follow. Timers, host voice, personality, and extra scoring toggles sit under **More options**. **Host QR Game** opens Setup already on Multi-Device (QR).
 3. **Voice check** — **Train / Retrain / Test / Delete** walks each human through 5 spoken lines (need 3). Profiles persist on-device for offline speaker ID. Skip remains tap-only. See `docs/VOICE-ENROLLMENT.md` and `docs/VOICE-AUDIT.md`.
 4. **Lobby** — roster + rules, then start.
 5. **Game** — host reads the full question (🔊 HOST READING…). The play area stays focused on the current player, timer, question, and answers. **Pause** and **More** sit in the header; **Repeat** and **Skip** stay nearby. Host extras (reveal, identify, save, settings, home, event log) live in **More**. In shout-out, **tap an answer anytime** (default on), even during the read and re-reads. The mic still waits for TTS `onDone` unless **Early shout-out** is on. Wrong answers stay on the **same question** (overlay only — no reveal, no Next). Last question is a **boss round (3×)**.

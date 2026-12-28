@@ -5,6 +5,7 @@ import { Panel } from '../components/Panel';
 import { PrimaryButton } from '../components/PrimaryButton';
 import { Screen } from '../components/Screen';
 import { useGame } from '../context/GameContext';
+import { HOME_HOST_QR_LABEL, HOME_NEW_GAME_LABEL, HOME_PAST_GAMES_LABEL } from '../game/homeUi';
 import { colors } from '../theme/colors';
 import type { QuickModeId } from '../types';
 
@@ -18,6 +19,7 @@ const MODES: { id: QuickModeId; title: string; blurb: string }[] = [
 export function HomeScreen() {
   const {
     goSetup,
+    goHostQr,
     goPastGames,
     applyQuickMode,
     leaderboard,
@@ -60,9 +62,11 @@ export function HomeScreen() {
         />
       ) : null}
       <View style={{ height: 10 }} />
-      <PrimaryButton label="New game" onPress={goSetup} />
+      <PrimaryButton label={HOME_NEW_GAME_LABEL} onPress={goSetup} />
       <View style={{ height: 10 }} />
-      <PrimaryButton label="Past games" variant="ghost" onPress={goPastGames} />
+      <PrimaryButton label={HOME_HOST_QR_LABEL} variant="gold" onPress={goHostQr} />
+      <View style={{ height: 10 }} />
+      <PrimaryButton label={HOME_PAST_GAMES_LABEL} variant="ghost" onPress={goPastGames} />
       <Text style={styles.section}>QUICK MODES</Text>
       <View style={styles.modeGrid}>
         {MODES.map((mode) => (

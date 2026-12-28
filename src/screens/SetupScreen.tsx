@@ -6,9 +6,14 @@ import { PrimaryButton } from '../components/PrimaryButton';
 import { Screen } from '../components/Screen';
 import { useGame } from '../context/GameContext';
 import { PLAYER_EMOJIS } from '../data/players';
+import {
+  SETUP_GAME_MODE_OPTIONS,
+  SETUP_QR_CREATE_ROOM_LABEL,
+  SETUP_QR_SERVER_SECTION,
+  SETUP_SECTION_ORDER,
+} from '../game/setupUi';
 import { colors } from '../theme/colors';
 import type {
-  AnswerMode,
   GameDifficulty,
   HostMode,
   HostPersonality,
@@ -47,80 +52,14 @@ export function SetupScreen() {
   return (
     <Screen>
       <Text style={styles.kicker}>SETUP</Text>
-      <Text style={styles.title}>Who is playing?</Text>
-      <Text style={styles.sub}>Name the players, pick a mode, then continue.</Text>
+      <Text style={styles.title}>Pick a mode</Text>
+      <Text style={styles.sub}>Choose how everyone answers, then set players and questions.</Text>
 
-      {qrMode ? (
-        <Panel>
-          <Text style={styles.modeHint}>
-            Players join on their own phones. You can add a host player after the room opens.
-          </Text>
-        </Panel>
-      ) : null}
-      {!qrMode
-        ? players
-        .filter((p) => !p.isAi)
-        .map((player) => (
-          <Panel key={player.id}>
-            <View style={styles.playerHead}>
-              <Text style={styles.emoji}>{player.emoji}</Text>
-              <TextInput
-                value={player.name}
-                onChangeText={(name) => setPlayerName(player.id, name)}
-                placeholder="Player name"
-                placeholderTextColor={colors.muted}
-                style={styles.input}
-              />
-              {players.filter((p) => !p.isAi).length > 1 ? (
-                <Pressable onPress={() => removePlayer(player.id)}>
-                  <Text style={styles.remove}>Remove</Text>
-                </Pressable>
-              ) : null}
-            </View>
-            <View style={styles.emojis}>
-              {PLAYER_EMOJIS.map((emoji) => (
-                <Pressable key={emoji} onPress={() => setPlayerEmoji(player.id, emoji)}>
-                  <Text style={[styles.pick, player.emoji === emoji && styles.pickOn]}>{emoji}</Text>
-                </Pressable>
-              ))}
-            </View>
-          </Panel>
-        ))
-        : null}
-
-      {!qrMode ? (
-      <View style={styles.rowBtns}>
-        <View style={{ flex: 1 }}>
-          <PrimaryButton label="Add player" variant="ghost" onPress={addPlayer} />
-        </View>
-        <View style={{ flex: 1 }}>
-          <PrimaryButton label="Load family" variant="ghost" onPress={loadFamily} />
-        </View>
-      </View>
-      ) : null}
-
-      <Text style={styles.section}>QUESTIONS</Text>
-      <ChipSelect<QuestionCount>
-        value={settings.questionCount}
-        onChange={(questionCount) => patchSettings({ questionCount })}
-        options={[
-          { value: 5, label: '5' },
-          { value: 10, label: '10' },
-          { value: 20, label: '20' },
-        ]}
-      />
-
-      <Text style={styles.section}>GAME MODE</Text>
-      <ChipSelect<AnswerMode>
+      <Text style={styles.sectionFirst}>{SETUP_SECTION_ORDER[0]}</Text>
+      <ChipSelect
         value={settings.answerMode}
         onChange={(answerMode) => patchSettings({ answerMode })}
-        options={[
-          { value: 'shout', label: 'SHOUT OUT' },
-          { value: 'buzz', label: 'BUZZ-IN' },
-          { value: 'turn', label: 'TURN BASED' },
-          { value: 'everyone', label: 'EVERYONE ANSWERS' },
-          { value: 'qr', label: 'MULTI-DEVICE (QR)' },
-        ]}
+        options={SETUP_GAME_MODE_OPTIONS}
       />
       {settings.answerMode === 'everyone' ? (
         <Text style={styles.modeHint}>
@@ -133,7 +72,12 @@ export function SetupScreen() {
           <Text style={styles.modeHint}>
             Everyone answers at the same time on their own device. Right is +1. Wrong or blank is 0.
           </Text>
-          <Text style={styles.section}>ROOM SERVER URL</Text>
+          <Panel>
+            <Text style={styles.modeHint}>
+              Players join on their own phones. You can add a host player after the room opens.
+            </Text>
+          </Panel>
+          <Text style={styles.section}>{SETUP_QR_SERVER_SECTION}</Text>
           <View style={styles.serverRow}>
             <TextInput
               value={roomServerUrl}
@@ -161,10 +105,66 @@ export function SetupScreen() {
                 ? 'Offline'
                 : 'Enter the URL printed by the room server.'}
           </Text>
+          <View style={{ height: 12 }} />
+          <PrimaryButton label={SETUP_QR_CREATE_ROOM_LABEL} variant="gold" onPress={createQrRoom} />
         </>
       ) : null}
 
-      <Text style={styles.section}>DIFFICULTY</Text>
+      {!qrMode ? (
+        <>
+          <Text style={styles.section}>{SETUP_SECTION_ORDER[1]}</Text>
+          {players
+            .filter((p) => !p.isAi)
+            .map((player) => (
+              <Panel key={player.id}>
+                <View style={styles.playerHead}>
+                  <Text style={styles.emoji}>{player.emoji}</Text>
+                  <TextInput
+                    value={player.name}
+                    onChangeText={(name) => setPlayerName(player.id, name)}
+                    placeholder="Player name"
+                    placeholderTextColor={colors.muted}
+                    style={styles.input}
+                  />
+                  {players.filter((p) => !p.isAi).length > 1 ? (
+                    <Pressable onPress={() => removePlayer(player.id)}>
+                      <Text style={styles.remove}>Remove</Text>
+                    </Pressable>
+                  ) : null}
+                </View>
+                <View style={styles.emojis}>
+                  {PLAYER_EMOJIS.map((emoji) => (
+                    <Pressable key={emoji} onPress={() => setPlayerEmoji(player.id, emoji)}>
+                      <Text style={[styles.pick, player.emoji === emoji && styles.pickOn]}>{emoji}</Text>
+                    </Pressable>
+                  ))}
+                </View>
+              </Panel>
+            ))}
+
+          <View style={styles.rowBtns}>
+            <View style={{ flex: 1 }}>
+              <PrimaryButton label="Add player" variant="ghost" onPress={addPlayer} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <PrimaryButton label="Load family" variant="ghost" onPress={loadFamily} />
+            </View>
+          </View>
+        </>
+      ) : null}
+
+      <Text style={styles.section}>{SETUP_SECTION_ORDER[2]}</Text>
+      <ChipSelect<QuestionCount>
+        value={settings.questionCount}
+        onChange={(questionCount) => patchSettings({ questionCount })}
+        options={[
+          { value: 5, label: '5' },
+          { value: 10, label: '10' },
+          { value: 20, label: '20' },
+        ]}
+      />
+
+      <Text style={styles.section}>{SETUP_SECTION_ORDER[3]}</Text>
       <ChipSelect<GameDifficulty>
         value={settings.difficulty}
         onChange={(difficulty) => patchSettings({ difficulty })}
@@ -330,12 +330,10 @@ export function SetupScreen() {
       ) : null}
 
       <View style={{ height: 16 }} />
-      {qrMode ? (
-        <PrimaryButton label="Create Room" variant="gold" onPress={createQrRoom} />
-      ) : (
+      {!qrMode ? (
         <PrimaryButton label="Continue" variant="gold" onPress={continueToVoiceCheck} />
-      )}
-      <View style={{ height: 10 }} />
+      ) : null}
+      {!qrMode ? <View style={{ height: 10 }} /> : null}
       <PrimaryButton label="Back" variant="ghost" onPress={goHome} />
     </Screen>
   );
@@ -406,6 +404,14 @@ const styles = StyleSheet.create({
     fontSize: 13,
     lineHeight: 18,
     marginTop: 8,
+  },
+  sectionFirst: {
+    color: colors.muted,
+    letterSpacing: 2,
+    fontWeight: '800',
+    fontSize: 12,
+    marginTop: 8,
+    marginBottom: 8,
   },
   section: {
     color: colors.muted,
